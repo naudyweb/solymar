@@ -12,3 +12,6 @@ __pycache__/
 reservas/config.php
 reservas/data/*
 !reservas/data/.htaccess
+
+# Build de la herramienta de auditoría SEO
+tools/seo-check/target/
