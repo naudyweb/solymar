@@ -1335,7 +1335,7 @@ HERO_GALLERIES = {
 }
 
 # Bump when css/style.css or js/*.js change: the server caches them for a month.
-ASSET_VERSION = "2026122302"
+ASSET_VERSION = "2026122303"
 
 # Shared SVG snippet (WhatsApp mark from Simple Icons)
 WA_ICON = '<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
@@ -1446,9 +1446,9 @@ template = """<!DOCTYPE html>
                         <span class="mx-2" aria-hidden="true">/</span>
                         <span aria-current="page">{breadcrumb_title}</span>
                     </nav>
-                    <h1 class="rise-in [--i:1] font-display text-display lg:text-[3.25rem] text-primary mb-6 text-balance">{h1}</h1>
+                    <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-6 text-balance">{h1}</h1>
                     <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch] mb-8">{subtitle}</p>
-                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-3.5 px-7 rounded-full whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
                         {wa_icon}
                         <span>{sidebar_whatsapp_btn}</span>
                     </a>
@@ -1459,43 +1459,58 @@ template = """<!DOCTYPE html>
             </div>
         </section>
 
+        <!-- Reserva -->
+        <section class="px-4 sm:px-8 pt-8 md:pt-10">
+            <div class="marigold max-w-[1280px] mx-auto rounded-card md:rounded-hero px-5 py-8 sm:px-10 sm:py-10 lg:px-12">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 mb-6">
+                    <h2 id="reservar-titulo" class="font-display text-heading-lg text-on-surface">{book_card_title}</h2>
+                    <p class="text-sm text-on-surface-variant">{instant_reply_subtext}</p>
+                </div>
+{booking_form}
+                <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-4 px-8 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                    {wa_icon}
+                    <span>{sidebar_whatsapp_btn}</span>
+                </a>
+            </div>
+        </section>
+
         <!-- Datos rápidos -->
         <section class="px-4 sm:px-8 pt-8 md:pt-10">
-            <dl class="max-w-[1280px] mx-auto bg-surface-container rounded-card p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
+            <dl class="reveal max-w-[1280px] mx-auto bg-surface-container rounded-card p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">schedule</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">{qf_sched_sub}</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_sched_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_sched}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">timelapse</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">{qf_dur_sub}</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_dur_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_dur}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">terrain</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">{qf_type_sub}</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_type_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_type}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">speed</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">{qf_diff_sub}</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_diff_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_diff}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">record_voice_over</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">{qf_guide_sub}</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_guide_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_guide}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">groups</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">{qf_group_sub}</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_group_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_group}</dd>
                 </div>
                 <div class="col-span-2 md:col-span-2 lg:col-span-1 flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">sell</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">{price_sub_label}</dt>
-                    <dd class="font-medium text-on-surface text-lg leading-snug tabular-nums">{qf_price_badge}</dd>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{price_sub_label}</dt>
+                    <dd class="font-medium text-[0.9375rem] sm:text-base text-on-surface leading-snug tabular-nums">{qf_price_badge}</dd>
                 </div>
             </dl>
         </section>
@@ -1508,7 +1523,7 @@ template = """<!DOCTYPE html>
 
                     <!-- Descripción -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-7">{details_label}</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-7">{details_label}</h2>
                         <div class="flex flex-col gap-5 text-base md:text-lg text-on-surface-variant leading-relaxed max-w-[68ch]">
                             <p>{intro}</p>
                             <p>{intro_p2}</p>
@@ -1523,23 +1538,23 @@ template = """<!DOCTYPE html>
 
                     <!-- Lo más destacado -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">{why_title}</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">{why_title}</h2>
                         <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
 {why_items_html}
                         </ul>
                     </div>
 
                     <!-- Punto de encuentro -->
-                    <div class="bg-surface-container rounded-card p-5 sm:p-10">
+                    <div class="reveal bg-surface-container rounded-card p-5 sm:p-10">
                         <h2 class="font-display text-heading-sm text-on-surface mb-5 flex items-center gap-3">
-                            <span class="material-symbols-outlined text-3xl" aria-hidden="true">location_on</span>
+                            <span class="material-symbols-outlined text-3xl text-primary" aria-hidden="true">location_on</span>
                             {meeting_card_title}
                         </h2>
                         <div class="flex flex-col gap-4 text-on-surface-variant leading-relaxed max-w-[68ch]">
                             <p>{meeting_hotel_text}</p>
                             <p>{meeting_office_text}</p>
                         </div>
-                        <div class="mt-7 bg-surface-container-low rounded-chip p-5">
+                        <div class="mt-7 bg-surface rounded-chip p-5">
                             <p class="font-medium text-on-surface flex items-center gap-2 mb-1">
                                 <span class="material-symbols-outlined text-primary" aria-hidden="true">departure_board</span>
                                 {bus_connection_title}
@@ -1550,7 +1565,7 @@ template = """<!DOCTYPE html>
 
                     <!-- Qué llevar -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">{what_to_bring_title}</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">{what_to_bring_title}</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
 {what_to_bring_html}
                         </div>
@@ -1558,7 +1573,7 @@ template = """<!DOCTYPE html>
 
                     <!-- Opiniones -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">{reviews_title}</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">{reviews_title}</h2>
                         <figure class="max-w-[60ch]">
                             <blockquote class="font-display text-heading-sm md:text-heading text-on-surface">&ldquo;{featured_review_text}&rdquo;</blockquote>
                             <figcaption class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
@@ -1574,12 +1589,12 @@ template = """<!DOCTYPE html>
 
                 </div>
 
-                <!-- Reserva -->
+                <!-- Precio e incluidos -->
                 <aside>
                     <div class="bg-surface-container rounded-card p-5 sm:p-9 flex flex-col gap-7">
 
                         <div>
-                            <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.04em]">
+                            <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-meta">
                                 <span class="text-on-surface">{sidebar_guarantee_badge}</span>
                                 <span class="text-on-surface-variant">{sidebar_small_group_badge}</span>
                             </p>
@@ -1587,29 +1602,25 @@ template = """<!DOCTYPE html>
                             <p class="text-sm text-on-surface-variant mt-1">{per_person_no_fees_label}</p>
                         </div>
 
-                        <div class="border-t border-on-surface/10 pt-6">
+                        <div>
                             <h2 class="font-display text-subheading text-on-surface mb-4">{whats_included_label}</h2>
                             <ul class="flex flex-col gap-3 text-[0.9375rem]">
 {included_html}{excluded_html}
                             </ul>
                         </div>
 
-                        <ul class="flex flex-col gap-2.5 text-sm border-t border-on-surface/10 pt-6">
+                        <ul class="flex flex-col gap-2.5 text-sm">
                             <li class="flex items-start gap-2.5 text-on-surface"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">event_available</span>{cancel_guarantee_text}</li>
                             <li class="flex items-start gap-2.5 text-on-surface"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">cloud_sync</span>{weather_guarantee_text}</li>
                             <li class="flex items-start gap-2.5 text-on-surface-variant"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">credit_card</span>{payment_methods_text}</li>
                         </ul>
 
-                        <div>
-{booking_form}
-                            <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
-                                {wa_icon}
-                                <span>{sidebar_whatsapp_btn}</span>
-                            </a>
-                            <p class="text-sm text-on-surface-variant mt-3">{instant_reply_subtext}</p>
-                        </div>
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-6 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                            {wa_icon}
+                            <span>{sidebar_whatsapp_btn}</span>
+                        </a>
 
-                        <div class="border-t border-on-surface/10 pt-6 text-sm">
+                        <div class="text-sm">
                             <p class="text-on-surface-variant mb-3">{alt_contacts_label}</p>
                             <div class="flex flex-wrap gap-x-6 gap-y-2">
                                 <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20{mail_subject_encoded}&body={mail_body_encoded}" class="inline-flex items-center gap-1.5 text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
@@ -1622,7 +1633,7 @@ template = """<!DOCTYPE html>
                             </div>
                         </div>
 
-                        <p class="text-sm border-t border-on-surface/10 pt-6">
+                        <p class="text-sm">
                             <strong class="block font-medium text-on-surface">{schedule_callout_main}</strong>
                             <span class="text-on-surface-variant">{schedule_label}</span>
                         </p>
@@ -1636,7 +1647,7 @@ template = """<!DOCTYPE html>
         <!-- Tours relacionados -->
         <section class="px-4 sm:px-8 pb-12 md:pb-24">
             <div class="max-w-[1280px] mx-auto">
-                <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">{related_title}</h2>
+                <h2 class="font-display text-heading-lg text-on-surface mb-8">{related_title}</h2>
                 <div class="grid gap-6 sm:grid-cols-3 sm:gap-8">
 {related_html}                </div>
             </div>
@@ -1644,8 +1655,8 @@ template = """<!DOCTYPE html>
 
         <!-- Por qué elegirnos -->
         <section class="px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-                <h2 class="lg:col-span-4 font-display text-heading md:text-heading-lg text-on-surface text-balance">{why_choose_us_label}</h2>
+            <div class="max-w-[1280px] mx-auto reveal bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+                <h2 class="lg:col-span-4 font-display text-heading-lg text-on-surface text-balance">{why_choose_us_label}</h2>
                 <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
                     <li class="flex gap-4">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">shield</span>
@@ -1669,34 +1680,34 @@ template = """<!DOCTYPE html>
 
         <!-- Reserva final -->
         <section class="py-14 md:py-28 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto bg-tertiary text-on-tertiary rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
+            <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
-                    <p class="text-xs uppercase tracking-[0.04em] mb-4">{cta_kicker}</p>
-                    <h2 class="font-display text-heading sm:text-heading-lg md:text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
+                    <p class="text-xs uppercase tracking-meta mb-4">{cta_kicker}</p>
+                    <h2 class="font-display text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">{cta_desc}</p>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-on-tertiary text-white py-3.5 px-7 rounded-full whitespace-nowrap transition-opacity hover:opacity-85 active:scale-[0.98]">
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
                             {wa_icon}
                             <span>{cta_button_label}</span>
                         </a>
-                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20{mail_subject_encoded}&body={mail_body_encoded}" class="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-tertiary transition-colors hover:bg-on-tertiary hover:text-white">
+                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20{mail_subject_encoded}&body={mail_body_encoded}" class="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-surface transition-colors hover:bg-on-surface hover:text-surface">
                             <span class="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
                             <span>{email_btn_label}</span>
                         </a>
                     </div>
-                    <p class="text-sm text-on-tertiary/75 mt-8">{cta_guarantee_footer}</p>
+                    <p class="text-sm text-on-surface-variant mt-8">{cta_guarantee_footer}</p>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Reserva fija en móvil -->
-    <div id="mobile-book-bar" class="fixed inset-x-0 bottom-0 z-[900] lg:hidden flex items-center justify-between gap-4 bg-surface/95 backdrop-blur-md border-t border-on-surface/10 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div id="mobile-book-bar" class="fixed inset-x-0 bottom-0 z-[900] lg:hidden flex items-center justify-between gap-4 bg-surface-container-low rounded-t-card px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div class="min-w-0">
             <p class="text-xs text-on-surface-variant truncate">{price_sub_label}</p>
             <p class="font-display text-lg text-on-surface leading-tight whitespace-nowrap tabular-nums">{bar_price}</p>
         </div>
-        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-tertiary text-on-tertiary py-3 px-5 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-action text-on-action py-3 px-5 rounded-card text-sm whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
             {wa_icon}
             <span>{sidebar_whatsapp_btn}</span>
         </a>
@@ -1706,7 +1717,7 @@ template = """<!DOCTYPE html>
 
     <script src="{root_prefix}js/header.js?v={asset_version}" defer></script>
     <script src="{root_prefix}js/footer.js?v={asset_version}" defer></script>
-    <script src="{root_prefix}js/booking.js?v={asset_version}" defer></script>
+    <script src="{root_prefix}js/booking.js?v={asset_version}" defer onerror="document.getElementById('reservar').remove()"></script>
     {hero_slider_js}
 </body>
 
@@ -1908,13 +1919,13 @@ def tour_card(tour_key, lang, root_prefix, heading, sizes, with_desc=False):
         price_badge = f"{tours_index_texts[lang]['from_label']} {tour_info['price']}{usd_note}"
     desc_html = f"""
                         <p class="text-sm sm:text-[0.9375rem] text-on-surface-variant leading-relaxed line-clamp-2 sm:line-clamp-3">{tour_content['desc']}</p>""" if with_desc else ""
-    return f"""                <a href="{tour_info['filename'].removesuffix('.html')}" class="group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
+    return f"""                <a href="{tour_info['filename'].removesuffix('.html')}" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
                     <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" {img_attrs(root_prefix, tour_info['image'], sizes)} width="1264" height="848" alt="{tour_content['h1']}" loading="lazy" decoding="async" />
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" {img_attrs(root_prefix, tour_info['image'], sizes)} width="1264" height="848" alt="{tour_content['h1']}" loading="lazy" decoding="async" />
                     </div>
                     <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-[0.04em] text-on-surface-variant">{cat_label}</span>
-                        <{heading} class="font-display text-base sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">{tour_content['h1']}</{heading}>{desc_html}
+                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">{cat_label}</span>
+                        <{heading} class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">{tour_content['h1']}</{heading}>{desc_html}
                         <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">{price_badge}</p>
                     </div>
                 </a>
@@ -1949,20 +1960,22 @@ tours_index_texts = {
 }
 
 FIELD_CLASS = "block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface"
-STEP_CLASS = "size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40"
+STEP_CLASS = "size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40"
 
 
 def stepper(name, label, value, comm, note=""):
     note_id = f' aria-describedby="book-{name}-note"' if note else ""
-    note_html = f'\n                                    <p id="book-{name}-note" class="mt-2 text-sm text-on-surface-variant">{note}</p>' if note else ""
-    return f"""<div>
-                                    <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{label}</label>
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" data-step="{name}" value="-1" aria-label="{label}: {comm['form_less']}" class="{STEP_CLASS}">−</button>
-                                        <input id="book-{name}" name="{name}" type="number" inputmode="numeric" required value="{value}"{note_id} class="{FIELD_CLASS} [appearance:textfield] text-center tabular-nums" />
-                                        <button type="button" data-step="{name}" value="1" aria-label="{label}: {comm['form_more']}" class="{STEP_CLASS}">+</button>
-                                    </div>{note_html}
-                                </div>"""
+    note_html = f'\n                        <p id="book-{name}-note" class="text-sm text-on-surface-variant sm:max-w-[24ch]">{note}</p>' if note else ""
+    return f"""<div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
+                        <div>
+                            <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{label}</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-step="{name}" value="-1" aria-label="{label}: {comm['form_less']}" class="{STEP_CLASS}">−</button>
+                                <input id="book-{name}" name="{name}" type="number" inputmode="numeric" required value="{value}"{note_id} class="{FIELD_CLASS} sm:w-20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none text-center tabular-nums" />
+                                <button type="button" data-step="{name}" value="1" aria-label="{label}: {comm['form_more']}" class="{STEP_CLASS}">+</button>
+                            </div>
+                        </div>{note_html}
+                    </div>"""
 
 
 def booking_form(tour_key, lang):
@@ -1993,16 +2006,17 @@ def booking_form(tour_key, lang):
     data_attr = html.escape(json.dumps(data, ensure_ascii=False))
 
     def checkbox(name, label):
-        return f"""<label class="flex min-h-11 cursor-pointer items-center gap-3 text-on-surface">
-                                    <input name="{name}" type="checkbox" class="size-5 shrink-0 accent-primary" />
-                                    {label}
-                                </label>"""
+        return f"""<label class="flex min-h-12 cursor-pointer items-center gap-3 text-on-surface sm:max-w-[26ch]">
+                        <input name="{name}" type="checkbox" class="size-5 shrink-0 accent-primary" />
+                        {label}
+                    </label>"""
 
     def field(name, control):
-        return f"""<div>
-                                    <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{comm[f'form_{name}']}</label>
-                                    {control}
-                                </div>"""
+        # En dos columnas, un último campo impar ocupa la fila entera.
+        return f"""<div class="sm:max-lg:last:odd:col-span-2">
+                        <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{comm[f'form_{name}']}</label>
+                        {control}
+                    </div>"""
 
     fields = [
         field("first", f'<input id="book-first" name="first" type="text" autocomplete="given-name" required pattern=".*\\S.*" class="{FIELD_CLASS}" />'),
@@ -2012,20 +2026,29 @@ def booking_form(tour_key, lang):
     if options:
         items = "".join(f'<option value="{i}">{html.escape(o["label"])}</option>' for i, o in enumerate(options))
         fields.append(field("option", f'<select id="book-option" name="option" class="{FIELD_CLASS}">{items}</select>'))
-    fields.append(stepper("pax", comm["form_pax"], 1, comm))
-    fields.append(checkbox("hasKids", comm["form_has_kids"]))
-    fields.append('<div data-kids hidden>' + stepper("kids", comm["form_kids"], 0, comm, comm["form_kids_note"]) + "</div>")
+    people = [
+        stepper("pax", comm["form_pax"], 1, comm),
+        checkbox("hasKids", comm["form_has_kids"]),
+        '<div data-kids hidden>' + stepper("kids", comm["form_kids"], 0, comm, comm["form_kids_note"]) + "</div>",
+    ]
     if return_price:
-        fields.append(checkbox("back", comm["form_return"].format(price=return_price)))
-    fields_html = "\n                                ".join(fields)
-    return f"""                            <form id="reservar" hidden data-booking="{data_attr}" class="flex flex-col gap-4">
-                                {fields_html}
-                                <div data-summary aria-live="polite" class="border-t border-on-surface/10 pt-4 text-[0.9375rem] tabular-nums"></div>
-                                <button type="submit" class="flex w-full cursor-pointer items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
-                                    {WA_ICON}
-                                    <span>{comm['sidebar_whatsapp_btn']}</span>
-                                </button>
-                            </form>"""
+        people.append(checkbox("back", comm["form_return"].format(price=return_price)))
+    row = "\n                    ".join
+    return f"""                <form id="reservar" hidden aria-labelledby="reservar-titulo" data-booking="{data_attr}" class="flex scroll-mt-32 flex-col gap-4 sm:gap-6">
+                    <div class="grid gap-4 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+                    {row(fields)}
+                    </div>
+                    <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:gap-x-8">
+                    {row(people)}
+                    </div>
+                    <div class="mt-2 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                        <div data-summary aria-live="polite" class="grid gap-5 text-sm tabular-nums sm:grid-cols-[auto_1fr] sm:gap-x-14 lg:min-h-21"></div>
+                        <button type="submit" class="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-card bg-action px-8 py-4 text-on-action transition-colors hover:bg-action/85 active:scale-[0.98] sm:w-fit">
+                            {WA_ICON}
+                            <span>{comm['sidebar_whatsapp_btn']}</span>
+                        </button>
+                    </div>
+                </form>"""
 
 
 for tour_key, tour_info in tours_formatted.items():
@@ -2086,18 +2109,18 @@ for tour_key, tour_info in tours_formatted.items():
         faq_schema = ""
         if "faqs" in content:
             faq_section_html = f"""                    <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-6">{content['faq_title']}</h2>
-                        <div class="border-t border-on-surface/10">"""
+                        <h2 class="font-display text-heading-lg text-on-surface mb-6">{content['faq_title']}</h2>
+                        <div class="flex flex-col gap-3">"""
             
             faq_schema_items = []
             for faq in content["faqs"]:
                 faq_section_html += f"""
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">{faq['q']}</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">{faq['a']}</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">{faq['a']}</p>
                             </details>"""
                 
                 # Build FAQ JSON-LD schema
@@ -2404,7 +2427,7 @@ index_template = """<!DOCTYPE html>
                         <span class="mx-2" aria-hidden="true">/</span>
                         <span aria-current="page">{tours_index_label}</span>
                     </nav>
-                    <h1 class="rise-in [--i:1] font-display text-display lg:text-[3.25rem] text-primary mb-6 text-balance">{h1}</h1>
+                    <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-6 text-balance">{h1}</h1>
                     <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch]">{subtitle}</p>
                 </div>
                 <div class="relative lg:col-span-7 h-[340px] sm:h-[520px] lg:h-[min(80dvh,760px)] overflow-hidden rounded-card lg:rounded-hero bg-surface-container">
@@ -2422,11 +2445,11 @@ index_template = """<!DOCTYPE html>
 
         <!-- Ayuda -->
         <section class="pb-14 md:pb-28 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto bg-tertiary text-on-tertiary rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
+            <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
-                    <h2 class="font-display text-heading sm:text-heading-lg md:text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
+                    <h2 class="font-display text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">{cta_desc}</p>
-                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-on-tertiary text-white py-3.5 px-7 rounded-full whitespace-nowrap transition-opacity hover:opacity-85 active:scale-[0.98]">
+                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
                         {wa_icon}
                         <span>{cta_button_label}</span>
                     </a>

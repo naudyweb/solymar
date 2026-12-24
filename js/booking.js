@@ -161,20 +161,30 @@
     });
 
     const q = quote(b, state());
-    const rows = [];
-    if (q.back) rows.push(['text-on-surface-variant', `${t.back}: ${q.back}`]);
-    if (q.total) rows.push(['font-medium text-on-surface', `${t.total}: ${q.total}`]);
+    // Cada bloque es una columna del resumen: [clase, texto] por línea.
+    const blocks = [];
+    if (q.total) {
+      const [soles, dollars] = q.total.split(' (');
+      blocks.push([['text-on-surface', t.total], ['font-display text-display text-on-surface', soles], ['text-on-surface-variant', `(${dollars}`]]);
+      if (q.back) blocks[0].push(['text-on-surface-variant', `${t.back}: ${q.back}`]);
+    }
     if (q.taxes) {
-      rows.push(['mt-3 text-on-surface', t.taxes]);
-      q.taxes.lines.forEach((l) => rows.push(['text-on-surface-variant', l.text]));
-      rows.push(['text-on-surface', `${t.taxTotal}: ${q.taxes.total}`]);
+      blocks.push([
+        ['text-on-surface', t.taxes],
+        ...q.taxes.lines.map((l) => ['text-on-surface-variant', l.text]),
+        ['text-on-surface', `${t.taxTotal}: ${q.taxes.total}`]
+      ]);
     }
     // Solo se reescribe si cambió, para que el lector de pantalla no lo repita al escribir el nombre.
-    const key = JSON.stringify(rows);
+    const key = JSON.stringify(blocks);
     if (summary.dataset.key === key) return;
     summary.dataset.key = key;
-    summary.hidden = !rows.length;
-    summary.replaceChildren(...rows.map(([className, text]) => Object.assign(document.createElement('p'), { className, textContent: text })));
+    summary.hidden = !blocks.length;
+    summary.replaceChildren(...blocks.map((lines) => {
+      const block = document.createElement('div');
+      block.append(...lines.map(([className, textContent]) => Object.assign(document.createElement('p'), { className, textContent })));
+      return block;
+    }));
   }
 
   form.addEventListener('input', update);
@@ -194,6 +204,9 @@
 
   update();
   form.hidden = false;
+  // La barra fija de móvil taparía el formulario: se aparta mientras está en pantalla.
+  const bar = document.getElementById('mobile-book-bar');
+  if (bar) new IntersectionObserver(([entry]) => { bar.hidden = entry.isIntersecting; }).observe(form);
   document.getElementById('reservar-sin-js').hidden = true;
   document.querySelectorAll('[data-book-link]').forEach((link) => {
     link.href = '#reservar';

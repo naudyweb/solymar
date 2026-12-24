@@ -33,7 +33,7 @@
     <meta name="twitter:description" content="Ride the Huacachina dunes near Ica in a tubular buggy with a professional driver, then go sandboarding until sunset. Boards and wax are included.">
     <meta name="twitter:image" content="https://solymarparacas.com/img/huacachina.jpg">
     <!-- ===== FIN SEO ===== -->
-    <link rel="stylesheet" href="../css/style.css?v=2026122302" />
+    <link rel="stylesheet" href="../css/style.css?v=2026122303" />
     <link rel="preload" as="image" imagesrcset="../img/w/huacachina-480.webp 480w, ../img/w/huacachina-680.webp 680w, ../img/w/huacachina-960.webp 960w, ../img/w/huacachina-1264.webp 1264w, ../img/w/huacachina-1376.webp 1376w" imagesizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" fetchpriority="high" />
 
     <!-- ===== ESTRUCTURA DE DATOS (JSON-LD) PARA GOOGLE ===== -->
@@ -167,9 +167,9 @@
                         <span class="mx-2" aria-hidden="true">/</span>
                         <span aria-current="page">Huacachina Dune Buggy & Sandboarding Tour</span>
                     </nav>
-                    <h1 class="rise-in [--i:1] font-display text-display lg:text-[3.25rem] text-primary mb-6 text-balance">Huacachina Dune Buggy & Sandboarding Tour</h1>
+                    <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-6 text-balance">Huacachina Dune Buggy & Sandboarding Tour</h1>
                     <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch] mb-8">Ride up and down the Ica dunes in a tubular buggy, slide down on a sandboard and finish with a desert sunset.</p>
-                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-3.5 px-7 rounded-full whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
                         <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         <span>Book on WhatsApp</span>
                     </a>
@@ -183,43 +183,107 @@
             </div>
         </section>
 
+        <!-- Reserva -->
+        <section class="px-4 sm:px-8 pt-8 md:pt-10">
+            <div class="marigold max-w-[1280px] mx-auto rounded-card md:rounded-hero px-5 py-8 sm:px-10 sm:py-10 lg:px-12">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 mb-6">
+                    <h2 id="reservar-titulo" class="font-display text-heading-lg text-on-surface">Book tour</h2>
+                    <p class="text-sm text-on-surface-variant">Instant reply & date confirmation in English</p>
+                </div>
+                <form id="reservar" hidden aria-labelledby="reservar-titulo" data-booking="{&quot;lang&quot;: &quot;en&quot;, &quot;title&quot;: &quot;Huacachina Dune Buggy &amp; Sandboarding Tour&quot;, &quot;category&quot;: &quot;desierto&quot;, &quot;quoteOnly&quot;: false, &quot;price&quot;: 70.0, &quot;usd&quot;: 19, &quot;returnPrice&quot;: null, &quot;options&quot;: [], &quot;tax&quot;: {&quot;adult&quot;: 0, &quot;child&quot;: 0}, &quot;dunes&quot;: {&quot;peru&quot;: 4, &quot;foreign&quot;: 8.1, &quot;child&quot;: 4}, &quot;adultDunes&quot;: 8.1}" class="flex scroll-mt-32 flex-col gap-4 sm:gap-6">
+                    <div class="grid gap-4 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+                    <div class="sm:max-lg:last:odd:col-span-2">
+                        <label for="book-first" class="mb-1.5 block text-sm text-on-surface">First name</label>
+                        <input id="book-first" name="first" type="text" autocomplete="given-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
+                    </div>
+                    <div class="sm:max-lg:last:odd:col-span-2">
+                        <label for="book-last" class="mb-1.5 block text-sm text-on-surface">Last name</label>
+                        <input id="book-last" name="last" type="text" autocomplete="family-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
+                    </div>
+                    <div class="sm:max-lg:last:odd:col-span-2">
+                        <label for="book-date" class="mb-1.5 block text-sm text-on-surface">Tour date</label>
+                        <input id="book-date" name="date" type="date" required class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
+                    </div>
+                    </div>
+                    <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:gap-x-8">
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
+                        <div>
+                            <label for="book-pax" class="mb-1.5 block text-sm text-on-surface">Passengers</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-step="pax" value="-1" aria-label="Passengers: Remove one" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">−</button>
+                                <input id="book-pax" name="pax" type="number" inputmode="numeric" required value="1" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface sm:w-20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none text-center tabular-nums" />
+                                <button type="button" data-step="pax" value="1" aria-label="Passengers: Add one" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="flex min-h-12 cursor-pointer items-center gap-3 text-on-surface sm:max-w-[26ch]">
+                        <input name="hasKids" type="checkbox" class="size-5 shrink-0 accent-primary" />
+                        Travelling with children
+                    </label>
+                    <div data-kids hidden><div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
+                        <div>
+                            <label for="book-kids" class="mb-1.5 block text-sm text-on-surface">Children (5 to 16 years)</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-step="kids" value="-1" aria-label="Children (5 to 16 years): Remove one" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">−</button>
+                                <input id="book-kids" name="kids" type="number" inputmode="numeric" required value="0" aria-describedby="book-kids-note" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface sm:w-20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none text-center tabular-nums" />
+                                <button type="button" data-step="kids" value="1" aria-label="Children (5 to 16 years): Add one" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">+</button>
+                            </div>
+                        </div>
+                        <p id="book-kids-note" class="text-sm text-on-surface-variant sm:max-w-[24ch]">From age 17 they pay as adults. Under 5: please ask us.</p>
+                    </div></div>
+                    </div>
+                    <div class="mt-2 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                        <div data-summary aria-live="polite" class="grid gap-5 text-sm tabular-nums sm:grid-cols-[auto_1fr] sm:gap-x-14 lg:min-h-21"></div>
+                        <button type="submit" class="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-card bg-action px-8 py-4 text-on-action transition-colors hover:bg-action/85 active:scale-[0.98] sm:w-fit">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            <span>Book on WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
+                <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-4 px-8 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    <span>Book on WhatsApp</span>
+                </a>
+            </div>
+        </section>
+
         <!-- Datos rápidos -->
         <section class="px-4 sm:px-8 pt-8 md:pt-10">
-            <dl class="max-w-[1280px] mx-auto bg-surface-container rounded-card p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
+            <dl class="reveal max-w-[1280px] mx-auto bg-surface-container rounded-card p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">schedule</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Best golden hour slot</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Best golden hour slot</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">4:00 PM (Sunset)</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">timelapse</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Pure desert adrenaline</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Pure desert adrenaline</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">2 Hours</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">terrain</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Huacachina dunes</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Huacachina dunes</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Dune Buggy 4x4</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">speed</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Adventure activity</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Adventure activity</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Moderate</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">record_voice_over</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Highly experienced</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Highly experienced</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Pro Dune Driver</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">groups</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Sandboards included</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Sandboards included</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Small Group</dd>
                 </div>
                 <div class="col-span-2 md:col-span-2 lg:col-span-1 flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">sell</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Per person</dt>
-                    <dd class="font-medium text-on-surface text-lg leading-snug tabular-nums">S/ 70 (≈ US$ 19)</dd>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Per person</dt>
+                    <dd class="font-medium text-[0.9375rem] sm:text-base text-on-surface leading-snug tabular-nums">S/ 70 (≈ US$ 19)</dd>
                 </div>
             </dl>
         </section>
@@ -232,7 +296,7 @@
 
                     <!-- Descripción -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-7">Adventure details</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-7">Adventure details</h2>
                         <div class="flex flex-col gap-5 text-base md:text-lg text-on-surface-variant leading-relaxed max-w-[68ch]">
                             <p>The <strong>Huacachina Oasis</strong>, 5 minutes from Ica, is South America's only natural desert oasis: a palm-fringed lagoon surrounded by giant dunes of fine sand. The dune buggy and sandboarding tour is its must-do experience.</p>
                             <p>Our <strong>tubular buggies with roll cages and harnesses</strong> take you on a desert rollercoaster, driven by authorized drivers who know every dune. At the highest crests we stop so you can go <strong>sandboarding</strong>, with boards and wax included.</p>
@@ -247,7 +311,7 @@
 
                     <!-- Lo más destacado -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">What to expect on the Huacachina dune buggy tour</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">What to expect on the Huacachina dune buggy tour</h2>
                         <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
                             <li class="flex gap-4">
                                 <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">toys</span>
@@ -282,16 +346,16 @@
                     </div>
 
                     <!-- Punto de encuentro -->
-                    <div class="bg-surface-container rounded-card p-5 sm:p-10">
+                    <div class="reveal bg-surface-container rounded-card p-5 sm:p-10">
                         <h2 class="font-display text-heading-sm text-on-surface mb-5 flex items-center gap-3">
-                            <span class="material-symbols-outlined text-3xl" aria-hidden="true">location_on</span>
+                            <span class="material-symbols-outlined text-3xl text-primary" aria-hidden="true">location_on</span>
                             Meeting point & bus connections
                         </h2>
                         <div class="flex flex-col gap-4 text-on-surface-variant leading-relaxed max-w-[68ch]">
                             <p><strong>Free hotel pick-up:</strong> Complimentary pick-up from any hotel, hostel, or Airbnb in Paracas town / El Chaco area.</p>
                             <p><strong>Central meeting office:</strong> If you are staying outside the center or arriving with luggage before the tour, meet us at our boardwalk office: <a href='https://maps.google.com/?q=SolyMar+Paracas+Peru' target='_blank' rel='noopener' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary ml-1'>SolyMar Paracas (Google Maps)</a></p>
                         </div>
-                        <div class="mt-7 bg-surface-container-low rounded-chip p-5">
+                        <div class="mt-7 bg-surface rounded-chip p-5">
                             <p class="font-medium text-on-surface flex items-center gap-2 mb-1">
                                 <span class="material-symbols-outlined text-primary" aria-hidden="true">departure_board</span>
                                 Catching an evening night bus?
@@ -302,7 +366,7 @@
 
                     <!-- Qué llevar -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">What to bring</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">What to bring</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
                             <div class="flex items-start gap-4">
                                 <span class="material-symbols-outlined text-2xl text-primary shrink-0" aria-hidden="true">hiking</span>
@@ -352,7 +416,7 @@
 
                     <!-- Opiniones -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">Loved by travelers worldwide</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">Loved by travelers worldwide</h2>
                         <figure class="max-w-[60ch]">
                             <blockquote class="font-display text-heading-sm md:text-heading text-on-surface">&ldquo;Incredible experience with SolyMar! Booking was super easy, guides spoke great English, and the scenery was breathtaking. The best operator in Paracas!&rdquo;</blockquote>
                             <figcaption class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
@@ -365,61 +429,61 @@
 
                     <!-- Preguntas frecuentes -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-6">Frequently Asked Questions</h2>
-                        <div class="border-t border-on-surface/10">
-                            <details class="group border-b border-on-surface/10">
+                        <h2 class="font-display text-heading-lg text-on-surface mb-6">Frequently Asked Questions</h2>
+                        <div class="flex flex-col gap-3">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">How much does the Huacachina buggy and sandboarding tour cost?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Our tour costs S/ 70 per person and includes the tubular buggy ride, sandboards with wax, and a professional driver. The dune tax is paid separately: S/ 8.10 for foreigners, S/ 4 for Peruvians and S/ 4 for children of any nationality. We confirm the total cost before you book, with no surprises.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Our tour costs S/ 70 per person and includes the tubular buggy ride, sandboards with wax, and a professional driver. The dune tax is paid separately: S/ 8.10 for foreigners, S/ 4 for Peruvians and S/ 4 for children of any nationality. We confirm the total cost before you book, with no surprises.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">Is the Huacachina dune buggy tour safe?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">With a licensed operator, yes. All our buggies have roll cages, harness seats, and authorized, experienced desert drivers. Avoid informal street-sold tours without insurance or technical inspection; regional authorities have issued warnings about them.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">With a licensed operator, yes. All our buggies have roll cages, harness seats, and authorized, experienced desert drivers. Avoid informal street-sold tours without insurance or technical inspection; regional authorities have issued warnings about them.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">Do I need experience to go sandboarding in Huacachina?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Not at all. Beginners can slide down lying flat on their stomachs (sled style), which is extremely easy, safe, and fun. More adventurous riders can try sitting or standing.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Not at all. Beginners can slide down lying flat on their stomachs (sled style), which is extremely easy, safe, and fun. More adventurous riders can try sitting or standing.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">What is the best time for the tour?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">The 4:00 PM slot is the favorite: the sand is no longer scorching, the light is perfect for photos, and you finish watching the sunset from the top of the dunes. In summer, the early morning slot is also pleasant.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">The 4:00 PM slot is the favorite: the sand is no longer scorching, the light is perfect for photos, and you finish watching the sunset from the top of the dunes. In summer, the early morning slot is also pleasant.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">How do I get from Paracas to Huacachina?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Huacachina is about 1 hour and 20 minutes from Paracas. We can arrange a private transfer, or you can take an intercity bus to Ica plus a 10-minute taxi. We also offer the combined Paracas + Huacachina full-day tour.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Huacachina is about 1 hour and 20 minutes from Paracas. We can arrange a private transfer, or you can take an intercity bus to Ica plus a 10-minute taxi. We also offer the combined Paracas + Huacachina full-day tour.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">What should I bring?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Sunglasses or goggles (the wind kicks up sand), closed shoes, sunscreen, and your phone or camera well secured. Avoid loose items: everything must be strapped down in the buggy.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Sunglasses or goggles (the wind kicks up sand), closed shoes, sunscreen, and your phone or camera well secured. Avoid loose items: everything must be strapped down in the buggy.</p>
                             </details>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Reserva -->
+                <!-- Precio e incluidos -->
                 <aside>
                     <div class="bg-surface-container rounded-card p-5 sm:p-9 flex flex-col gap-7">
 
                         <div>
-                            <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.04em]">
+                            <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-meta">
                                 <span class="text-on-surface">Guaranteed daily departure</span>
                                 <span class="text-on-surface-variant">Small group</span>
                             </p>
@@ -430,7 +494,7 @@
                             <p class="text-sm text-on-surface-variant mt-1">Per person · No hidden booking fees</p>
                         </div>
 
-                        <div class="border-t border-on-surface/10 pt-6">
+                        <div>
                             <h2 class="font-display text-subheading text-on-surface mb-4">What's included</h2>
                             <ul class="flex flex-col gap-3 text-[0.9375rem]">
                                 <li class="flex items-start gap-2.5 text-on-surface">
@@ -461,61 +525,18 @@
                             </ul>
                         </div>
 
-                        <ul class="flex flex-col gap-2.5 text-sm border-t border-on-surface/10 pt-6">
+                        <ul class="flex flex-col gap-2.5 text-sm">
                             <li class="flex items-start gap-2.5 text-on-surface"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">event_available</span>Free cancellation up to 24h before</li>
                             <li class="flex items-start gap-2.5 text-on-surface"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">cloud_sync</span>100% full refund if canceled due to weather</li>
                             <li class="flex items-start gap-2.5 text-on-surface-variant"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">credit_card</span>Pay by card via secure link or cash on arrival</li>
                         </ul>
 
-                        <div>
-                            <form id="reservar" hidden data-booking="{&quot;lang&quot;: &quot;en&quot;, &quot;title&quot;: &quot;Huacachina Dune Buggy &amp; Sandboarding Tour&quot;, &quot;category&quot;: &quot;desierto&quot;, &quot;quoteOnly&quot;: false, &quot;price&quot;: 70.0, &quot;usd&quot;: 19, &quot;returnPrice&quot;: null, &quot;options&quot;: [], &quot;tax&quot;: {&quot;adult&quot;: 0, &quot;child&quot;: 0}, &quot;dunes&quot;: {&quot;peru&quot;: 4, &quot;foreign&quot;: 8.1, &quot;child&quot;: 4}, &quot;adultDunes&quot;: 8.1}" class="flex flex-col gap-4">
-                                <div>
-                                    <label for="book-first" class="mb-1.5 block text-sm text-on-surface">First name</label>
-                                    <input id="book-first" name="first" type="text" autocomplete="given-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
-                                </div>
-                                <div>
-                                    <label for="book-last" class="mb-1.5 block text-sm text-on-surface">Last name</label>
-                                    <input id="book-last" name="last" type="text" autocomplete="family-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
-                                </div>
-                                <div>
-                                    <label for="book-date" class="mb-1.5 block text-sm text-on-surface">Tour date</label>
-                                    <input id="book-date" name="date" type="date" required class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
-                                </div>
-                                <div>
-                                    <label for="book-pax" class="mb-1.5 block text-sm text-on-surface">Passengers</label>
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" data-step="pax" value="-1" aria-label="Passengers: Remove one" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">−</button>
-                                        <input id="book-pax" name="pax" type="number" inputmode="numeric" required value="1" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface [appearance:textfield] text-center tabular-nums" />
-                                        <button type="button" data-step="pax" value="1" aria-label="Passengers: Add one" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">+</button>
-                                    </div>
-                                </div>
-                                <label class="flex min-h-11 cursor-pointer items-center gap-3 text-on-surface">
-                                    <input name="hasKids" type="checkbox" class="size-5 shrink-0 accent-primary" />
-                                    Travelling with children
-                                </label>
-                                <div data-kids hidden><div>
-                                    <label for="book-kids" class="mb-1.5 block text-sm text-on-surface">Children (5 to 16 years)</label>
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" data-step="kids" value="-1" aria-label="Children (5 to 16 years): Remove one" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">−</button>
-                                        <input id="book-kids" name="kids" type="number" inputmode="numeric" required value="0" aria-describedby="book-kids-note" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface [appearance:textfield] text-center tabular-nums" />
-                                        <button type="button" data-step="kids" value="1" aria-label="Children (5 to 16 years): Add one" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">+</button>
-                                    </div>
-                                    <p id="book-kids-note" class="mt-2 text-sm text-on-surface-variant">From age 17 they pay as adults. Under 5: please ask us.</p>
-                                </div></div>
-                                <div data-summary aria-live="polite" class="border-t border-on-surface/10 pt-4 text-[0.9375rem] tabular-nums"></div>
-                                <button type="submit" class="flex w-full cursor-pointer items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
-                                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                                    <span>Book on WhatsApp</span>
-                                </button>
-                            </form>
-                            <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
-                                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                                <span>Book on WhatsApp</span>
-                            </a>
-                            <p class="text-sm text-on-surface-variant mt-3">Instant reply & date confirmation in English</p>
-                        </div>
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-6 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            <span>Book on WhatsApp</span>
+                        </a>
 
-                        <div class="border-t border-on-surface/10 pt-6 text-sm">
+                        <div class="text-sm">
                             <p class="text-on-surface-variant mb-3">Don't use WhatsApp? Reach out here</p>
                             <div class="flex flex-wrap gap-x-6 gap-y-2">
                                 <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20Booking%20Inquiry%3A%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour&body=Hi%20SolyMar%20Paracas%21%5Cn%5CnI%20would%20like%20to%20book%3A%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour%5CnDate%3A%5CnNumber%20of%20people%3A%5CnHotel%20in%20Paracas%3A%5CnQuestions%3A" class="inline-flex items-center gap-1.5 text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
@@ -528,7 +549,7 @@
                             </div>
                         </div>
 
-                        <p class="text-sm border-t border-on-surface/10 pt-6">
+                        <p class="text-sm">
                             <strong class="block font-medium text-on-surface">Departure schedule</strong>
                             <span class="text-on-surface-variant">* Best times are 4:00 PM and 4:30 PM to enjoy the sunset and avoid the intense midday heat.</span>
                         </p>
@@ -542,35 +563,35 @@
         <!-- Tours relacionados -->
         <section class="px-4 sm:px-8 pb-12 md:pb-24">
             <div class="max-w-[1280px] mx-auto">
-                <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">You may also like</h2>
+                <h2 class="font-display text-heading-lg text-on-surface mb-8">You may also like</h2>
                 <div class="grid gap-6 sm:grid-cols-3 sm:gap-8">
-                <a href="paracas-huacachina-full-day" class="group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
+                <a href="paracas-huacachina-full-day" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
                     <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" src="../img/w/huacachina-1376.webp" srcset="../img/w/huacachina-480.webp 480w, ../img/w/huacachina-680.webp 680w, ../img/w/huacachina-960.webp 960w, ../img/w/huacachina-1264.webp 1264w, ../img/w/huacachina-1376.webp 1376w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Paracas & Huacachina One-Day Tour" loading="lazy" decoding="async" />
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="../img/w/huacachina-1376.webp" srcset="../img/w/huacachina-480.webp 480w, ../img/w/huacachina-680.webp 680w, ../img/w/huacachina-960.webp 960w, ../img/w/huacachina-1264.webp 1264w, ../img/w/huacachina-1376.webp 1376w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Paracas & Huacachina One-Day Tour" loading="lazy" decoding="async" />
                     </div>
                     <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-[0.04em] text-on-surface-variant">Desert</span>
-                        <h3 class="font-display text-base sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Paracas & Huacachina One-Day Tour</h3>
+                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">Desert</span>
+                        <h3 class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Paracas & Huacachina One-Day Tour</h3>
                         <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">From S/ 190 (≈ US$ 52)</p>
                     </div>
                 </a>
-                <a href="adrenarena" class="group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
+                <a href="adrenarena" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
                     <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" src="../img/w/adrenarena-1264.webp" srcset="../img/w/adrenarena-480.webp 480w, ../img/w/adrenarena-680.webp 680w, ../img/w/adrenarena-960.webp 960w, ../img/w/adrenarena-1264.webp 1264w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Adrenarena Paracas: Buggies & Sandboarding" loading="lazy" decoding="async" />
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="../img/w/adrenarena-1264.webp" srcset="../img/w/adrenarena-480.webp 480w, ../img/w/adrenarena-680.webp 680w, ../img/w/adrenarena-960.webp 960w, ../img/w/adrenarena-1264.webp 1264w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Adrenarena Paracas: Buggies & Sandboarding" loading="lazy" decoding="async" />
                     </div>
                     <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-[0.04em] text-on-surface-variant">Desert</span>
-                        <h3 class="font-display text-base sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Adrenarena Paracas: Buggies & Sandboarding</h3>
+                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">Desert</span>
+                        <h3 class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Adrenarena Paracas: Buggies & Sandboarding</h3>
                         <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">From S/ 150 (≈ US$ 40)</p>
                     </div>
                 </a>
-                <a href="ruta-del-pisco-bodegas-ica" class="group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
+                <a href="ruta-del-pisco-bodegas-ica" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
                     <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" src="../img/w/ruta-del-pisco-1376.webp" srcset="../img/w/ruta-del-pisco-480.webp 480w, ../img/w/ruta-del-pisco-680.webp 680w, ../img/w/ruta-del-pisco-960.webp 960w, ../img/w/ruta-del-pisco-1264.webp 1264w, ../img/w/ruta-del-pisco-1376.webp 1376w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Pisco Route in Ica: Winery Tour & Tastings" loading="lazy" decoding="async" />
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="../img/w/ruta-del-pisco-1376.webp" srcset="../img/w/ruta-del-pisco-480.webp 480w, ../img/w/ruta-del-pisco-680.webp 680w, ../img/w/ruta-del-pisco-960.webp 960w, ../img/w/ruta-del-pisco-1264.webp 1264w, ../img/w/ruta-del-pisco-1376.webp 1376w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Pisco Route in Ica: Winery Tour & Tastings" loading="lazy" decoding="async" />
                     </div>
                     <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-[0.04em] text-on-surface-variant">Culture & History</span>
-                        <h3 class="font-display text-base sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Pisco Route in Ica: Winery Tour & Tastings</h3>
+                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">Culture & History</span>
+                        <h3 class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Pisco Route in Ica: Winery Tour & Tastings</h3>
                         <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">From S/ 80 (≈ US$ 22)</p>
                     </div>
                 </a>
@@ -580,8 +601,8 @@
 
         <!-- Por qué elegirnos -->
         <section class="px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-                <h2 class="lg:col-span-4 font-display text-heading md:text-heading-lg text-on-surface text-balance">Why book with SolyMar Paracas</h2>
+            <div class="max-w-[1280px] mx-auto reveal bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+                <h2 class="lg:col-span-4 font-display text-heading-lg text-on-surface text-balance">Why book with SolyMar Paracas</h2>
                 <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
                     <li class="flex gap-4">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">shield</span>
@@ -605,34 +626,34 @@
 
         <!-- Reserva final -->
         <section class="py-14 md:py-28 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto bg-tertiary text-on-tertiary rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
+            <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
-                    <p class="text-xs uppercase tracking-[0.04em] mb-4">Limited spots per departure</p>
-                    <h2 class="font-display text-heading sm:text-heading-lg md:text-display mb-5 md:mb-6 text-balance">Ready to start your Paracas adventure?</h2>
+                    <p class="text-xs uppercase tracking-meta mb-4">Limited spots per departure</p>
+                    <h2 class="font-display text-display mb-5 md:mb-6 text-balance">Ready to start your Paracas adventure?</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">Get in touch with us today to secure your seats. We confirm your booking in minutes with flexible options!</p>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-on-tertiary text-white py-3.5 px-7 rounded-full whitespace-nowrap transition-opacity hover:opacity-85 active:scale-[0.98]">
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
                             <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                             <span>Book on WhatsApp</span>
                         </a>
-                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20Booking%20Inquiry%3A%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour&body=Hi%20SolyMar%20Paracas%21%5Cn%5CnI%20would%20like%20to%20book%3A%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour%5CnDate%3A%5CnNumber%20of%20people%3A%5CnHotel%20in%20Paracas%3A%5CnQuestions%3A" class="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-tertiary transition-colors hover:bg-on-tertiary hover:text-white">
+                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20Booking%20Inquiry%3A%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour&body=Hi%20SolyMar%20Paracas%21%5Cn%5CnI%20would%20like%20to%20book%3A%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour%5CnDate%3A%5CnNumber%20of%20people%3A%5CnHotel%20in%20Paracas%3A%5CnQuestions%3A" class="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-surface transition-colors hover:bg-on-surface hover:text-surface">
                             <span class="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
                             <span>Send email</span>
                         </a>
                     </div>
-                    <p class="text-sm text-on-tertiary/75 mt-8">Pay by card via secure payment link or cash on arrival · Free cancellation up to 24h before</p>
+                    <p class="text-sm text-on-surface-variant mt-8">Pay by card via secure payment link or cash on arrival · Free cancellation up to 24h before</p>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Reserva fija en móvil -->
-    <div id="mobile-book-bar" class="fixed inset-x-0 bottom-0 z-[900] lg:hidden flex items-center justify-between gap-4 bg-surface/95 backdrop-blur-md border-t border-on-surface/10 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div id="mobile-book-bar" class="fixed inset-x-0 bottom-0 z-[900] lg:hidden flex items-center justify-between gap-4 bg-surface-container-low rounded-t-card px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div class="min-w-0">
             <p class="text-xs text-on-surface-variant truncate">Per person</p>
             <p class="font-display text-lg text-on-surface leading-tight whitespace-nowrap tabular-nums">S/ 70</p>
         </div>
-        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-tertiary text-on-tertiary py-3 px-5 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hi%21%20I%27d%20like%20to%20book%20the%20Huacachina%20Dune%20Buggy%20%26%20Sandboarding%20Tour.%20Date%3A%20___%20%C2%B7%20People%3A%20___" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-action text-on-action py-3 px-5 rounded-card text-sm whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
             <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
             <span>Book on WhatsApp</span>
         </a>
@@ -640,10 +661,10 @@
 
     <footer class="footer"></footer>
 
-    <script src="../js/header.js?v=2026122302" defer></script>
-    <script src="../js/footer.js?v=2026122302" defer></script>
-    <script src="../js/booking.js?v=2026122302" defer></script>
-    <script src="../js/hero-slider.js?v=2026122302" defer></script>
+    <script src="../js/header.js?v=2026122303" defer></script>
+    <script src="../js/footer.js?v=2026122303" defer></script>
+    <script src="../js/booking.js?v=2026122303" defer onerror="document.getElementById('reservar').remove()"></script>
+    <script src="../js/hero-slider.js?v=2026122303" defer></script>
 </body>
 
 </html>

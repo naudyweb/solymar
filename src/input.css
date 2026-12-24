@@ -26,25 +26,22 @@
   src: url("fonts/material-symbols-outlined.woff2") format("woff2");
 }
 
-/* Identidad "Raus" (ver design.md) con los colores del logo SolyMar: papel crema,
-   azul marino del logotipo (#262262) para todo el texto, azul mar (primary, el
-   #27aae1 del logo oscurecido para leerse sobre crema) para el titular del hero,
-   enlaces e iconos, celeste (secondary-container) para paneles de acento y el
-   naranja del sol (tertiary, #fbb040) como único acento fuerte: botones de reserva
-   y bloque de reserva final. Sin sombras: la profundidad sale de capas de color. */
+/* Identidad "Editorial Coastal Journal" (ver design.md): papel crema como lienzo, tinta
+   carbón, pino solo como acento (titular del hero, enlaces, iconos), nieve para los
+   contenedores, celeste para los paneles "nosotros" y marigold solo como superficie de
+   reserva (clase `marigold`). Los botones de acción usan action/on-action.
+   Sin sombras: la profundidad sale de capas de color. */
 @theme {
-  --color-primary: #0b6a9e;
-  --color-primary-container: #084f77;
-  --color-secondary: #262262;
-  --color-secondary-container: #ddf0f9;
-  --color-tertiary: #fbb040;
-  --color-tertiary-container: #f59e1b;
-  --color-on-tertiary: #262262;
+  --color-primary: #006434;
+  --color-secondary-container: #a6dfff;
+  --color-tertiary: #fcbd1c;
+  --color-action: #23212c;
+  --color-on-action: #ffffff;
   --color-surface: #f7f0e1;
-  --color-surface-container: #efe4cc;
+  --color-surface-container: #ffffff;
   --color-surface-container-low: #ffffff;
-  --color-on-surface: #262262;
-  --color-on-surface-variant: #57567d;
+  --color-on-surface: #23212c;
+  --color-on-surface-variant: #55525e;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -58,59 +55,73 @@
   --text-heading: 1.75rem;
   --text-heading--line-height: 1.07;
   --text-heading--letter-spacing: -0.015em;
+  /* Estos tres ya son responsivos: el valor móvil está en el @media de abajo. */
   --text-heading-lg: 2.25rem;
-  --text-heading-lg--line-height: 1.05;
+  --text-heading-lg--line-height: 1;
   --text-heading-lg--letter-spacing: -0.02em;
   --text-display: 2.5rem;
-  --text-display--line-height: 1;
+  --text-display--line-height: 0.95;
   --text-display--letter-spacing: -0.02em;
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 0.95;
+  --text-display-lg--letter-spacing: -0.02em;
+  --tracking-meta: 0.44px;
+  --leading-relaxed: 1.5;
 
   --radius-chip: 12px;
   --radius-card: 20px;
   --radius-hero: 40px;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (width < 48rem) {
+  :root {
+    --text-heading-lg: 1.625rem;
+    --text-heading-lg--line-height: 1.08;
+    --text-display: 1.75rem;
+    --text-display--line-height: 1.05;
+    --text-display--letter-spacing: -0.015em;
+    --text-display-lg: 2rem;
+    --text-display-lg--line-height: 1;
+  }
 }
 
 @source "../**/*.html";
 @source "../js/**/*.js";
 @source "../generate_pages.py";
 
-/* Modo oscuro: noche azul marino en vez de crema. El naranja del sol no cambia
-   (sigue con texto marino); el azul mar pasa al celeste del logo.
+/* Modo oscuro: los mismos roles de noche. El lienzo pasa a carbón y la tinta a papel, el
+   pino se aclara para leerse, el marigold no cambia y los botones de acción se invierten.
    Por defecto sigue al sistema; el botón del header fija <html data-theme="light|dark">
    (guardado en localStorage) y eso tiene prioridad. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-primary: #70c6e5;
-    --color-primary-container: #9fd8ee;
-    --color-secondary: #f7f0e1;
-    --color-secondary-container: #16304a;
-    --color-tertiary: #fbb040;
-    --color-tertiary-container: #fcc46e;
-    --color-on-tertiary: #262262;
-    --color-surface: #14162b;
-    --color-surface-container: #1e2142;
-    --color-surface-container-low: #262a52;
+    --color-primary: #7fd3a4;
+    --color-secondary-container: #1f3d4d;
+    --color-action: #f7f0e1;
+    --color-on-action: #23212c;
+    --color-surface: #23212c;
+    --color-surface-container: #322e38;
+    --color-surface-container-low: #3e3943;
     --color-on-surface: #f7f0e1;
-    --color-on-surface-variant: #c3c4dc;
+    --color-on-surface-variant: #cfc7ba;
   }
 }
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-primary: #70c6e5;
-    --color-primary-container: #9fd8ee;
-    --color-secondary: #f7f0e1;
-    --color-secondary-container: #16304a;
-    --color-tertiary: #fbb040;
-    --color-tertiary-container: #fcc46e;
-    --color-on-tertiary: #262262;
-    --color-surface: #14162b;
-    --color-surface-container: #1e2142;
-    --color-surface-container-low: #262a52;
+    --color-primary: #7fd3a4;
+    --color-secondary-container: #1f3d4d;
+    --color-action: #f7f0e1;
+    --color-on-action: #23212c;
+    --color-surface: #23212c;
+    --color-surface-container: #322e38;
+    --color-surface-container-low: #3e3943;
     --color-on-surface: #f7f0e1;
-    --color-on-surface-variant: #c3c4dc;
+    --color-on-surface-variant: #cfc7ba;
 }
 
 /* `dark:` sigue la misma regla: sistema salvo que el usuario elija. */
@@ -135,10 +146,14 @@
   }
   strong,
   b {
-    font-weight: 600;
+    font-weight: 500;
+  }
+  ::selection {
+    background: #fcbd1c;
+    color: #23212c;
   }
   :focus-visible {
-    outline: 2px solid var(--color-secondary);
+    outline: 2px solid var(--color-on-surface);
     outline-offset: 3px;
   }
   summary::-webkit-details-marker {
@@ -149,10 +164,12 @@
     font-weight: normal;
     font-style: normal;
     font-size: 24px;
-    line-height: 1;
+    /* Las clases text-* traen su interlineado y recortarían el icono. */
+    line-height: 1 !important;
     letter-spacing: normal;
     text-transform: none;
     display: inline-block;
+    flex-shrink: 0;
     width: 1em;
     height: 1em;
     overflow: hidden;
@@ -167,7 +184,27 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 300;
+}
+
+/* Bloques de reserva: superficie marigold igual en ambos temas. Redefine los tokens para que
+   todo lo que va dentro (campos nieve, tinta y botones carbón) se lea sobre ella. */
+@utility marigold {
+  --color-primary: #23212c;
+  --color-action: #23212c;
+  --color-on-action: #ffffff;
+  --color-surface: #f7f0e1;
+  --color-surface-container-low: #ffffff;
+  --color-on-surface: #23212c;
+  --color-on-surface-variant: #403b38;
+  color-scheme: light;
+  background-color: var(--color-tertiary);
+  color: var(--color-on-surface);
+
+  & ::selection {
+    background: #23212c;
+    color: #ffffff;
+  }
 }
 
 /* Carruseles horizontales en móvil: se deslizan con el dedo, sin barra visible. */
@@ -181,7 +218,7 @@
 @utility rise-in {
   @media (prefers-reduced-motion: no-preference) {
     opacity: 0;
-    animation: rise-in 0.9s var(--ease-out-soft) forwards;
+    animation: rise-in 650ms var(--ease-out-soft) forwards;
     animation-delay: calc(var(--i, 0) * 120ms);
   }
 }
@@ -197,7 +234,19 @@
   }
 }
 
-/* Slideshows del hero (.hero-slider, puede haber varios por página): fundido con desenfoque + zoom lento, sin controles. */
+/* Entrada de tarjetas y paneles al hacer scroll. Sin soporte de animation-timeline, o al
+   imprimir, el contenido está visible desde el principio. */
+@utility reveal {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: rise-in var(--ease-out-soft) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
+}
+
+/* Slideshows del hero (.hero-slider, puede haber varios por página): fundido + zoom lento, sin controles. */
 @layer components {
   .hero-slide {
     position: absolute;
@@ -218,16 +267,35 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero-slider.is-ready .hero-slide {
-      filter: blur(15px);
-      transition: opacity 3s ease-in-out, filter 3.5s ease-in-out;
+      transition: opacity 3s ease-in-out;
       animation: kenburns 8s linear infinite alternate;
-      will-change: opacity, filter, transform;
+      will-change: opacity, transform;
     }
     .hero-slider.is-ready .hero-slide.is-active,
     .hero-slide.is-active {
-      filter: blur(0);
       animation: kenburns 8s linear infinite alternate;
     }
+
+    /* Parallax: el marco da la línea de tiempo (su overflow-hidden anularía view()) y se mueve
+       el contenedor de fotos, porque cada foto ya usa transform para el zoom. */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      :has(> .hero-slider) {
+        view-timeline: --hero;
+      }
+      .hero-slider {
+        animation: hero-parallax linear both;
+        animation-timeline: --hero;
+      }
+    }
+  }
+}
+
+@keyframes hero-parallax {
+  from {
+    transform: translateY(-5%) scale(1.1);
+  }
+  to {
+    transform: translateY(5%) scale(1.1);
   }
 }
 
@@ -237,5 +305,19 @@
   }
   to {
     transform: scale(1.12);
+  }
+}
+
+/* Barra de reserva: con JS el formulario ocupa su sitio desde el primer pintado, para que no
+   salte la página cuando booking.js lo active. Si booking.js no carga, el <script> lo quita
+   y queda el botón directo de WhatsApp. */
+@layer base {
+  @media (scripting: enabled) {
+    #reservar[hidden] {
+      display: flex !important;
+    }
+    #reservar[hidden] ~ #reservar-sin-js {
+      display: none !important;
+    }
   }
 }

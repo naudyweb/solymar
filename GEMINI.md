@@ -71,8 +71,8 @@ bash upload.sh
 2. **Invalidación de caché (`ASSET_VERSION`):**
    - `.htaccess` cachea CSS y JS por 1 mes y fuentes WOFF2 por 1 año.
    - Al modificar `css/style.css` o cualquier archivo en `js/*.js`, incrementar `ASSET_VERSION` (p. ej. `2026110201`) en `generate_pages.py` y actualizar el parámetro `?v=` en las páginas manuales (`index.html`, `en/index.html`, `blog/*.html`, `en/blog/*.html`).
-3. **Sistema de diseño ("Raus") y Modo Oscuro:**
-   - Usar siempre los tokens semánticos definidos en `src/input.css`: `bg-surface`, `bg-surface-container`, `bg-surface-container-low`, `bg-secondary-container`, `text-on-surface`, `text-on-surface-variant`, `text-primary`, `bg-tertiary`, `text-on-tertiary`, y radios `rounded-chip`, `rounded-card`, `rounded-hero`.
+3. **Sistema de diseño ("Editorial Coastal Journal", ver `design.md`) y Modo Oscuro:**
+   - Usar siempre los tokens semánticos definidos en `src/input.css`: `bg-surface`, `bg-surface-container`, `bg-surface-container-low`, `bg-secondary-container`, `text-on-surface`, `text-on-surface-variant`, `text-primary`, `bg-action`, `text-on-action`, la utilidad `marigold` para bloques de reserva, y radios `rounded-chip`, `rounded-card`, `rounded-hero`.
    - Cada página incluye en `<head>` el script inline que aplica `data-theme="light|dark"` desde `localStorage` antes del primer pintado.
 4. **URLs limpias:**
    - Todos los enlaces internos se escriben sin extensión `.html` (`islas-ballestas`, `tours`, `blog/`).

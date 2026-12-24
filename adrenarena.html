@@ -33,7 +33,7 @@
     <meta name="twitter:description" content="Paseo en buggy tubular con chofer y sandboard en un parque privado con dunas de hasta 150 m, a 15 minutos de Paracas y sin necesidad de viajar a Ica.">
     <meta name="twitter:image" content="https://solymarparacas.com/img/adrenarena.jpg">
     <!-- ===== FIN SEO ===== -->
-    <link rel="stylesheet" href="css/style.css?v=2026122302" />
+    <link rel="stylesheet" href="css/style.css?v=2026122303" />
     <link rel="preload" as="image" imagesrcset="img/w/adrenarena-480.webp 480w, img/w/adrenarena-680.webp 680w, img/w/adrenarena-960.webp 960w, img/w/adrenarena-1264.webp 1264w" imagesizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" fetchpriority="high" />
 
     <!-- ===== ESTRUCTURA DE DATOS (JSON-LD) PARA GOOGLE ===== -->
@@ -159,9 +159,9 @@
                         <span class="mx-2" aria-hidden="true">/</span>
                         <span aria-current="page">Adrenarena Paracas: Buggies y Sandboard</span>
                     </nav>
-                    <h1 class="rise-in [--i:1] font-display text-display lg:text-[3.25rem] text-primary mb-6 text-balance">Adrenarena Paracas: Buggies y Sandboard</h1>
+                    <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-6 text-balance">Adrenarena Paracas: Buggies y Sandboard</h1>
                     <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch] mb-8">Haz sandboard en Paracas y recorre las dunas en un tubular con chofer, dentro de un parque privado en el desierto.</p>
-                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-3.5 px-7 rounded-full whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
                         <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         <span>Reservar por WhatsApp</span>
                     </a>
@@ -174,43 +174,107 @@
             </div>
         </section>
 
+        <!-- Reserva -->
+        <section class="px-4 sm:px-8 pt-8 md:pt-10">
+            <div class="marigold max-w-[1280px] mx-auto rounded-card md:rounded-hero px-5 py-8 sm:px-10 sm:py-10 lg:px-12">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 mb-6">
+                    <h2 id="reservar-titulo" class="font-display text-heading-lg text-on-surface">Reservar tour</h2>
+                    <p class="text-sm text-on-surface-variant">Respuesta inmediata y confirmación de fecha</p>
+                </div>
+                <form id="reservar" hidden aria-labelledby="reservar-titulo" data-booking="{&quot;lang&quot;: &quot;es&quot;, &quot;title&quot;: &quot;Adrenarena Paracas: Buggies y Sandboard&quot;, &quot;category&quot;: &quot;desierto&quot;, &quot;quoteOnly&quot;: false, &quot;price&quot;: 150.0, &quot;usd&quot;: 40, &quot;returnPrice&quot;: null, &quot;options&quot;: [], &quot;tax&quot;: null, &quot;dunes&quot;: null, &quot;adultDunes&quot;: null}" class="flex scroll-mt-32 flex-col gap-4 sm:gap-6">
+                    <div class="grid gap-4 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+                    <div class="sm:max-lg:last:odd:col-span-2">
+                        <label for="book-first" class="mb-1.5 block text-sm text-on-surface">Nombre</label>
+                        <input id="book-first" name="first" type="text" autocomplete="given-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
+                    </div>
+                    <div class="sm:max-lg:last:odd:col-span-2">
+                        <label for="book-last" class="mb-1.5 block text-sm text-on-surface">Apellido</label>
+                        <input id="book-last" name="last" type="text" autocomplete="family-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
+                    </div>
+                    <div class="sm:max-lg:last:odd:col-span-2">
+                        <label for="book-date" class="mb-1.5 block text-sm text-on-surface">Fecha del tour</label>
+                        <input id="book-date" name="date" type="date" required class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
+                    </div>
+                    </div>
+                    <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:gap-x-8">
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
+                        <div>
+                            <label for="book-pax" class="mb-1.5 block text-sm text-on-surface">Pasajeros</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-step="pax" value="-1" aria-label="Pasajeros: Quitar uno" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">−</button>
+                                <input id="book-pax" name="pax" type="number" inputmode="numeric" required value="1" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface sm:w-20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none text-center tabular-nums" />
+                                <button type="button" data-step="pax" value="1" aria-label="Pasajeros: Añadir uno" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="flex min-h-12 cursor-pointer items-center gap-3 text-on-surface sm:max-w-[26ch]">
+                        <input name="hasKids" type="checkbox" class="size-5 shrink-0 accent-primary" />
+                        Viajan niños
+                    </label>
+                    <div data-kids hidden><div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
+                        <div>
+                            <label for="book-kids" class="mb-1.5 block text-sm text-on-surface">Niños (5 a 16 años)</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-step="kids" value="-1" aria-label="Niños (5 a 16 años): Quitar uno" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">−</button>
+                                <input id="book-kids" name="kids" type="number" inputmode="numeric" required value="0" aria-describedby="book-kids-note" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface sm:w-20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none text-center tabular-nums" />
+                                <button type="button" data-step="kids" value="1" aria-label="Niños (5 a 16 años): Añadir uno" class="size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40">+</button>
+                            </div>
+                        </div>
+                        <p id="book-kids-note" class="text-sm text-on-surface-variant sm:max-w-[24ch]">Desde los 17 pagan como adultos. Menores de 5: consultar.</p>
+                    </div></div>
+                    </div>
+                    <div class="mt-2 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                        <div data-summary aria-live="polite" class="grid gap-5 text-sm tabular-nums sm:grid-cols-[auto_1fr] sm:gap-x-14 lg:min-h-21"></div>
+                        <button type="submit" class="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-card bg-action px-8 py-4 text-on-action transition-colors hover:bg-action/85 active:scale-[0.98] sm:w-fit">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            <span>Reservar por WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
+                <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-4 px-8 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    <span>Reservar por WhatsApp</span>
+                </a>
+            </div>
+        </section>
+
         <!-- Datos rápidos -->
         <section class="px-4 sm:px-8 pt-8 md:pt-10">
-            <dl class="max-w-[1280px] mx-auto bg-surface-container rounded-card p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
+            <dl class="reveal max-w-[1280px] mx-auto bg-surface-container rounded-card p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">schedule</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Turnos mañana y tarde</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Turnos mañana y tarde</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Previa reserva</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">timelapse</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Experiencia completa</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Experiencia completa</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">3 - 4 Horas</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">terrain</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Aventura extrema desierto</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Aventura extrema desierto</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Parque Mega Dunas</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">speed</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Para amantes de emoción</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Para amantes de emoción</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Moderado - Alto</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">record_voice_over</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Personal certificado</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Personal certificado</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Instructores Expertos</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">groups</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Equipos de seguridad inc.</dt>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Equipos de seguridad inc.</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">Grupo Reducido</dd>
                 </div>
                 <div class="col-span-2 md:col-span-2 lg:col-span-1 flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">sell</span>
-                    <dt class="order-last text-xs uppercase tracking-[0.04em] text-on-surface-variant leading-snug">Por persona</dt>
-                    <dd class="font-medium text-on-surface text-lg leading-snug tabular-nums">S/ 150 (≈ US$ 40)</dd>
+                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">Por persona</dt>
+                    <dd class="font-medium text-[0.9375rem] sm:text-base text-on-surface leading-snug tabular-nums">S/ 150 (≈ US$ 40)</dd>
                 </div>
             </dl>
         </section>
@@ -223,7 +287,7 @@
 
                     <!-- Descripción -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-7">Detalles de la experiencia</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-7">Detalles de la experiencia</h2>
                         <div class="flex flex-col gap-5 text-base md:text-lg text-on-surface-variant leading-relaxed max-w-[68ch]">
                             <p><strong>Adrenarena</strong> es un parque de aventura privado ubicado a las afueras de Paracas, diseñado exclusivamente para el turismo de aventura en el desierto.</p>
                             <p>Con dunas de hasta 150 metros de altura, es el lugar ideal para subir a bordo de potentes buggies todoterreno y deslizarte a toda velocidad en tablas de sandboard.</p>
@@ -238,7 +302,7 @@
 
                     <!-- Lo más destacado -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">Sandboard y tubulares en Adrenarena</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">Sandboard y tubulares en Adrenarena</h2>
                         <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
                             <li class="flex gap-4">
                                 <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">toys</span>
@@ -273,16 +337,16 @@
                     </div>
 
                     <!-- Punto de encuentro -->
-                    <div class="bg-surface-container rounded-card p-5 sm:p-10">
+                    <div class="reveal bg-surface-container rounded-card p-5 sm:p-10">
                         <h2 class="font-display text-heading-sm text-on-surface mb-5 flex items-center gap-3">
-                            <span class="material-symbols-outlined text-3xl" aria-hidden="true">location_on</span>
+                            <span class="material-symbols-outlined text-3xl text-primary" aria-hidden="true">location_on</span>
                             Punto de encuentro y conexión de buses
                         </h2>
                         <div class="flex flex-col gap-4 text-on-surface-variant leading-relaxed max-w-[68ch]">
                             <p><strong>Recojo gratuito en hotel:</strong> Te recogemos directamente en tu hotel u hostal en Paracas / El Chaco.</p>
                             <p><strong>Oficina central:</strong> Si te hospedas fuera del centro o llegas con maletas antes del tour, te esperamos en nuestra oficina en el malecón El Chaco: <a href='https://maps.google.com/?q=SolyMar+Paracas+Peru' target='_blank' rel='noopener' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary ml-1'>SolyMar Paracas (Google Maps)</a></p>
                         </div>
-                        <div class="mt-7 bg-surface-container-low rounded-chip p-5">
+                        <div class="mt-7 bg-surface rounded-chip p-5">
                             <p class="font-medium text-on-surface flex items-center gap-2 mb-1">
                                 <span class="material-symbols-outlined text-primary" aria-hidden="true">departure_board</span>
                                 ¿Tomas un bus nocturno esa misma noche?
@@ -293,7 +357,7 @@
 
                     <!-- Qué llevar -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">Qué llevar</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">Qué llevar</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
                             <div class="flex items-start gap-4">
                                 <span class="material-symbols-outlined text-2xl text-primary shrink-0" aria-hidden="true">hiking</span>
@@ -343,7 +407,7 @@
 
                     <!-- Opiniones -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">La experiencia de nuestros clientes</h2>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">La experiencia de nuestros clientes</h2>
                         <figure class="max-w-[60ch]">
                             <blockquote class="font-display text-heading-sm md:text-heading text-on-surface">&ldquo;Excelente servicio de inicio a fin. Todo muy puntual, el guía fue súper atento y las vistas son increíbles. 100% recomendados en Paracas.&rdquo;</blockquote>
                             <figcaption class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
@@ -356,54 +420,54 @@
 
                     <!-- Preguntas frecuentes -->
                     <div>
-                        <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-6">Preguntas Frecuentes</h2>
-                        <div class="border-t border-on-surface/10">
-                            <details class="group border-b border-on-surface/10">
+                        <h2 class="font-display text-heading-lg text-on-surface mb-6">Preguntas Frecuentes</h2>
+                        <div class="flex flex-col gap-3">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Cuánto cuesta la entrada a Adrenarena?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">La experiencia cuesta S/ 150 por persona e incluye el ingreso al parque privado, el recorrido en buggy tubular con chofer especializado, las tablas de sandboard y la asistencia de guías en las dunas. El traslado desde Paracas está disponible bajo solicitud.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">La experiencia cuesta S/ 150 por persona e incluye el ingreso al parque privado, el recorrido en buggy tubular con chofer especializado, las tablas de sandboard y la asistencia de guías en las dunas. El traslado desde Paracas está disponible bajo solicitud.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Es apto para todas las edades?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Sí, el parque cuenta con circuitos adaptados. Ofrecemos paseos familiares pausados y circuitos de pura adrenalina para jóvenes de espíritu aventurero.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Sí, el parque cuenta con circuitos adaptados. Ofrecemos paseos familiares pausados y circuitos de pura adrenalina para jóvenes de espíritu aventurero.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Qué diferencia hay entre Adrenarena y Huacachina?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Adrenarena está en Paracas, a solo 15 minutos del pueblo principal, y es un parque privado controlado: rutas exclusivas, sin cruces con otros vehículos y sin necesidad de viajar 1 hora 20 minutos hasta Ica.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Adrenarena está en Paracas, a solo 15 minutos del pueblo principal, y es un parque privado controlado: rutas exclusivas, sin cruces con otros vehículos y sin necesidad de viajar 1 hora 20 minutos hasta Ica.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Qué debo llevar?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Ropa cómoda, zapatillas deportivas cerradas, bloqueador solar y lentes para proteger los ojos del viento y la arena. Tu cámara o celular debe ir bien asegurado dentro del buggy.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Ropa cómoda, zapatillas deportivas cerradas, bloqueador solar y lentes para proteger los ojos del viento y la arena. Tu cámara o celular debe ir bien asegurado dentro del buggy.</p>
                             </details>
-                            <details class="group border-b border-on-surface/10">
+                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Cuál es el mejor horario para ir?</h3>
-                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">add</span>
+                                    <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
-                                <p class="pb-6 pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Los turnos de tarde desde las 3:30 PM son los favoritos: la arena ya no quema para el sandboard y el circuito termina con la luz dorada del atardecer sobre las dunas.</p>
+                                <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Los turnos de tarde desde las 3:30 PM son los favoritos: la arena ya no quema para el sandboard y el circuito termina con la luz dorada del atardecer sobre las dunas.</p>
                             </details>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Reserva -->
+                <!-- Precio e incluidos -->
                 <aside>
                     <div class="bg-surface-container rounded-card p-5 sm:p-9 flex flex-col gap-7">
 
                         <div>
-                            <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.04em]">
+                            <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-meta">
                                 <span class="text-on-surface">Salida diaria garantizada</span>
                                 <span class="text-on-surface-variant">Grupo reducido</span>
                             </p>
@@ -414,7 +478,7 @@
                             <p class="text-sm text-on-surface-variant mt-1">Por persona · Sin cargos ocultos</p>
                         </div>
 
-                        <div class="border-t border-on-surface/10 pt-6">
+                        <div>
                             <h2 class="font-display text-subheading text-on-surface mb-4">Qué incluye</h2>
                             <ul class="flex flex-col gap-3 text-[0.9375rem]">
                                 <li class="flex items-start gap-2.5 text-on-surface">
@@ -441,61 +505,18 @@
                             </ul>
                         </div>
 
-                        <ul class="flex flex-col gap-2.5 text-sm border-t border-on-surface/10 pt-6">
+                        <ul class="flex flex-col gap-2.5 text-sm">
                             <li class="flex items-start gap-2.5 text-on-surface"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">event_available</span>Cancelación gratuita hasta 24h antes</li>
                             <li class="flex items-start gap-2.5 text-on-surface"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">cloud_sync</span>Reembolso 100% si se cancela por clima</li>
                             <li class="flex items-start gap-2.5 text-on-surface-variant"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">credit_card</span>Paga con tarjeta por link seguro o efectivo</li>
                         </ul>
 
-                        <div>
-                            <form id="reservar" hidden data-booking="{&quot;lang&quot;: &quot;es&quot;, &quot;title&quot;: &quot;Adrenarena Paracas: Buggies y Sandboard&quot;, &quot;category&quot;: &quot;desierto&quot;, &quot;quoteOnly&quot;: false, &quot;price&quot;: 150.0, &quot;usd&quot;: 40, &quot;returnPrice&quot;: null, &quot;options&quot;: [], &quot;tax&quot;: null, &quot;dunes&quot;: null, &quot;adultDunes&quot;: null}" class="flex flex-col gap-4">
-                                <div>
-                                    <label for="book-first" class="mb-1.5 block text-sm text-on-surface">Nombre</label>
-                                    <input id="book-first" name="first" type="text" autocomplete="given-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
-                                </div>
-                                <div>
-                                    <label for="book-last" class="mb-1.5 block text-sm text-on-surface">Apellido</label>
-                                    <input id="book-last" name="last" type="text" autocomplete="family-name" required pattern=".*\S.*" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
-                                </div>
-                                <div>
-                                    <label for="book-date" class="mb-1.5 block text-sm text-on-surface">Fecha del tour</label>
-                                    <input id="book-date" name="date" type="date" required class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface" />
-                                </div>
-                                <div>
-                                    <label for="book-pax" class="mb-1.5 block text-sm text-on-surface">Pasajeros</label>
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" data-step="pax" value="-1" aria-label="Pasajeros: Quitar uno" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">−</button>
-                                        <input id="book-pax" name="pax" type="number" inputmode="numeric" required value="1" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface [appearance:textfield] text-center tabular-nums" />
-                                        <button type="button" data-step="pax" value="1" aria-label="Pasajeros: Añadir uno" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">+</button>
-                                    </div>
-                                </div>
-                                <label class="flex min-h-11 cursor-pointer items-center gap-3 text-on-surface">
-                                    <input name="hasKids" type="checkbox" class="size-5 shrink-0 accent-primary" />
-                                    Viajan niños
-                                </label>
-                                <div data-kids hidden><div>
-                                    <label for="book-kids" class="mb-1.5 block text-sm text-on-surface">Niños (5 a 16 años)</label>
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" data-step="kids" value="-1" aria-label="Niños (5 a 16 años): Quitar uno" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">−</button>
-                                        <input id="book-kids" name="kids" type="number" inputmode="numeric" required value="0" aria-describedby="book-kids-note" class="block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface [appearance:textfield] text-center tabular-nums" />
-                                        <button type="button" data-step="kids" value="1" aria-label="Niños (5 a 16 años): Añadir uno" class="size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40">+</button>
-                                    </div>
-                                    <p id="book-kids-note" class="mt-2 text-sm text-on-surface-variant">Desde los 17 pagan como adultos. Menores de 5: consultar.</p>
-                                </div></div>
-                                <div data-summary aria-live="polite" class="border-t border-on-surface/10 pt-4 text-[0.9375rem] tabular-nums"></div>
-                                <button type="submit" class="flex w-full cursor-pointer items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
-                                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                                    <span>Reservar por WhatsApp</span>
-                                </button>
-                            </form>
-                            <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
-                                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                                <span>Reservar por WhatsApp</span>
-                            </a>
-                            <p class="text-sm text-on-surface-variant mt-3">Respuesta inmediata y confirmación de fecha</p>
-                        </div>
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-6 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            <span>Reservar por WhatsApp</span>
+                        </a>
 
-                        <div class="border-t border-on-surface/10 pt-6 text-sm">
+                        <div class="text-sm">
                             <p class="text-on-surface-variant mb-3">¿No usas WhatsApp? Escríbenos aquí</p>
                             <div class="flex flex-wrap gap-x-6 gap-y-2">
                                 <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20Booking%20Inquiry%3A%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard&body=Hi%20SolyMar%20Paracas%21%5Cn%5CnI%20would%20like%20to%20book%3A%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard%5CnDate%3A%5CnNumber%20of%20people%3A%5CnHotel%20in%20Paracas%3A%5CnQuestions%3A" class="inline-flex items-center gap-1.5 text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
@@ -508,7 +529,7 @@
                             </div>
                         </div>
 
-                        <p class="text-sm border-t border-on-surface/10 pt-6">
+                        <p class="text-sm">
                             <strong class="block font-medium text-on-surface">Horario de salida</strong>
                             <span class="text-on-surface-variant">* Salidas diarias programadas. Se recomiendan turnos de tarde a partir de las 3:30 PM.</span>
                         </p>
@@ -522,35 +543,35 @@
         <!-- Tours relacionados -->
         <section class="px-4 sm:px-8 pb-12 md:pb-24">
             <div class="max-w-[1280px] mx-auto">
-                <h2 class="font-display text-heading md:text-heading-lg text-on-surface mb-8">También te puede interesar</h2>
+                <h2 class="font-display text-heading-lg text-on-surface mb-8">También te puede interesar</h2>
                 <div class="grid gap-6 sm:grid-cols-3 sm:gap-8">
-                <a href="mini-buggies-paracas" class="group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
+                <a href="mini-buggies-paracas" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
                     <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" src="img/w/atv-gokart-1264.webp" srcset="img/w/atv-gokart-480.webp 480w, img/w/atv-gokart-680.webp 680w, img/w/atv-gokart-960.webp 960w, img/w/atv-gokart-1264.webp 1264w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Cuatrimotos y mini buggies en Paracas" loading="lazy" decoding="async" />
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/atv-gokart-1264.webp" srcset="img/w/atv-gokart-480.webp 480w, img/w/atv-gokart-680.webp 680w, img/w/atv-gokart-960.webp 960w, img/w/atv-gokart-1264.webp 1264w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Cuatrimotos y mini buggies en Paracas" loading="lazy" decoding="async" />
                     </div>
                     <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-[0.04em] text-on-surface-variant">Desierto</span>
-                        <h3 class="font-display text-base sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Cuatrimotos y mini buggies en Paracas</h3>
+                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">Desierto</span>
+                        <h3 class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Cuatrimotos y mini buggies en Paracas</h3>
                         <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">Desde S/ 80 (≈ US$ 22)</p>
                     </div>
                 </a>
-                <a href="buggies-sandboard-huacachina" class="group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
+                <a href="buggies-sandboard-huacachina" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
                     <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" src="img/w/huacachina-1376.webp" srcset="img/w/huacachina-480.webp 480w, img/w/huacachina-680.webp 680w, img/w/huacachina-960.webp 960w, img/w/huacachina-1264.webp 1264w, img/w/huacachina-1376.webp 1376w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Buggies y sandboard en Huacachina" loading="lazy" decoding="async" />
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/huacachina-1376.webp" srcset="img/w/huacachina-480.webp 480w, img/w/huacachina-680.webp 680w, img/w/huacachina-960.webp 960w, img/w/huacachina-1264.webp 1264w, img/w/huacachina-1376.webp 1376w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Buggies y sandboard en Huacachina" loading="lazy" decoding="async" />
                     </div>
                     <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-[0.04em] text-on-surface-variant">Desierto</span>
-                        <h3 class="font-display text-base sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Buggies y sandboard en Huacachina</h3>
+                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">Desierto</span>
+                        <h3 class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Buggies y sandboard en Huacachina</h3>
                         <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">Desde S/ 70 (≈ US$ 19)</p>
                     </div>
                 </a>
-                <a href="parapente" class="group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
+                <a href="parapente" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
                     <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" src="img/w/parapente-1264.webp" srcset="img/w/parapente-480.webp 480w, img/w/parapente-680.webp 680w, img/w/parapente-960.webp 960w, img/w/parapente-1264.webp 1264w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Parapente en Paracas: vuelo tándem" loading="lazy" decoding="async" />
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/parapente-1264.webp" srcset="img/w/parapente-480.webp 480w, img/w/parapente-680.webp 680w, img/w/parapente-960.webp 960w, img/w/parapente-1264.webp 1264w" sizes="(min-width: 640px) 33vw, 112px" width="1264" height="848" alt="Parapente en Paracas: vuelo tándem" loading="lazy" decoding="async" />
                     </div>
                     <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-[0.04em] text-on-surface-variant">Actividad Aérea</span>
-                        <h3 class="font-display text-base sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Parapente en Paracas: vuelo tándem</h3>
+                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">Actividad Aérea</span>
+                        <h3 class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Parapente en Paracas: vuelo tándem</h3>
                         <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">Desde S/ 320 (≈ US$ 87)</p>
                     </div>
                 </a>
@@ -560,8 +581,8 @@
 
         <!-- Por qué elegirnos -->
         <section class="px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-                <h2 class="lg:col-span-4 font-display text-heading md:text-heading-lg text-on-surface text-balance">Por qué elegir SolyMar Paracas</h2>
+            <div class="max-w-[1280px] mx-auto reveal bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+                <h2 class="lg:col-span-4 font-display text-heading-lg text-on-surface text-balance">Por qué elegir SolyMar Paracas</h2>
                 <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
                     <li class="flex gap-4">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">shield</span>
@@ -585,34 +606,34 @@
 
         <!-- Reserva final -->
         <section class="py-14 md:py-28 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto bg-tertiary text-on-tertiary rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
+            <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
-                    <p class="text-xs uppercase tracking-[0.04em] mb-4">Cupos limitados por turno</p>
-                    <h2 class="font-display text-heading sm:text-heading-lg md:text-display mb-5 md:mb-6 text-balance">¿Listo para comenzar tu aventura en Paracas?</h2>
+                    <p class="text-xs uppercase tracking-meta mb-4">Cupos limitados por turno</p>
+                    <h2 class="font-display text-display mb-5 md:mb-6 text-balance">¿Listo para comenzar tu aventura en Paracas?</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">Escríbenos hoy mismo para asegurar tus espacios. Coordinamos tu reserva en minutos con total flexibilidad.</p>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-on-tertiary text-white py-3.5 px-7 rounded-full whitespace-nowrap transition-opacity hover:opacity-85 active:scale-[0.98]">
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
                             <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                             <span>Reservar por WhatsApp</span>
                         </a>
-                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20Booking%20Inquiry%3A%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard&body=Hi%20SolyMar%20Paracas%21%5Cn%5CnI%20would%20like%20to%20book%3A%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard%5CnDate%3A%5CnNumber%20of%20people%3A%5CnHotel%20in%20Paracas%3A%5CnQuestions%3A" class="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-tertiary transition-colors hover:bg-on-tertiary hover:text-white">
+                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20Booking%20Inquiry%3A%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard&body=Hi%20SolyMar%20Paracas%21%5Cn%5CnI%20would%20like%20to%20book%3A%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard%5CnDate%3A%5CnNumber%20of%20people%3A%5CnHotel%20in%20Paracas%3A%5CnQuestions%3A" class="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-surface transition-colors hover:bg-on-surface hover:text-surface">
                             <span class="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
                             <span>Enviar email</span>
                         </a>
                     </div>
-                    <p class="text-sm text-on-tertiary/75 mt-8">Paga con tarjeta mediante enlace seguro o en efectivo al llegar · Cancelación sin costo hasta 24h antes</p>
+                    <p class="text-sm text-on-surface-variant mt-8">Paga con tarjeta mediante enlace seguro o en efectivo al llegar · Cancelación sin costo hasta 24h antes</p>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Reserva fija en móvil -->
-    <div id="mobile-book-bar" class="fixed inset-x-0 bottom-0 z-[900] lg:hidden flex items-center justify-between gap-4 bg-surface/95 backdrop-blur-md border-t border-on-surface/10 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div id="mobile-book-bar" class="fixed inset-x-0 bottom-0 z-[900] lg:hidden flex items-center justify-between gap-4 bg-surface-container-low rounded-t-card px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div class="min-w-0">
             <p class="text-xs text-on-surface-variant truncate">Por persona</p>
             <p class="font-display text-lg text-on-surface leading-tight whitespace-nowrap tabular-nums">S/ 150</p>
         </div>
-        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-tertiary text-on-tertiary py-3 px-5 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%21%20Quiero%20reservar%20el%20tour%20Adrenarena%20Paracas%3A%20Buggies%20y%20Sandboard.%20Fecha%3A%20___%20%C2%B7%20Personas%3A%20___" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-action text-on-action py-3 px-5 rounded-card text-sm whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
             <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
             <span>Reservar por WhatsApp</span>
         </a>
@@ -620,10 +641,10 @@
 
     <footer class="footer"></footer>
 
-    <script src="js/header.js?v=2026122302" defer></script>
-    <script src="js/footer.js?v=2026122302" defer></script>
-    <script src="js/booking.js?v=2026122302" defer></script>
-    <script src="js/hero-slider.js?v=2026122302" defer></script>
+    <script src="js/header.js?v=2026122303" defer></script>
+    <script src="js/footer.js?v=2026122303" defer></script>
+    <script src="js/booking.js?v=2026122303" defer onerror="document.getElementById('reservar').remove()"></script>
+    <script src="js/hero-slider.js?v=2026122303" defer></script>
 </body>
 
 </html>

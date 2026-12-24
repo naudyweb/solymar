@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ["transporte-personalizado", t.tours.traslados]
         ].map(([href, label]) => `<li><a class="${link}" href="${baseNavPath}${href}">${label}</a></li>`).join("");
 
-        footerContainer.className = "bg-surface text-on-surface px-4 sm:px-8 pt-16 md:pt-24";
+        footerContainer.className = "bg-surface text-on-surface px-4 sm:px-8 pt-6 md:pt-0";
         footerContainer.innerHTML = `
             <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-10 pb-12 md:pb-16 md:grid-cols-12">
                 <div class="md:col-span-5 flex flex-col gap-6 max-w-[420px]">
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     waButton.href = `https://api.whatsapp.com/send?phone=51961542547&text=${t.waFloatText}`;
     // En los tours, la barra de reserva fija (#mobile-book-bar) reemplaza al botón flotante en móvil.
     const hasBookBar = document.getElementById('mobile-book-bar') !== null;
-    waButton.className = `fixed w-12 h-12 bottom-4 right-4 sm:w-14 sm:h-14 sm:bottom-5 sm:right-5 bg-[#25d366] text-white rounded-full ${hasBookBar ? 'hidden lg:flex' : 'flex'} items-center justify-center z-[900] transition-transform hover:-translate-y-0.5 active:scale-95`;
+    waButton.className = `fixed w-12 h-12 bottom-4 right-4 sm:w-14 sm:h-14 sm:bottom-5 sm:right-5 bg-action text-on-action rounded-full ${hasBookBar ? 'hidden lg:flex' : 'flex'} items-center justify-center z-[900] transition-transform hover:-translate-y-0.5 active:scale-95`;
     waButton.target = "_blank";
     waButton.rel = "noopener";
     waButton.setAttribute('aria-label', 'WhatsApp');
