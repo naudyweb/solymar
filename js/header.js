@@ -207,11 +207,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Tema claro/oscuro: sin elección sigue al sistema; el botón fija data-theme
+    // Tema claro/oscuro: oscuro si no se eligió otro; el botón fija data-theme
     // en <html> y lo guarda (el <head> de cada página lo aplica antes de pintar).
     const root = document.documentElement;
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+    const isDark = () => root.dataset.theme !== 'light';
     const syncThemeButtons = () => {
         document.querySelectorAll('[data-theme-toggle]').forEach(b => {
             b.setAttribute('aria-label', isDark() ? t.toLight : t.toDark);
@@ -224,6 +223,5 @@ document.addEventListener("DOMContentLoaded", () => {
         try { localStorage.setItem('theme', next); } catch (e) { /* almacenamiento bloqueado: solo esta visita */ }
         syncThemeButtons();
     }));
-    systemDark.addEventListener('change', syncThemeButtons);
     syncThemeButtons();
 });

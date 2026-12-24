@@ -136,23 +136,9 @@
 
 /* Modo oscuro: los mismos roles de noche. El lienzo pasa a carbón y la tinta a papel, el
    pino se aclara para leerse, el marigold no cambia y los botones de acción se invierten.
-   Por defecto sigue al sistema; el botón del header fija <html data-theme="light|dark">
-   (guardado en localStorage) y eso tiene prioridad. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --color-primary: #7fd3a4;
-    --color-secondary-container: #1f3d4d;
-    --color-action: #f7f0e1;
-    --color-on-action: #23212c;
-    --color-surface: #23212c;
-    --color-surface-container: #322e38;
-    --color-surface-container-low: #3e3943;
-    --color-on-surface: #f7f0e1;
-    --color-on-surface-variant: #cfc7ba;
-  }
-}
-:root[data-theme="dark"] {
+   Es el modo por defecto, sin mirar el del sistema; el botón del header fija
+   <html data-theme="light|dark"> (guardado en localStorage) y eso tiene prioridad. */
+:root:not([data-theme="light"]) {
     color-scheme: dark;
     --color-primary: #7fd3a4;
     --color-secondary-container: #1f3d4d;
@@ -165,15 +151,10 @@
     --color-on-surface-variant: #cfc7ba;
 }
 
-/* `dark:` sigue la misma regla: sistema salvo que el usuario elija. */
+/* `dark:` sigue la misma regla: oscuro salvo que el usuario elija el claro. */
 @custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
+  &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
     @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
-      @slot;
-    }
   }
 }
 
