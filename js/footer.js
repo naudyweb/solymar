@@ -15,12 +15,11 @@
         document.head.appendChild(gtagScript);
     }
 
-    ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((ev) => {
-        window.addEventListener(ev, loadGtag, { once: true, passive: true });
-    });
-    window.addEventListener('load', () => {
-        setTimeout(loadGtag, 5500);
-    }, { once: true });
+    // Analytics solo se carga con permiso; el aviso se muestra más abajo.
+    window.acceptCookies = loadGtag;
+    let choice = null;
+    try { choice = localStorage.getItem('cookies'); } catch (e) { }
+    if (choice === 'si') window.addEventListener('load', () => setTimeout(loadGtag, 2000), { once: true });
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -42,6 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
             blog: "Guía de viaje",
             license: "Guías autorizados por SERNANP y DIRCETUR",
             rights: "© 2026 SolyMar Paracas. Todos los derechos reservados.",
+            legal: [["terminos", "Términos y condiciones"], ["reembolsos", "Cambios y reembolsos"], ["privacidad", "Privacidad"], ["cookies", "Cookies"]],
+            libro: "Libro de Reclamaciones",
+            cookiePrefs: "Preferencias de cookies",
+            cookieText: "Usamos Google Analytics para saber qué páginas se visitan, solo si lo aceptas.",
+            cookieMore: "Política de cookies",
+            accept: "Aceptar",
+            reject: "Rechazar",
             waText: "Hola%2C+quiero+más+información+sobre+sus+tours",
             waFloatText: "Hola%2C+vengo+de+la+web+y+quiero+información+sobre+los+tours",
             tours: {
@@ -65,6 +71,13 @@ document.addEventListener("DOMContentLoaded", () => {
             blog: "Travel guide",
             license: "Guides authorized by SERNANP and DIRCETUR",
             rights: "© 2026 SolyMar Paracas. All rights reserved.",
+            legal: [["terminos", "Terms and conditions"], ["reembolsos", "Changes and refunds"], ["privacidad", "Privacy"], ["cookies", "Cookies"]],
+            libro: "Complaints book",
+            cookiePrefs: "Cookie preferences",
+            cookieText: "We use Google Analytics to know which pages are visited, only if you accept.",
+            cookieMore: "Cookie policy",
+            accept: "Accept",
+            reject: "Reject",
             waText: "Hello%2C+I+would+like+more+information+about+your+tours",
             waFloatText: "Hello%2C+I'm+visiting+the+website+and+want+information+about+tours",
             tours: {
@@ -82,6 +95,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const t = translations[lang];
     const langPath = isEn ? "en/" : "";
+    const basePath = `${isEn ? (isBlog ? "../../" : "../") : (isBlog ? "../" : "")}${langPath}`;
+    // Activar cuando reservas/empresa.json esté completo y el libro publicado.
+    const LIBRO_ACTIVO = false;
+    // true cuando reservas/empresa.json esté completo y existan terminos, reembolsos y privacidad (hay una prueba).
+    const LEGAL_LISTO = false;
 
     // Generar Footer
     const footerContainer = document.querySelector('.footer');
@@ -100,9 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
             ["transporte-personalizado", t.tours.traslados]
         ].map(([href, label]) => `<li><a class="${link}" href="${baseNavPath}${href}">${label}</a></li>`).join("");
 
-        footerContainer.className = "bg-surface text-on-surface px-4 sm:px-8 mt-16 md:mt-0";
+        footerContainer.className = "bg-surface text-on-surface gutter mt-16 md:mt-0";
         footerContainer.innerHTML = `
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-10 border-t border-on-surface/15 py-12 md:grid-cols-12">
+            <div class="wrap grid grid-cols-1 gap-10 border-t border-on-surface/15 py-12 md:grid-cols-12">
                 <div class="md:col-span-5 flex flex-col gap-5 max-w-[460px]">
                     <a href="${homePath}" class="self-start">
                         <img alt="SolyMar Paracas" class="w-[186px] aspect-[310/66] object-cover dark:box-content dark:rounded-full dark:bg-on-surface dark:py-1.5 dark:px-3" width="310" height="100" loading="lazy" decoding="async" src="${pathPrefix}img/SolyMar-web.webp" />
@@ -126,14 +144,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
                 <nav class="md:col-span-4" aria-label="${t.experiences}">
-                    <h2 class="text-xs uppercase tracking-meta text-primary mb-4">${t.experiences}</h2>
+                    <h2 class="meta text-primary mb-4">${t.experiences}</h2>
                     <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:gap-x-8 sm:gap-y-4">
                         ${tourItems}
-                        <li><a class="text-sm text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary" href="${baseNavPath}tours">${t.tours.all}</a></li>
+                        <li><a class="text-sm link" href="${baseNavPath}tours">${t.tours.all}</a></li>
                     </ul>
                 </nav>
                 <nav class="md:col-span-3" aria-label="${t.support}">
-                    <h2 class="text-xs uppercase tracking-meta text-primary mb-4">${t.support}</h2>
+                    <h2 class="meta text-primary mb-4">${t.support}</h2>
                     <ul class="grid grid-cols-2 gap-x-6 gap-y-3 md:flex md:flex-col md:gap-4">
                         <li><a class="${link}" href="${homePath}#faq">${t.faq}</a></li>
                         <li><a class="${link}" href="${homePath}#nosotros">${t.about}</a></li>
@@ -142,12 +160,49 @@ document.addEventListener("DOMContentLoaded", () => {
                     </ul>
                 </nav>
             </div>
-            <div class="max-w-[1280px] mx-auto flex flex-col gap-2 border-t border-on-surface/15 pt-8 pb-24 text-xs text-on-surface-variant sm:flex-row sm:justify-between md:pb-8 md:pr-16 min-[1440px]:pr-0">
+            <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-on-surface/15 py-6 text-sm">
+                ${t.legal.filter(([href]) => LEGAL_LISTO || href === "cookies").map(([href, label]) => `<a class="${link}" href="${baseNavPath}${href}">${label}</a>`).join("")}
+                <button type="button" data-cookie-prefs class="${link} cursor-pointer">${t.cookiePrefs}</button>
+                ${LIBRO_ACTIVO ? `<a class="btn btn-outline sm:ml-auto" href="https://reservas.solymarparacas.com/reclamaciones.php${isEn ? '?lang=en' : ''}"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span>${t.libro}</a>` : ''}
+            </div>
+            <div class="wrap flex flex-col gap-2 border-t border-on-surface/15 pt-8 pb-24 text-xs text-on-surface-variant sm:flex-row sm:justify-between md:pb-8 md:pr-16 min-[1440px]:pr-0">
                 <span>${t.rights}</span>
                 <span>${t.license}</span>
             </div>
         `;
     }
+
+    // Aviso de cookies: Aceptar y Rechazar con el mismo peso.
+    const showCookies = () => {
+        if (document.getElementById('cookie-banner')) return;
+        const box = document.createElement('section');
+        box.id = 'cookie-banner';
+        box.setAttribute('aria-label', 'Cookies');
+        box.className = 'fixed inset-x-3 bottom-3 z-[1000] mx-auto flex max-w-[640px] flex-col gap-4 panel border border-on-surface/15 p-5 text-sm text-on-surface sm:flex-row sm:items-center';
+        const button = 'btn btn-outline';
+        box.innerHTML = `<p>${t.cookieText} <a class="underline underline-offset-4" href="${basePath}cookies">${t.cookieMore}</a></p>
+            <div class="flex shrink-0 gap-3"><button type="button" class="${button}" data-c="no">${t.reject}</button><button type="button" class="${button}" data-c="si">${t.accept}</button></div>`;
+        box.addEventListener('click', (e) => {
+            const value = e.target.dataset.c;
+            if (!value) return;
+            let before = null;
+            try { before = localStorage.getItem('cookies'); localStorage.setItem('cookies', value); } catch (err) { }
+            box.remove();
+            if (value === 'si') window.acceptCookies();
+            // Retirar el permiso: borrar las cookies de Analytics y recargar sin el script.
+            else if (before === 'si') {
+                document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => n.startsWith('_ga')).forEach((n) => {
+                    ['', `; domain=.${location.hostname.replace(/^www\./, '')}`].forEach((d) => { document.cookie = `${n}=; max-age=0; path=/${d}`; });
+                });
+                location.reload();
+            }
+        });
+        document.body.appendChild(box);
+    };
+    document.querySelector('[data-cookie-prefs]')?.addEventListener('click', showCookies);
+    let choice = null;
+    try { choice = localStorage.getItem('cookies'); } catch (e) { }
+    if (!choice) showCookies();
 
     // Botón flotante de WhatsApp
     const waButton = document.createElement('a');
@@ -160,4 +215,16 @@ document.addEventListener("DOMContentLoaded", () => {
     waButton.setAttribute('aria-label', 'WhatsApp');
     waButton.innerHTML = `<svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
     document.body.appendChild(waButton);
+
+    // Mientras la barra de reserva está en pantalla, el botón flotante sobra y taparía sus campos.
+    const bookingBar = document.querySelector('#buscar-tour, #reservar');
+    if (bookingBar) {
+        new IntersectionObserver(([entry]) => waButton.classList.toggle('invisible', entry.isIntersecting)).observe(bookingBar);
+    }
+
+    // Descarga la página enlazada al pasar el cursor o empezar a tocar, para que abra al instante.
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+    document.head.appendChild(rules);
 });

@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { minPax, buildMessage, whatsappUrl, prefill } = require('../js/booking.js');
+const { minAdults, buildMessage, whatsappUrl, prefill } = require('../js/booking.js');
 
 // Lee los datos reales de las páginas generadas: así también se prueba el data-booking.
 function tour(slug, lang = 'es') {
@@ -91,11 +91,14 @@ test('retorno a Paracas: opcional, suma S/ 30 por persona al total', () => {
 
 test('mini buggy: mínimo 2; cuatrimoto y demás tours: 1', () => {
   for (const lang of ['es', 'en']) {
-    assert.equal(minPax(tour('mini-buggies-paracas', lang), 0), 2);
-    assert.equal(minPax(tour('mini-buggies-paracas', lang), 1), 1);
+    assert.equal(minAdults(tour('mini-buggies-paracas', lang), 0), 2);
+    assert.equal(minAdults(tour('mini-buggies-paracas', lang), 1), 1);
   }
-  assert.equal(minPax(tour('islas-ballestas'), 0), 1);
-  assert.equal(minPax(tour('buceo'), 1), 1);
+  // El mini buggy es de 2 plazas: un adulto con un niño ya lo llena, pero nunca va un niño solo.
+  assert.equal(minAdults(tour('mini-buggies-paracas'), 0, 1), 1);
+  assert.equal(minAdults(tour('mini-buggies-paracas'), 0, 3), 1);
+  assert.equal(minAdults(tour('islas-ballestas'), 0), 1);
+  assert.equal(minAdults(tour('buceo'), 1), 1);
   const buggy = message('mini-buggies-paracas', { pax: 2 });
   assert.ok(buggy.includes('🔀 *Opción:* Mini buggy (2 plazas)\n'), buggy);
   assert.ok(buggy.includes('👥 *Pasajeros:* 2\n\n💰 *Total del tour:* S/ 160 (≈ US$ 44)\n'), buggy);
@@ -185,4 +188,39 @@ test('los precios de la portada (tarjetas y cinta) son los de cada tour', () => 
     const ticker = html.match(/data-ticker [\s\S]*?<\/ul>/)[0];
     assert.deepEqual([...ticker.matchAll(/S\/ (\d+)/g)].map((m) => m[1]), cards, page);
   }
+});
+
+test('no quedan promesas de reembolso total ni cancelación gratis', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const root = path.join(__dirname, '..');
+    const files = ['', 'en', 'blog', 'en/blog'].flatMap((d) =>
+        fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith('.html')).map((f) => path.join(d, f))).concat('llms.txt');
+    const bad = /(reembolso|devoluci[oó]n) (del )?(100%|completo)|100% (full )?refund|full refund|cancelaci[oó]n (gratuita|sin)|free cancell?ation/i;
+    assert.deepStrictEqual(files.filter((f) => bad.test(fs.readFileSync(path.join(root, f), 'utf8'))), []);
+});
+
+test('los botones salen de `btn` y ninguna etiqueta va encima de una foto de tarjeta', () => {
+  const root = path.join(__dirname, '..');
+  const pages = ['', 'en', 'blog', 'en/blog'].flatMap((d) =>
+    fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith('.html')).map((f) => path.join(d, f)));
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    assert.doesNotMatch(html, /class="[^"]*\b(bg-action|hover:bg-)/, page);
+    for (const [, inner] of html.matchAll(/<div class="(?:[^"]* )?photo(?: [^"]*)?">([\s\S]*?)<\/div>/g)) {
+      assert.doesNotMatch(inner, /<(p|span|div|h\d)\b/, page);
+    }
+  }
+});
+
+test('las páginas legales solo existen y se enlazan con los datos de la empresa completos', () => {
+  const root = path.join(__dirname, '..');
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const ready = Object.values(JSON.parse(read('reservas/empresa.json'))).every(Boolean);
+  assert.equal(/LEGAL_LISTO = true/.test(read('js/footer.js')), ready, 'LEGAL_LISTO en js/footer.js');
+  for (const slug of ['terminos', 'reembolsos', 'privacidad']) {
+    assert.equal(fs.existsSync(path.join(root, `${slug}.html`)), ready, slug);
+    assert.equal(read('sitemap.xml').includes(`/${slug}<`), ready, `sitemap: ${slug}`);
+  }
+  assert.equal(read('islas-ballestas.html').includes('href="terminos"'), ready);
 });

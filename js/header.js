@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
     const tourLinks = tourGroups.map((slugs, i) => `
                         <div>
-                            <p class="pt-2 pb-1 text-xs uppercase tracking-meta text-on-surface-variant lg:pt-0">${t.groups[i]}</p>
+                            <p class="pt-2 pb-1 meta text-on-surface-variant lg:pt-0">${t.groups[i]}</p>
                             ${slugs.map(slug => `<a href="${baseNavPath}${slug}" class="block py-2 text-[0.9375rem] text-on-surface transition-colors hover:text-primary">${t.tours[slug]}</a>`).join("")}
                         </div>`).join("");
 
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const waIcon = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 
     const headerHTML = `
-        <div class="max-w-[1344px] mx-auto px-4 sm:px-8 h-16 flex justify-between items-center gap-3 lg:gap-4 xl:gap-6">
+        <div class="max-w-[1344px] mx-auto gutter h-16 flex justify-between items-center gap-3 lg:gap-4 xl:gap-6">
             <a href="${homePath}" class="min-w-0">
                 <!-- El archivo trae margen transparente arriba y abajo: object-cover lo recorta. -->
                 <img class="w-36 sm:w-39 xl:w-[186px] aspect-[310/66] object-cover dark:box-content dark:rounded-full dark:bg-on-surface dark:py-1.5 dark:px-2 sm:dark:px-3" src="${rootPath}img/SolyMar-web.webp" alt="SolyMar Paracas" width="310" height="100" decoding="async" />
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span class="flex dark:hidden"><span class="material-symbols-outlined text-[1.375rem]" aria-hidden="true">dark_mode</span></span>
                     <span class="hidden dark:flex"><span class="material-symbols-outlined text-[1.375rem]" aria-hidden="true">light_mode</span></span>
                 </button>
-                <a href="${otherLangLink}" hreflang="${otherLangCode}" title="${otherLangTitle}" aria-label="${otherLangText} — ${otherLangTitle}" class="text-sm px-4 py-1.5 rounded-full border border-on-surface text-on-surface transition-colors hover:bg-on-surface hover:text-surface">${otherLangText}</a>
+                <a href="${otherLangLink}" hreflang="${otherLangCode}" title="${otherLangTitle}" aria-label="${otherLangText} — ${otherLangTitle}" class="btn btn-outline btn-sm">${otherLangText}</a>
                 <button type="button" class="relative w-11 h-11 flex items-center justify-center rounded-full z-[1100]" aria-label="${t.menu}" aria-expanded="false" aria-controls="mobile-nav" id="mobile-menu-btn">
                     <span class="w-6 h-0.5 bg-on-surface relative transition-colors before:content-[''] before:absolute before:w-6 before:h-0.5 before:bg-on-surface before:top-0 before:-translate-y-2 before:left-0 before:transition after:content-[''] after:absolute after:w-6 after:h-0.5 after:bg-on-surface after:top-0 after:translate-y-2 after:left-0 after:transition" id="hamburger-icon"></span>
                 </button>
@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="pl-4 py-2 lg:absolute lg:top-full lg:-left-6 lg:hidden lg:group-hover:block lg:group-focus-within:block lg:bg-surface-container-low lg:w-[640px] lg:p-6 lg:rounded-card">
                         <div class="flex flex-col gap-2 lg:grid lg:grid-cols-3 lg:gap-6">${tourLinks}
                         </div>
-                        <a href="${baseNavPath}tours" class="inline-block py-2.5 mt-1 text-[0.9375rem] text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary lg:mt-4">${t.all}</a>
+                        <a href="${baseNavPath}tours" class="inline-block py-2.5 mt-1 text-[0.9375rem] link lg:mt-4">${t.all}</a>
                     </div>
                 </div>
                 <a class="${navLink}" href="${homePath}#nosotros">${t.about}</a>
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a class="${navLink}" href="${homePath}#faq">${t.faq}</a>
 
                 <div class="mt-8 flex flex-col gap-5 lg:hidden">
-                    <a href="https://wa.me/51961542547?text=${t.waText}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-action text-on-action py-3.5 px-6 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">${waIcon}${t.book}</a>
+                    <a href="https://wa.me/51961542547?text=${t.waText}" target="_blank" rel="noopener" class="btn">${waIcon}${t.book}</a>
                     <div class="flex gap-4 text-sm">
                         <a href="${esLink}" hreflang="es" class="${!isEn ? 'text-primary underline underline-offset-4' : 'text-on-surface-variant'}">Español</a>
                         <a href="${enLink}" hreflang="en" class="${isEn ? 'text-primary underline underline-offset-4' : 'text-on-surface-variant'}">English</a>
@@ -151,8 +151,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span class="flex dark:hidden"><span class="material-symbols-outlined text-[1.375rem]" aria-hidden="true">dark_mode</span></span>
                     <span class="hidden dark:flex"><span class="material-symbols-outlined text-[1.375rem]" aria-hidden="true">light_mode</span></span>
                 </button>
-                <a href="${otherLangLink}" hreflang="${otherLangCode}" title="${otherLangTitle}" aria-label="ES / EN: ${otherLangTitle}" class="text-sm px-4 py-1.5 rounded-full border border-on-surface text-on-surface transition-colors hover:bg-on-surface hover:text-surface">ES / EN</a>
-                <a href="https://wa.me/51961542547?text=${t.waText}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-action text-on-action py-2.5 px-5 rounded-card text-sm whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">${waIcon}${t.book}</a>
+                <a href="${otherLangLink}" hreflang="${otherLangCode}" title="${otherLangTitle}" aria-label="ES / EN: ${otherLangTitle}" class="btn btn-outline btn-sm">ES / EN</a>
+                <a href="https://wa.me/51961542547?text=${t.waText}" target="_blank" rel="noopener" class="btn btn-sm">${waIcon}${t.book}</a>
             </div>
         </div>
     `;

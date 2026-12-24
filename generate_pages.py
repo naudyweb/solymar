@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import legal_pages
 import glob
 import os
 import json
@@ -20,7 +21,7 @@ tours = {
             "subtitle": "Navega por las \"Galápagos peruanas\" y observa lobos marinos, pingüinos de Humboldt y miles de aves a pocos metros de tu lancha.",
             "intro": "Las <strong>Islas Ballestas</strong> son el destino estrella de Paracas. Bañadas por las aguas frías de la corriente de Humboldt, forman uno de los ecosistemas marinos más productivos del planeta: por algo se les llama las \"Galápagos del Perú\".",
             "intro_p2": "El recorrido parte del <strong>muelle turístico El Chaco</strong> en una lancha moderna con chalecos salvavidas y guía a bordo. Durante 2 horas navegarás junto a colonias de <strong>lobos marinos y pingüinos de Humboldt</strong>, piqueros, guanayes y zarcillos, con frecuentes avistamientos de delfines en ruta.",
-            "intro_p3": "Antes de llegar a las islas, la embarcación se detiene frente al <strong>Candelabro de Paracas</strong>, un geoglifo gigante de más de 150 metros trazado en la ladera de arena, que solo puede apreciarse desde el mar. Antes de embarcar, revisa nuestra guía de <a href='blog/guia-islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>qué ver en las Islas Ballestas</a>, con consejos sobre qué llevar y cómo evitar el mareo.",
+            "intro_p3": "Antes de llegar a las islas, la embarcación se detiene frente al <strong>Candelabro de Paracas</strong>, un geoglifo gigante de más de 150 metros trazado en la ladera de arena, que solo puede apreciarse desde el mar. Antes de embarcar, revisa nuestra guía de <a href='blog/guia-islas-ballestas' class='link'>qué ver en las Islas Ballestas</a>, con consejos sobre qué llevar y cómo evitar el mareo.",
             "why_title": "¿Qué verás en el tour a las Islas Ballestas?",
             "why_items": [
                 {"icon": "pets", "title": "Lobos Marinos", "desc": "Observa maternidades y colonias de lobos marinos descansando sobre las rocas."},
@@ -39,7 +40,7 @@ tours = {
                 {"q": "¿Es apto para niños, adultos mayores o embarazadas?", "a": "Sí, es un paseo muy seguro que no requiere esfuerzo físico: todos los pasajeros viajan sentados y con chaleco salvavidas obligatorio. Niños desde los 2 años, adultos mayores y gestantes (con embarazo sin complicaciones) lo disfrutan sin problema."},
                 {"q": "¿Me puedo marear durante el paseo?", "a": "El trayecto dura 2 horas y en el primer turno el mar suele estar tranquilo. Si eres muy sensible al movimiento, toma una pastilla para el mareo 30 minutos antes de embarcar y desayuna ligero."},
                 {"q": "¿Qué debo llevar al tour?", "a": "Cortavientos o casaca ligera, bloqueador solar, lentes de sol, gorra con ajuste (hay viento en el mar) y tu cámara o celular asegurado con correa. En el muelle hay baños y cafeterías para comprar agua antes de zarpar."},
-                {"q": "¿Qué pasa si hay mal clima?", "a": "Si la Capitanía de Puerto cierra el muelle por oleaje anómalo, te ofrecemos reprogramar el tour al siguiente turno disponible o la devolución del 100% de tu dinero."}
+                {"q": "¿Qué pasa si hay mal clima?", "a": "Si la Capitanía de Puerto cierra el muelle por oleaje anómalo, primero te ofrecemos otra fecha u horario. Si no puedes tomarlo, devolvemos el 70% de lo pagado (se descuenta 30% de gastos administrativos)."}
             ]
         },
         "en": {
@@ -50,7 +51,7 @@ tours = {
             "subtitle": "Cruise the \"Peruvian Galapagos\" and watch sea lions, Humboldt penguins and thousands of seabirds just meters from your boat.",
             "intro": "The <strong>Ballestas Islands</strong> are the star attraction of Paracas. Fed by the cold Humboldt Current, they form one of the most productive marine ecosystems on Earth, which is why they are called the \"Peruvian Galapagos\".",
             "intro_p2": "The tour departs from <strong>El Chaco tourist pier</strong> aboard a modern speedboat with life jackets and an onboard guide. For 2 hours you will cruise alongside colonies of <strong>sea lions and Humboldt penguins</strong>, boobies, cormorants and Inca terns, with frequent dolphin sightings along the way.",
-            "intro_p3": "Before reaching the islands, the boat stops in front of the <strong>Paracas Candelabra</strong>, a giant geoglyph over 150 meters tall etched into the sandy hillside, visible only from the sea. Before you board, read our guide on <a href='blog/guia-islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>what to see at the Ballestas Islands</a>, with tips on what to bring and how to avoid seasickness.",
+            "intro_p3": "Before reaching the islands, the boat stops in front of the <strong>Paracas Candelabra</strong>, a giant geoglyph over 150 meters tall etched into the sandy hillside, visible only from the sea. Before you board, read our guide on <a href='blog/guia-islas-ballestas' class='link'>what to see at the Ballestas Islands</a>, with tips on what to bring and how to avoid seasickness.",
             "why_title": "What will you see on the Ballestas Islands tour?",
             "why_items": [
                 {"icon": "pets", "title": "Sea Lions", "desc": "Observe large colonies of sea lions resting and swimming in total freedom."},
@@ -69,7 +70,7 @@ tours = {
                 {"q": "Is it suitable for children, seniors, or pregnant travelers?", "a": "Yes, it is a very safe, zero-effort ride. All passengers remain seated wearing mandatory life jackets. Children from age 2, seniors, and pregnant travelers (with uncomplicated pregnancies) enjoy it without any issue."},
                 {"q": "Will I get seasick?", "a": "The ride lasts 2 hours and the sea is usually calm at the first departure. If you are prone to motion sickness, take a seasickness pill 30 minutes before boarding and keep breakfast light."},
                 {"q": "What should I bring?", "a": "A windbreaker or light jacket, sunscreen, sunglasses, a hat that straps on (it gets windy at sea), and your camera or phone secured with a strap. The pier has restrooms and cafés to grab water before departure."},
-                {"q": "What happens in case of bad weather?", "a": "If the Port Authority closes the pier due to unusual swell, we will offer to reschedule your tour to the next available departure or issue a 100% refund."}
+                {"q": "What happens in case of bad weather?", "a": "If the Port Authority closes the pier due to unusual swell, we first offer you another date or time. If you cannot take it, we refund 70% of what you paid (30% is kept for administrative costs)."}
             ]
         }
     },
@@ -88,7 +89,7 @@ tours = {
             "subtitle": "Explora el único lugar del Perú donde el desierto cae en acantilados de colores directamente sobre el Océano Pacífico.",
             "intro": "La <strong>Reserva Nacional de Paracas</strong> es la única área protegida marino-costera de su tipo en el Perú: más de 335 mil hectáreas donde el desierto, los acantilados y el mar frío de la corriente de Humboldt se combinan en paisajes que no verás en ningún otro lugar.",
             "intro_p2": "En este recorrido terrestre de 3.5 horas visitarás la famosa <strong>Playa Roja</strong>, el mirador de <strong>La Catedral</strong>, los miradores de la península y la caleta de pescadores de <strong>Lagunillas</strong>, con paradas fotográficas guiadas en cada punto.",
-            "intro_p3": "Es el complemento perfecto del <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>tour a las Islas Ballestas</a>: en un solo día conoces el lado marino y el lado desértico de Paracas, con recojo y retorno a tu hotel incluidos. ¿Prefieres ir por tu cuenta? Aquí tienes el <a href='blog/circuito-reserva-nacional-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>circuito de la Reserva Nacional de Paracas</a>, con mapa y paradas.",
+            "intro_p3": "Es el complemento perfecto del <a href='islas-ballestas' class='link'>tour a las Islas Ballestas</a>: en un solo día conoces el lado marino y el lado desértico de Paracas, con recojo y retorno a tu hotel incluidos. ¿Prefieres ir por tu cuenta? Aquí tienes el <a href='blog/circuito-reserva-nacional-paracas' class='link'>circuito de la Reserva Nacional de Paracas</a>, con mapa y paradas.",
             "why_title": "Paradas del tour: Playa Roja, La Catedral y Lagunillas",
             "why_items": [
                 {"icon": "landscape", "title": "Playa Roja", "desc": "Su coloración rojiza única proviene de la erosión de cerros de granito rosado cercanos."},
@@ -117,7 +118,7 @@ tours = {
             "subtitle": "Explore the only place in Peru where the desert plunges in colored cliffs straight into the Pacific Ocean.",
             "intro": "The <strong>Paracas National Reserve</strong> is Peru's only marine-coastal protected area of its kind: over 335,000 hectares where the desert, dramatic cliffs, and the cold Humboldt Current combine into landscapes you will not find anywhere else.",
             "intro_p2": "On this 3.5-hour land tour you will visit the famous <strong>Red Beach</strong>, the <strong>La Catedral</strong> viewpoint, the peninsula lookouts, and the fishing cove of <strong>Lagunillas</strong>, with guided photo stops at every point.",
-            "intro_p3": "It is the perfect companion to the <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Ballestas Islands tour</a>: in a single day you see both the marine and the desert side of Paracas, with hotel pick-up and drop-off included. Rather go on your own? Use our <a href='blog/circuito-reserva-nacional-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Paracas National Reserve map</a> with every stop on the circuit.",
+            "intro_p3": "It is the perfect companion to the <a href='islas-ballestas' class='link'>Ballestas Islands tour</a>: in a single day you see both the marine and the desert side of Paracas, with hotel pick-up and drop-off included. Rather go on your own? Use our <a href='blog/circuito-reserva-nacional-paracas' class='link'>Paracas National Reserve map</a> with every stop on the circuit.",
             "why_title": "Tour stops: Red Beach, La Catedral and Lagunillas",
             "why_items": [
                 {"icon": "landscape", "title": "Red Beach", "desc": "Stunning dark red shoreline created by the erosion of nearby pink granodiorite cliffs."},
@@ -152,9 +153,9 @@ tours = {
             "h1": "Full Day Paracas: Islas Ballestas + Reserva Nacional",
             "keywords": "full day paracas, full day paracas precio, tour paracas 1 dia, ballestas y reserva paracas, paracas en un dia, que hacer en paracas, tour completo paracas",
             "subtitle": "Lobos marinos y pingüinos por la mañana, Playa Roja y acantilados del desierto por la tarde: Paracas completo en un solo día.",
-            "intro": "El <strong>Full Day Paracas</strong> es el itinerario preferido por quienes visitan Paracas por un día desde Lima o van de paso hacia Ica: combina el <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>tour en lancha a las Islas Ballestas</a> con el <a href='reserva-nacional-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>tour por la Reserva Nacional de Paracas</a>, sin tiempos muertos.",
+            "intro": "El <strong>Full Day Paracas</strong> es el itinerario preferido por quienes visitan Paracas por un día desde Lima o van de paso hacia Ica: combina el <a href='islas-ballestas' class='link'>tour en lancha a las Islas Ballestas</a> con el <a href='reserva-nacional-paracas' class='link'>tour por la Reserva Nacional de Paracas</a>, sin tiempos muertos.",
             "intro_p2": "Empezamos a las 7:45 AM navegando hacia las <strong>Islas Ballestas</strong> para ver lobos marinos, pingüinos de Humboldt y el Candelabro. A media mañana continuamos por tierra hacia la <strong>Playa Roja, La Catedral y Lagunillas</strong> en la Reserva Nacional.",
-            "intro_p3": "Todo coordinado por nuestro equipo local: recojo en tu hotel o en el terminal de bus, guías bilingües y guardado gratuito de equipaje en nuestra oficina si estás de paso. Para preparar el viaje, lee <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>cómo llegar a Paracas desde Lima</a> y <a href='blog/guia-islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>qué ver en las Islas Ballestas</a>.",
+            "intro_p3": "Todo coordinado por nuestro equipo local: recojo en tu hotel o en el terminal de bus, guías bilingües y guardado gratuito de equipaje en nuestra oficina si estás de paso. Para preparar el viaje, lee <a href='blog/lima-a-paracas' class='link'>cómo llegar a Paracas desde Lima</a> y <a href='blog/guia-islas-ballestas' class='link'>qué ver en las Islas Ballestas</a>.",
             "why_title": "Itinerario del full day en Paracas",
             "why_items": [
                 {"icon": "directions_boat", "title": "7:45 AM - Embarque Ballestas", "desc": "Embarque y navegación para observar el Candelabro, formaciones rocosas y fauna silvestre."},
@@ -181,9 +182,9 @@ tours = {
             "h1": "Paracas Full Day Tour: Ballestas & National Reserve",
             "keywords": "full day paracas, paracas full day price, paracas 1 day tour, ballestas and reserve paracas, paracas in one day, what to do in paracas, paracas day trip",
             "subtitle": "Sea lions and penguins in the morning, Red Beach and desert cliffs in the afternoon: all of Paracas in a single day.",
-            "intro": "The <strong>Paracas Full Day</strong> is the favorite itinerary for travelers visiting Paracas on a day trip from Lima or passing through towards Ica: it combines the <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Ballestas Islands boat tour</a> with the <a href='reserva-nacional-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Paracas National Reserve tour</a>, with zero wasted time.",
+            "intro": "The <strong>Paracas Full Day</strong> is the favorite itinerary for travelers visiting Paracas on a day trip from Lima or passing through towards Ica: it combines the <a href='islas-ballestas' class='link'>Ballestas Islands boat tour</a> with the <a href='reserva-nacional-paracas' class='link'>Paracas National Reserve tour</a>, with zero wasted time.",
             "intro_p2": "We start at 7:45 AM sailing to the <strong>Ballestas Islands</strong> to see sea lions, Humboldt penguins, and the Candelabra. Mid-morning we continue by land to <strong>Red Beach, La Catedral, and Lagunillas</strong> in the National Reserve.",
-            "intro_p3": "Everything is coordinated by our local team: pick-up at your hotel or the bus terminal, bilingual guides, and free luggage storage at our office if you are passing through. To plan ahead, read <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>how to get from Lima to Paracas</a> and <a href='blog/guia-islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>what to see at the Ballestas Islands</a>.",
+            "intro_p3": "Everything is coordinated by our local team: pick-up at your hotel or the bus terminal, bilingual guides, and free luggage storage at our office if you are passing through. To plan ahead, read <a href='blog/lima-a-paracas' class='link'>how to get from Lima to Paracas</a> and <a href='blog/guia-islas-ballestas' class='link'>what to see at the Ballestas Islands</a>.",
             "why_title": "Paracas One-Day Itinerary",
             "why_items": [
                 {"icon": "directions_boat", "title": "7:45 AM - Boat Boarding", "desc": "Boarding and navigation to observe the Candelabra geoglyph, rock arches, and marine wildlife."},
@@ -220,7 +221,7 @@ tours = {
             "subtitle": "Sube y baja las dunas de Ica en un buggy tubular, deslízate en tabla y termina viendo el atardecer sobre el desierto.",
             "intro": "El <strong>Oasis de Huacachina</strong>, a 5 minutos de Ica, es el único oasis natural de Sudamérica: una laguna rodeada de palmeras en medio de dunas gigantes de arena fina. El tour en buggies y sandboard es su experiencia imperdible.",
             "intro_p2": "Nuestros <strong>buggies tubulares con jaula antivuelco y arneses</strong> te llevan en una montaña rusa por el desierto, conducidos por choferes autorizados que conocen cada duna. En las cumbres más altas paramos para que practiques <strong>sandboard</strong> con tabla y cera incluidas.",
-            "intro_p3": "La jornada termina en un mirador natural del desierto, justo a tiempo para uno de los atardeceres más dorados del Perú. Importante: trabaja siempre con operadores formales y asegurados, como exige la autoridad regional. ¿Sales desde Paracas? Mira el tour de <a href='paracas-huacachina-full-day' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Paracas y Huacachina en un día</a>, con el traslado incluido.",
+            "intro_p3": "La jornada termina en un mirador natural del desierto, justo a tiempo para uno de los atardeceres más dorados del Perú. Importante: trabaja siempre con operadores formales y asegurados, como exige la autoridad regional. ¿Sales desde Paracas? Mira el tour de <a href='paracas-huacachina-full-day' class='link'>Paracas y Huacachina en un día</a>, con el traslado incluido.",
             "why_title": "¿Cómo es el tour en buggies por Huacachina?",
             "why_items": [
                 {"icon": "toys", "title": "Buggies Tubulares", "desc": "Vehículos areneros diseñados para subir y bajar dunas empinadas a alta velocidad con total seguridad."},
@@ -249,7 +250,7 @@ tours = {
             "subtitle": "Ride up and down the Ica dunes in a tubular buggy, slide down on a sandboard and finish with a desert sunset.",
             "intro": "The <strong>Huacachina Oasis</strong>, 5 minutes from Ica, is South America's only natural desert oasis: a palm-fringed lagoon surrounded by giant dunes of fine sand. The dune buggy and sandboarding tour is its must-do experience.",
             "intro_p2": "Our <strong>tubular buggies with roll cages and harnesses</strong> take you on a desert rollercoaster, driven by authorized drivers who know every dune. At the highest crests we stop so you can go <strong>sandboarding</strong>, with boards and wax included.",
-            "intro_p3": "The ride ends at a natural desert viewpoint just in time for one of Peru's most golden sunsets. Important: always ride with licensed, insured operators, as regional authorities require. Starting from Paracas? See <a href='paracas-huacachina-full-day' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Paracas and Huacachina in one day</a>, with the transfer included.",
+            "intro_p3": "The ride ends at a natural desert viewpoint just in time for one of Peru's most golden sunsets. Important: always ride with licensed, insured operators, as regional authorities require. Starting from Paracas? See <a href='paracas-huacachina-full-day' class='link'>Paracas and Huacachina in one day</a>, with the transfer included.",
             "why_title": "What to expect on the Huacachina dune buggy tour",
             "why_items": [
                 {"icon": "toys", "title": "Tubular Buggy Ride", "desc": "Custom-built sand dunes vehicles with professional drivers for a safe and thrilling roller-coaster ride."},
@@ -358,9 +359,9 @@ tours = {
             "h1": "Paracas y Huacachina en un día",
             "keywords": "paracas y huacachina en un dia, tour paracas huacachina, ballestas y huacachina, full day ica paracas, paracas huacachina precio, ruta sur peru",
             "subtitle": "Navega junto a lobos marinos en Paracas por la mañana y vive la adrenalina de las dunas de Huacachina por la tarde.",
-            "intro": "Este tour une <strong>Paracas y Huacachina en un día</strong>: por la mañana, el <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>tour a las Islas Ballestas</a> y su fauna marina; por la tarde, los <a href='buggies-sandboard-huacachina' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>buggies en Huacachina</a> y el sandboard en las dunas que rodean el oasis.",
+            "intro": "Este tour une <strong>Paracas y Huacachina en un día</strong>: por la mañana, el <a href='islas-ballestas' class='link'>tour a las Islas Ballestas</a> y su fauna marina; por la tarde, los <a href='buggies-sandboard-huacachina' class='link'>buggies en Huacachina</a> y el sandboard en las dunas que rodean el oasis.",
             "intro_p2": "Hay <strong>dos versiones</strong>, ambas a S/ 190 y ambas con salida en lancha a las <strong>Islas Ballestas</strong> por la mañana. <strong>Con CulturPisco y city tour:</strong> Islas Ballestas, traslado a Huacachina, CulturPisco, city tour, buggy y sandboarding. <strong>Con Reserva Nacional:</strong> Islas Ballestas y Reserva Nacional de Paracas hasta las 3:00 PM, luego traslado a Huacachina, buggy y sandboarding. En las dos, los buggies salen a las <strong>5:00 PM</strong> y el tour termina a las <strong>6:00 PM en Huacachina</strong>.",
-            "intro_p3": "Es una buena opción para seguir la ruta sur: terminas en Huacachina y puedes continuar hacia Nazca o Arequipa, con tu equipaje viajando seguro en nuestro transporte. Si prefieres volver a Paracas, el retorno es opcional y cuesta S/ 30 por persona. Si vienes desde la capital, revisa <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>cómo llegar a Paracas desde Lima</a>.",
+            "intro_p3": "Es una buena opción para seguir la ruta sur: terminas en Huacachina y puedes continuar hacia Nazca o Arequipa, con tu equipaje viajando seguro en nuestro transporte. Si prefieres volver a Paracas, el retorno es opcional y cuesta S/ 30 por persona. Si vienes desde la capital, revisa <a href='blog/lima-a-paracas' class='link'>cómo llegar a Paracas desde Lima</a>.",
             "why_title": "Itinerario de Paracas a Huacachina",
             "why_items": [
                 {"icon": "directions_boat", "title": "8:00 AM - Islas Ballestas", "desc": "Navegación de 2 horas para conocer el Candelabro y la fauna de las islas."},
@@ -390,9 +391,9 @@ tours = {
             "h1": "Paracas & Huacachina One-Day Tour",
             "keywords": "paracas and huacachina one day, paracas huacachina tour, ballestas and huacachina, full day ica paracas, paracas huacachina price, peru south route",
             "subtitle": "Sail alongside sea lions in Paracas by morning and ride the giant dunes of Huacachina by afternoon.",
-            "intro": "This tour brings together <strong>Paracas and Huacachina in one day</strong>: the <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Ballestas Islands tour</a> and its marine wildlife in the morning, then a <a href='buggies-sandboard-huacachina' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Huacachina dune buggy</a> ride and sandboarding on the dunes around the oasis in the afternoon.",
+            "intro": "This tour brings together <strong>Paracas and Huacachina in one day</strong>: the <a href='islas-ballestas' class='link'>Ballestas Islands tour</a> and its marine wildlife in the morning, then a <a href='buggies-sandboard-huacachina' class='link'>Huacachina dune buggy</a> ride and sandboarding on the dunes around the oasis in the afternoon.",
             "intro_p2": "There are <strong>two versions</strong>, both S/ 190 and both starting with a morning boat trip to the <strong>Ballestas Islands</strong>. <strong>With CulturPisco and city tour:</strong> Ballestas Islands, transfer to Huacachina, CulturPisco, city tour, dune buggy and sandboarding. <strong>With the National Reserve:</strong> Ballestas Islands and the Paracas National Reserve until 3:00 PM, then transfer to Huacachina, dune buggy and sandboarding. In both, the buggies leave at <strong>5:00 PM</strong> and the tour ends at <strong>6:00 PM in Huacachina</strong>.",
-            "intro_p3": "It works well if you are heading south: you finish in Huacachina and can continue to Nazca or Arequipa, with your luggage traveling safely in our vehicle. If you would rather go back to Paracas, the return is optional and costs S/ 30 per person. Coming from Lima? Read <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>how to get from Lima to Paracas</a>.",
+            "intro_p3": "It works well if you are heading south: you finish in Huacachina and can continue to Nazca or Arequipa, with your luggage traveling safely in our vehicle. If you would rather go back to Paracas, the return is optional and costs S/ 30 per person. Coming from Lima? Read <a href='blog/lima-a-paracas' class='link'>how to get from Lima to Paracas</a>.",
             "why_title": "Paracas to Huacachina Itinerary",
             "why_items": [
                 {"icon": "directions_boat", "title": "8:00 AM - Ballestas Islands", "desc": "2-hour speedboat tour to see the Candelabra geoglyph and island marine fauna."},
@@ -664,7 +665,7 @@ tours = {
             "subtitle": "Maneja tu propia cuatrimoto individual o un mini buggy biplaza por los senderos de arena de la Reserva Nacional de Paracas.",
             "intro": "El tour de <strong>Cuatrimotos y Mini Buggies en Paracas</strong> es la aventura todoterreno más emocionante para explorar la Reserva Nacional a tu propio ritmo.",
             "intro_p2": "Conducirás vehículos automáticos de fácil manejo (cuatrimotos individuales o karts/buggies de dos asientos) siguiendo a nuestro guía instructor por rutas desérticas autorizadas hasta miradores con vistas impactantes del Océano Pacífico.",
-            "intro_p3": "Siente la brisa marina y la adrenalina de transitar por planos de sal, acantilados costeros y formaciones rocosas únicas en una ruta de 2 horas. Si prefieres que maneje un chofer, mira los tubulares y el sandboard de <a href='adrenarena' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Adrenarena Paracas</a>.",
+            "intro_p3": "Siente la brisa marina y la adrenalina de transitar por planos de sal, acantilados costeros y formaciones rocosas únicas en una ruta de 2 horas. Si prefieres que maneje un chofer, mira los tubulares y el sandboard de <a href='adrenarena' class='link'>Adrenarena Paracas</a>.",
             "why_title": "¿Cómo es el tour en cuatrimoto o mini buggy?",
             "why_items": [
                 {"icon": "sports_motorsports", "title": "Cuatrimotos o Buggies", "desc": "Elige entre cuatrimoto individual (ATV) para máximo dinamismo o mini buggy de 2 plazas para compartir con un copiloto."},
@@ -694,7 +695,7 @@ tours = {
             "subtitle": "Drive your own single quad bike or share a two-seater mini buggy across the stunning trails of the Paracas Reserve.",
             "intro": "The <strong>ATV & Mini Buggy tour in Paracas</strong> is the ultimate off-road adventure to explore the scenic coastal desert of the National Reserve at your own pace.",
             "intro_p2": "You will take the controls of easy-to-drive automatic machines (individual quad bikes or double dune karts) following an expert guide through approved tracks, stopping at high-altitude cliffs with views of the blue Pacific.",
-            "intro_p3": "Feel the sea breeze and the thrill of riding across salt flats, desert dunes, and yellow cliffs in a dynamic 2-hour experience. Prefer to leave the driving to someone else? Try the dune buggy ride and sandboarding at <a href='adrenarena' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Adrenarena Paracas</a>.",
+            "intro_p3": "Feel the sea breeze and the thrill of riding across salt flats, desert dunes, and yellow cliffs in a dynamic 2-hour experience. Prefer to leave the driving to someone else? Try the dune buggy ride and sandboarding at <a href='adrenarena' class='link'>Adrenarena Paracas</a>.",
             "why_title": "What to expect on the Paracas ATV tour",
             "why_items": [
                 {"icon": "sports_motorsports", "title": "ATVs or Dune Buggies", "desc": "Choose a single-rider quad bike for a sporty feel, or a double-seater mini buggy to share the driving experience."},
@@ -890,7 +891,7 @@ tours = {
             "subtitle": "Camina entre acantilados gigantescos y dunas doradas, presenciando una de las puestas de sol más mágicas del planeta.",
             "intro": "El <strong>Golden Shadows Trek</strong> (Caminata de las Sombras Doradas) es nuestra ruta de <strong>trekking en Paracas</strong>: un tour a pie por rincones poco visitados de la Reserva Nacional.",
             "intro_p2": "Recorreremos senderos al borde de impresionantes acantilados donde el desierto cae abruptamente hacia el mar de forma espectacular.",
-            "intro_p3": "La ruta culmina al atardecer, cuando la luz solar tiñe los cerros de arena y acantilados de un color dorado intenso y místico. Si también quieres conocer la zona por tu cuenta, revisa el <a href='blog/circuito-reserva-nacional-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>circuito de la Reserva Nacional de Paracas</a>.",
+            "intro_p3": "La ruta culmina al atardecer, cuando la luz solar tiñe los cerros de arena y acantilados de un color dorado intenso y místico. Si también quieres conocer la zona por tu cuenta, revisa el <a href='blog/circuito-reserva-nacional-paracas' class='link'>circuito de la Reserva Nacional de Paracas</a>.",
             "why_title": "¿Cómo es la caminata al atardecer?",
             "why_items": [
                 {"icon": "directions_walk", "title": "Senderismo Moderado", "desc": "Caminata de aproximadamente 5 kilómetros apta para personas con condición física básica."},
@@ -918,7 +919,7 @@ tours = {
             "subtitle": "Hike between gigantic ocean cliffs and golden sand dunes, witnessing a magical sunset over the Pacific.",
             "intro": "The <strong>Golden Shadows Trek</strong> is our <strong>Paracas sunset hike</strong>: a guided walk through lesser-visited corners of the National Reserve.",
             "intro_p2": "We will walk along sandy trails bordering tall sea cliffs where the ocean waves meet the desert hills in dramatic fashion.",
-            "intro_p3": "The hike is scheduled in the afternoon so we arrive at our final viewpoint as the setting sun colors the dunes and cliffs a brilliant gold. If you also want to explore the area on your own, see our <a href='blog/circuito-reserva-nacional-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Paracas National Reserve map</a>.",
+            "intro_p3": "The hike is scheduled in the afternoon so we arrive at our final viewpoint as the setting sun colors the dunes and cliffs a brilliant gold. If you also want to explore the area on your own, see our <a href='blog/circuito-reserva-nacional-paracas' class='link'>Paracas National Reserve map</a>.",
             "why_title": "What is the sunset hike like?",
             "why_items": [
                 {"icon": "directions_walk", "title": "Moderate Hiking", "desc": "A 5-kilometer (3-mile) hike suitable for active travelers with basic physical fitness."},
@@ -954,7 +955,7 @@ tours = {
             "subtitle": "Haz sandboard en Paracas y recorre las dunas en un tubular con chofer, dentro de un parque privado en el desierto.",
             "intro": "<strong>Adrenarena</strong> es un parque de aventura privado ubicado a las afueras de Paracas, diseñado exclusivamente para el turismo de aventura en el desierto.",
             "intro_p2": "Con dunas de hasta 150 metros de altura, es el lugar ideal para subir a bordo de potentes buggies todoterreno y deslizarte a toda velocidad en tablas de sandboard.",
-            "intro_p3": "Al ser un parque privado, garantizamos recorridos seguros en zonas exclusivas y sin las aglomeraciones de los circuitos públicos. ¿Quieres manejar tú? Elige las <a href='mini-buggies-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>cuatrimotos en Paracas</a>.",
+            "intro_p3": "Al ser un parque privado, garantizamos recorridos seguros en zonas exclusivas y sin las aglomeraciones de los circuitos públicos. ¿Quieres manejar tú? Elige las <a href='mini-buggies-paracas' class='link'>cuatrimotos en Paracas</a>.",
             "why_title": "Sandboard y tubulares en Adrenarena",
             "why_items": [
                 {"icon": "toys", "title": "Buggies de Alta Gama", "desc": "Vehículos todoterreno con motores potentes y equipamiento de seguridad homologado internacionalmente."},
@@ -982,7 +983,7 @@ tours = {
             "subtitle": "Go sandboarding in Paracas and ride the dunes in a buggy with a driver, inside a private desert park.",
             "intro": "<strong>Adrenarena</strong> is a private adventure park located just outside Paracas, designed exclusively for dune buggies and sandboarding activities.",
             "intro_p2": "With dunes towering up to 150 meters, it is the perfect playground to ride high-powered off-road buggies and slide down sandy slopes.",
-            "intro_p3": "Being a private facility, we ensure controlled and safe routes away from the crowded public tracks of the region. Want to drive yourself? Take the <a href='mini-buggies-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Paracas ATV tour</a>.",
+            "intro_p3": "Being a private facility, we ensure controlled and safe routes away from the crowded public tracks of the region. Want to drive yourself? Take the <a href='mini-buggies-paracas' class='link'>Paracas ATV tour</a>.",
             "why_title": "Sandboarding and dune buggies at Adrenarena",
             "why_items": [
                 {"icon": "toys", "title": "Premium Buggies", "desc": "High-powered tubular vehicles equipped with professional roll cages and safety harness belts."},
@@ -1019,7 +1020,7 @@ tours = {
             "subtitle": "Viaja puerta a puerta entre Lima, Paracas, Ica o Nazca en vehículo privado, y convierte el trayecto en un tour con paradas a tu medida.",
             "intro": "Nuestro servicio de <strong>transporte privado</strong> conecta Paracas con Lima (incluido el aeropuerto Jorge Chávez), Ica, Huacachina, Nazca o cualquier ciudad de la ruta sur, en vehículos cómodos con chofer profesional.",
             "intro_p2": "La diferencia está en el camino: en lugar de un viaje directo, puedes <strong>agregar tours y paradas en ruta que se adaptan a tu itinerario</strong>: bodegas de la Ruta del Pisco, el sitio inca de Tambo Colorado, el oasis de Huacachina o los tours de Paracas antes de partir.",
-            "intro_p3": "Tú eliges la hora de salida, las paradas y el ritmo del viaje; nosotros armamos la logística <strong>puerta a puerta</strong>, con tu equipaje siempre contigo, sin transbordos ni esperas de buses. ¿Aún comparas opciones? Lee <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>cómo llegar a Paracas desde Lima</a> en bus, traslado o auto.",
+            "intro_p3": "Tú eliges la hora de salida, las paradas y el ritmo del viaje; nosotros armamos la logística <strong>puerta a puerta</strong>, con tu equipaje siempre contigo, sin transbordos ni esperas de buses. ¿Aún comparas opciones? Lee <a href='blog/lima-a-paracas' class='link'>cómo llegar a Paracas desde Lima</a> en bus, traslado o auto.",
             "why_title": "¿Por qué viajar con nuestro transporte privado?",
             "why_items": [
                 {"icon": "route", "title": "Ruta a tu Medida", "desc": "Lima, aeropuerto, Ica, Huacachina, Nazca o el destino que necesites: diseñamos el trayecto según tu itinerario de viaje."},
@@ -1048,7 +1049,7 @@ tours = {
             "subtitle": "Travel door to door between Lima, Paracas, Ica or Nazca in a private vehicle, and turn the journey into a tour with stops tailored to you.",
             "intro": "Our <strong>private transfer</strong> service connects Paracas with Lima (including Jorge Chávez Airport), Ica, Huacachina, Nazca, or any city along the southern route, in comfortable vehicles with a professional driver.",
             "intro_p2": "The difference is the journey itself: instead of a direct drive, you can <strong>add tours and stops en route that adapt to your itinerary</strong>: Pisco Route wineries, the Inca site of Tambo Colorado, the Huacachina Oasis, or the Paracas tours before departing.",
-            "intro_p3": "You choose the departure time, the stops, and the pace; we handle the <strong>door-to-door logistics</strong>, with your luggage always with you: no bus connections, no waiting at terminals. Still comparing options? Read <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>how to get from Lima to Paracas</a> by bus, transfer or car.",
+            "intro_p3": "You choose the departure time, the stops, and the pace; we handle the <strong>door-to-door logistics</strong>, with your luggage always with you: no bus connections, no waiting at terminals. Still comparing options? Read <a href='blog/lima-a-paracas' class='link'>how to get from Lima to Paracas</a> by bus, transfer or car.",
             "why_title": "Why travel with our private transport?",
             "why_items": [
                 {"icon": "route", "title": "Your Route, Your Way", "desc": "Lima, the airport, Ica, Huacachina, Nazca, or wherever you need: we design the journey around your travel itinerary."},
@@ -1335,7 +1336,7 @@ HERO_GALLERIES = {
 }
 
 # Bump when css/style.css or js/*.js change: the server caches them for a month.
-ASSET_VERSION = "2026122310"
+ASSET_VERSION = "2026122316"
 
 # Shared SVG snippet (WhatsApp mark from Simple Icons)
 WA_ICON = '<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
@@ -1436,8 +1437,8 @@ template = """<!DOCTYPE html>
 
     <main>
         <!-- Hero -->
-        <section class="px-4 sm:px-8 pt-3">
-            <div class="max-w-[1280px] mx-auto">
+        <section class="gutter pt-3">
+            <div class="wrap">
                 <nav aria-label="Breadcrumb" class="rise-in text-sm text-on-surface-variant px-2 pt-1 pb-4">
                     <a href="{home_link}" class="hover:text-primary hover:underline">{home_label}</a>
                     <span class="mx-2" aria-hidden="true">/</span>
@@ -1450,13 +1451,9 @@ template = """<!DOCTYPE html>
                     <div class="relative px-6 pt-28 pb-14 sm:px-10 lg:px-12 lg:pb-26">
                         <div class="photo-scrim absolute inset-0" aria-hidden="true"></div>
                         <div class="relative max-w-[720px]">
-                            <ul class="rise-in flex flex-wrap gap-2 mb-4 lg:mb-5 text-xs uppercase tracking-meta">
-                                <li class="rounded-full bg-tertiary px-4 py-1 text-on-action">{qf_sched}</li>
-                                <li class="rounded-full bg-action px-4 py-1 text-on-action">{qf_guide}</li>
-                            </ul>
                             <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-4 lg:mb-5 text-balance">{h1}</h1>
                             <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch] mb-6 lg:mb-7">{subtitle}</p>
-                            <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="rise-in [--i:3] flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
+                            <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="btn rise-in [--i:3] w-full sm:w-fit">
                                 {wa_icon}
                                 <span>{sidebar_whatsapp_btn}</span>
                             </a>
@@ -1471,58 +1468,59 @@ template = """<!DOCTYPE html>
                         <p class="text-sm text-on-surface-variant">{instant_reply_subtext}</p>
                     </div>
 {booking_form}
-                    <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-4 px-8 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                    <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="btn w-full sm:w-fit">
                         {wa_icon}
                         <span>{sidebar_whatsapp_btn}</span>
                     </a>
+                    <p class="mt-4 empty:hidden text-sm text-on-surface-variant [&_a]:underline [&_a]:underline-offset-4">{form_terms}</p>
                 </div>
             </div>
         </section>
 
         <!-- Datos rápidos -->
-        <section class="px-4 sm:px-8 pt-8 md:pt-10">
-            <dl class="reveal max-w-[1280px] mx-auto bg-surface-container rounded-card p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
+        <section class="gutter pt-8 md:pt-10">
+            <dl class="reveal wrap panel p-5 sm:p-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-7">
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">schedule</span>
-                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_sched_sub}</dt>
+                    <dt class="order-last meta text-on-surface-variant leading-snug">{qf_sched_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_sched}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">timelapse</span>
-                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_dur_sub}</dt>
+                    <dt class="order-last meta text-on-surface-variant leading-snug">{qf_dur_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_dur}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">terrain</span>
-                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_type_sub}</dt>
+                    <dt class="order-last meta text-on-surface-variant leading-snug">{qf_type_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_type}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">speed</span>
-                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_diff_sub}</dt>
+                    <dt class="order-last meta text-on-surface-variant leading-snug">{qf_diff_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_diff}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">record_voice_over</span>
-                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_guide_sub}</dt>
+                    <dt class="order-last meta text-on-surface-variant leading-snug">{qf_guide_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_guide}</dd>
                 </div>
                 <div class="flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">groups</span>
-                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{qf_group_sub}</dt>
+                    <dt class="order-last meta text-on-surface-variant leading-snug">{qf_group_sub}</dt>
                     <dd class="text-[0.9375rem] sm:text-base text-on-surface leading-snug">{qf_group}</dd>
                 </div>
                 <div class="col-span-2 md:col-span-2 lg:col-span-1 flex flex-col gap-1">
                     <span class="material-symbols-outlined text-xl text-primary mb-1" aria-hidden="true">sell</span>
-                    <dt class="order-last text-xs uppercase tracking-meta text-on-surface-variant leading-snug">{price_sub_label}</dt>
+                    <dt class="order-last meta text-on-surface-variant leading-snug">{price_sub_label}</dt>
                     <dd class="font-medium text-[0.9375rem] sm:text-base text-on-surface leading-snug tabular-nums">{qf_price_badge}</dd>
                 </div>
             </dl>
         </section>
 
         <!-- Detalles -->
-        <section class="pt-20 md:pt-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 md:gap-16">
+        <section class="section">
+            <div class="wrap grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 md:gap-16">
 
                 <div class="flex flex-col gap-12 md:gap-20 min-w-0">
 
@@ -1550,7 +1548,7 @@ template = """<!DOCTYPE html>
                     </div>
 
                     <!-- Punto de encuentro -->
-                    <div class="reveal bg-surface-container rounded-card p-5 sm:p-10">
+                    <div class="reveal panel p-5 sm:p-10">
                         <h2 class="font-display text-heading-sm text-on-surface mb-5 flex items-center gap-3">
                             <span class="material-symbols-outlined text-3xl text-primary" aria-hidden="true">location_on</span>
                             {meeting_card_title}
@@ -1592,11 +1590,11 @@ template = """<!DOCTYPE html>
                 </div>
 
                 <!-- Precio e incluidos -->
-                <aside>
-                    <div class="bg-surface-container rounded-card p-5 sm:p-9 flex flex-col gap-7">
+                <aside class="lg:flex lg:flex-col">
+                    <div class="panel p-5 sm:p-9 flex flex-col gap-7 lg:sticky lg:bottom-8 lg:mt-auto">
 
                         <div>
-                            <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-meta">
+                            <p class="flex flex-wrap items-center justify-between gap-2 meta">
                                 <span class="text-on-surface">{sidebar_guarantee_badge}</span>
                                 <span class="text-on-surface-variant">{sidebar_small_group_badge}</span>
                             </p>
@@ -1617,7 +1615,7 @@ template = """<!DOCTYPE html>
                             <li class="flex items-start gap-2.5 text-on-surface-variant"><span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">credit_card</span>{payment_methods_text}</li>
                         </ul>
 
-                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-6 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="btn w-full">
                             {wa_icon}
                             <span>{sidebar_whatsapp_btn}</span>
                         </a>
@@ -1625,10 +1623,10 @@ template = """<!DOCTYPE html>
                         <div class="text-sm">
                             <p class="text-on-surface-variant mb-3">{alt_contacts_label}</p>
                             <div class="flex flex-wrap gap-x-6 gap-y-2">
-                                <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20{mail_subject_encoded}&body={mail_body_encoded}" class="inline-flex items-center gap-1.5 text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
+                                <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20{mail_subject_encoded}&body={mail_body_encoded}" class="inline-flex items-center gap-1.5 link">
                                     <span class="material-symbols-outlined text-lg" aria-hidden="true">mail</span>{email_btn_label}
                                 </a>
-                                <a href="https://instagram.com/solymarparacas" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
+                                <a href="https://instagram.com/solymarparacas" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link">
                                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
                                     Instagram DM
                                 </a>
@@ -1648,8 +1646,8 @@ template = """<!DOCTYPE html>
 
 {faq_section_html}
         <!-- Tours relacionados -->
-        <section class="pt-20 md:pt-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto">
+        <section class="section">
+            <div class="wrap">
                 <h2 class="font-display text-display text-on-surface mb-8 md:mb-10 text-balance">{related_title}</h2>
                 <div class="sm:max-lg:fill-card grid grid-cols-1 gap-x-6 gap-y-10 lg:gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
 {related_html}                </div>
@@ -1657,23 +1655,23 @@ template = """<!DOCTYPE html>
         </section>
 
         <!-- Por qué elegirnos -->
-        <section class="pt-20 md:pt-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <section class="section">
+            <div class="wrap grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
                 <h2 class="lg:col-span-5 font-display text-display text-on-surface text-balance">{why_choose_us_label}</h2>
                 <ul class="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
+                    <li class="flex gap-4 panel p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">shield</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_1_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_1_desc}</p></div>
                     </li>
-                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
+                    <li class="flex gap-4 panel p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">record_voice_over</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_2_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_2_desc}</p></div>
                     </li>
-                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
+                    <li class="flex gap-4 panel p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">workspace_premium</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_3_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_3_desc}</p></div>
                     </li>
-                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
+                    <li class="flex gap-4 panel p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">verified_user</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_4_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_4_desc}</p></div>
                     </li>
@@ -1682,18 +1680,18 @@ template = """<!DOCTYPE html>
         </section>
 
         <!-- Reserva final -->
-        <section class="py-20 md:py-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
+        <section class="py-20 md:py-24 gutter">
+            <div class="wrap reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
-                    <p class="text-xs uppercase tracking-meta mb-4">{cta_kicker}</p>
+                    <p class="meta mb-4">{cta_kicker}</p>
                     <h2 class="font-display text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">{cta_desc}</p>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="btn">
                             {wa_icon}
                             <span>{cta_button_label}</span>
                         </a>
-                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20{mail_subject_encoded}&body={mail_body_encoded}" class="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-surface transition-colors hover:bg-on-surface hover:text-surface">
+                        <a href="mailto:reservas@solymarparacas.com?subject=Booking%20Inquiry:%20{mail_subject_encoded}&body={mail_body_encoded}" class="btn btn-outline">
                             <span class="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
                             <span>{email_btn_label}</span>
                         </a>
@@ -1710,7 +1708,7 @@ template = """<!DOCTYPE html>
             <p class="text-xs text-on-surface-variant truncate">{price_sub_label}</p>
             <p class="font-display text-lg text-on-surface leading-tight whitespace-nowrap tabular-nums">{bar_price}</p>
         </div>
-        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-action text-on-action py-3 px-5 rounded-card text-sm whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
+        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="btn btn-sm shrink-0">
             {wa_icon}
             <span>{sidebar_whatsapp_btn}</span>
         </a>
@@ -1751,26 +1749,27 @@ common = {
         "form_last": "Apellido",
         "form_date": "Fecha del tour",
         "form_option": "Opción",
-        "form_pax": "Pasajeros",
+        "form_adults": "Adultos",
         "form_has_kids": "Viajan niños",
         "form_kids": "Niños (5 a 16 años)",
         "form_kids_note": "Desde los 17 pagan como adultos. Menores de 5: consultar.",
         "form_return": "Retorno a Paracas (+S/ {price} por persona)",
         "form_less": "Quitar uno",
         "form_more": "Añadir uno",
+        "form_terms": 'Al reservar aceptas los <a href="terminos">Términos</a> y la <a href="reembolsos">Política de reembolsos</a>.',
         "instant_reply_subtext": "Respuesta inmediata y confirmación de fecha",
         "alt_contacts_label": "¿No usas WhatsApp? Escríbenos aquí",
         "email_btn_label": "Enviar email",
         "schedule_callout_main": "Horario de salida",
-        "cancel_guarantee_text": "Cancelación gratuita hasta 24h antes",
-        "weather_guarantee_text": "Reembolso 100% si se cancela por clima",
+        "cancel_guarantee_text": "Cambio de fecha gratis avisando 24h antes",
+        "weather_guarantee_text": "Reprogramación si el clima impide la salida",
         "payment_methods_text": "Paga con tarjeta por link seguro o efectivo",
         "trust_badge_guide": "Guías locales certificados",
-        "trust_badge_cancel": "Cancelación flexible 24h",
+        "trust_badge_cancel": "Cambio de fecha con 24h",
         "trust_badge_bus": "Regreso a tiempo para buses nocturnos",
         "meeting_card_title": "Punto de encuentro y conexión de buses",
         "meeting_hotel_text": "<strong>Recojo gratuito en hotel:</strong> Te recogemos directamente en tu hotel u hostal en Paracas / El Chaco.",
-        "meeting_office_text": "<strong>Oficina central:</strong> Si te hospedas fuera del centro o llegas con maletas antes del tour, te esperamos en nuestra oficina en el malecón El Chaco: <a href='https://maps.google.com/?q=SolyMar+Paracas+Peru' target='_blank' rel='noopener' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary ml-1'>SolyMar Paracas (Google Maps)</a>",
+        "meeting_office_text": "<strong>Oficina central:</strong> Si te hospedas fuera del centro o llegas con maletas antes del tour, te esperamos en nuestra oficina en el malecón El Chaco: <a href='https://maps.google.com/?q=SolyMar+Paracas+Peru' target='_blank' rel='noopener' class='link ml-1'>SolyMar Paracas (Google Maps)</a>",
         "bus_connection_title": "¿Tomas un bus nocturno esa misma noche?",
         "bus_connection_text": "Nuestros horarios están planificados para que regreses al pueblo con tiempo de sobra para cenar o abordar tu bus nocturno a Lima, Huacachina o Arequipa (Cruz del Sur, Peru Hop). ¡Puedes dejar tu equipaje en custodia gratuita en nuestra oficina!",
         "what_to_bring_title": "Qué llevar",
@@ -1788,12 +1787,12 @@ common = {
         "val_prop_3_title": "Operador formal autorizado",
         "val_prop_3_desc": "Agencia de viajes registrada ante MINCETUR y autoridades locales del Perú.",
         "val_prop_4_title": "Garantías flexibles",
-        "val_prop_4_desc": "Cancela gratis hasta 24h antes o recibe 100% de reembolso si el clima impide la salida.",
+        "val_prop_4_desc": "Cambia tu fecha gratis avisando 24h antes. Si el clima impide la salida, reprogramamos.",
         "cta_kicker": "Cupos limitados por turno",
         "cta_title": "¿Listo para comenzar tu aventura en Paracas?",
         "cta_desc": "Escríbenos hoy mismo para asegurar tus espacios. Coordinamos tu reserva en minutos con total flexibilidad.",
         "cta_button_label": "Reservar por WhatsApp",
-        "cta_guarantee_footer": "Paga con tarjeta mediante enlace seguro o en efectivo al llegar · Cancelación sin costo hasta 24h antes",
+        "cta_guarantee_footer": "Paga con tarjeta mediante enlace seguro o en efectivo al llegar · Cambio de fecha sin costo avisando 24h antes",
         "locale": "es_PE"
     },
     "en": {
@@ -1815,26 +1814,27 @@ common = {
         "form_last": "Last name",
         "form_date": "Tour date",
         "form_option": "Option",
-        "form_pax": "Passengers",
+        "form_adults": "Adults",
         "form_has_kids": "Travelling with children",
         "form_kids": "Children (5 to 16 years)",
         "form_kids_note": "From age 17 they pay as adults. Under 5: please ask us.",
         "form_return": "Return to Paracas (+S/ {price} per person)",
         "form_less": "Remove one",
         "form_more": "Add one",
+        "form_terms": 'By booking you accept the <a href="terminos">Terms</a> and the <a href="reembolsos">refund policy</a>.',
         "instant_reply_subtext": "Instant reply & date confirmation in English",
         "alt_contacts_label": "Don't use WhatsApp? Reach out here",
         "email_btn_label": "Send email",
         "schedule_callout_main": "Departure schedule",
-        "cancel_guarantee_text": "Free cancellation up to 24h before",
-        "weather_guarantee_text": "100% full refund if canceled due to weather",
+        "cancel_guarantee_text": "Free date change with 24h notice",
+        "weather_guarantee_text": "Rescheduling if weather prevents departure",
         "payment_methods_text": "Pay by card via secure link or cash on arrival",
         "trust_badge_guide": "Certified bilingual guides",
-        "trust_badge_cancel": "Free 24h cancellation",
+        "trust_badge_cancel": "Date change with 24h notice",
         "trust_badge_bus": "Back in time for evening night buses",
         "meeting_card_title": "Meeting point & bus connections",
         "meeting_hotel_text": "<strong>Free hotel pick-up:</strong> Complimentary pick-up from any hotel, hostel, or Airbnb in Paracas town / El Chaco area.",
-        "meeting_office_text": "<strong>Central meeting office:</strong> If you are staying outside the center or arriving with luggage before the tour, meet us at our boardwalk office: <a href='https://maps.google.com/?q=SolyMar+Paracas+Peru' target='_blank' rel='noopener' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary ml-1'>SolyMar Paracas (Google Maps)</a>",
+        "meeting_office_text": "<strong>Central meeting office:</strong> If you are staying outside the center or arriving with luggage before the tour, meet us at our boardwalk office: <a href='https://maps.google.com/?q=SolyMar+Paracas+Peru' target='_blank' rel='noopener' class='link ml-1'>SolyMar Paracas (Google Maps)</a>",
         "bus_connection_title": "Catching an evening night bus?",
         "bus_connection_text": "All our day and afternoon tours are timed so you return with plenty of time for dinner or to catch your evening night bus (Cruz del Sur, Peru Hop) to Lima, Huacachina, or Arequipa. Free luggage storage is available at our office!",
         "what_to_bring_title": "What to bring",
@@ -1852,12 +1852,12 @@ common = {
         "val_prop_3_title": "Licensed operator",
         "val_prop_3_desc": "We are a formal registered tour operator recognized by Peruvian tourism authorities (MINCETUR).",
         "val_prop_4_title": "Flexible guarantees",
-        "val_prop_4_desc": "Free cancellation up to 24h before or receive a 100% full refund if weather prevents departure.",
+        "val_prop_4_desc": "Change your date for free with 24h notice. If weather prevents departure, we reschedule.",
         "cta_kicker": "Limited spots per departure",
         "cta_title": "Ready to start your Paracas adventure?",
         "cta_desc": "Get in touch with us today to secure your seats. We confirm your booking in minutes with flexible options!",
         "cta_button_label": "Book on WhatsApp",
-        "cta_guarantee_footer": "Pay by card via secure payment link or cash on arrival · Free cancellation up to 24h before",
+        "cta_guarantee_footer": "Pay by card via secure payment link or cash on arrival · Free date change with 24h notice",
         "locale": "en_US"
     }
 }
@@ -1912,7 +1912,8 @@ def tour_whatsapp_text(h1, lang):
 
 def tour_card(tour_key, lang, root_prefix, heading, with_desc=False, layout=""):
     """Tour card of the tours index and the related-tours block. The title link covers the whole card, so
-    the WhatsApp link can sit beside it. layout: "wide" (two columns) or "panel" (full row) on desktop, unfiltered."""
+    the WhatsApp link can sit beside it. layout: "wide" (two columns), "beside" (next to the wide one, same photo height) or "panel" (full row)
+    on desktop, unfiltered."""
     tour_info = tours_formatted[tour_key]
     h1 = tour_info[lang]["h1"]
     cat = tour_info["category"]
@@ -1923,24 +1924,21 @@ def tour_card(tour_key, lang, root_prefix, heading, with_desc=False, layout=""):
     number = f"{'Experience' if lang == 'en' else 'Experiencia'} {sorted_tours.index(tour_key) + 1:02d}"
     desc_html = f"""
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed line-clamp-3 max-w-[60ch]">{tour_info[lang]['desc']}</p>""" if with_desc else ""
-    top_badge = f"""
-                            <p class="marigold rounded-full px-3.5 py-1.5 text-xs uppercase tracking-meta">{'Most booked' if lang == 'en' else 'Más reservado'}</p>""" if with_desc and tour_key in MOST_BOOKED else ""
+    top_badge = f'<p class="badge marigold">{"Most booked" if lang == "en" else "Más reservado"}</p>' if with_desc and tour_key in MOST_BOOKED else ""
     card_class = {"wide": " lg:not-in-data-filtered:col-span-2", "panel": " lg:not-in-data-filtered:wide-panel"}.get(layout, "")
-    photo_class = " lg:not-in-data-filtered:h-[440px]" if layout == "wide" else ""
+    photo_class = " lg:not-in-data-filtered:h-(--photo-wide-h)" if layout in ("wide", "beside") else ""
     # sizes="auto": al filtrar, una tarjeta puede pasar a ocupar la fila entera y necesita una foto más grande.
-    sizes = f"auto, (min-width: 1024px) {'66vw' if layout else '33vw'}, (min-width: 640px) 50vw, calc(100vw - 2rem)"
+    # "beside" recorta los lados de la foto: pide el ancho que da su alto, no el de la tarjeta.
+    sizes = f"{'' if layout == 'beside' else 'auto, '}(min-width: 1024px) {dict(wide='66vw', panel='66vw', beside='656px').get(layout, '33vw')}, (min-width: 640px) 50vw, calc(100vw - 2rem)"
     book = common[lang]["sidebar_whatsapp_btn"]
     return f"""                <article data-category="{cat}" class="reveal group relative flex flex-col gap-4{card_class}">
-                    <div class="relative aspect-4/3 sm:aspect-auto sm:h-64 lg:h-72{photo_class} overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" {img_attrs(root_prefix, tour_info['image'], sizes)} width="1264" height="848" alt="{h1}" loading="lazy" decoding="async" />
-                        <div class="absolute inset-x-4 top-4 flex flex-wrap items-center gap-2">{top_badge}
-                            <p class="rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">{price_badge}</p>
-                        </div>
+                    <div class="photo aspect-4/3 sm:aspect-auto sm:h-64 lg:h-72{photo_class}">
+                        <img {img_attrs(root_prefix, tour_info['image'], sizes)} width="1264" height="848" alt="{h1}" loading="lazy" decoding="async" />
                     </div>
-                    <div class="flex flex-1 flex-col items-start gap-2">
-                        <p class="text-xs uppercase tracking-meta text-primary">{number} · {filter_labels[lang][cat]}</p>
-                        <{heading} class="font-display text-heading-sm{' lg:text-heading' if layout else ''} text-on-surface"><a href="{tour_info['filename'].removesuffix('.html')}" class="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-4">{h1}</a></{heading}>{desc_html}
-                        <a href="https://api.whatsapp.com/send?phone=+51961542547&text={tour_whatsapp_text(h1, lang)}" target="_blank" rel="noopener" aria-label="{book}: {h1}" class="relative z-10 mt-auto self-start inline-flex min-h-11 items-center justify-center gap-2 rounded-card bg-action px-5 py-3 text-sm text-on-action transition-colors hover:bg-action/85">{WA_ICON}{book}</a>
+                    <div class="flex flex-1 flex-col gap-2">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1"><p class="meta text-primary">{number} · {filter_labels[lang][cat]}</p>{top_badge}</div>
+                        <{heading} class="font-display text-heading-sm{' lg:text-heading' if layout in ('wide', 'panel') else ''} text-on-surface"><a href="{tour_info['filename'].removesuffix('.html')}" class="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-4">{h1}</a></{heading}>{desc_html}
+                        <div class="card-foot"><a href="https://api.whatsapp.com/send?phone=+51961542547&text={tour_whatsapp_text(h1, lang)}" target="_blank" rel="noopener" aria-label="{book}: {h1}" class="btn btn-sm relative z-10">{WA_ICON}{book}</a><p class="price">{price_badge}</p></div>
                     </div>
                 </article>
 """
@@ -1973,9 +1971,9 @@ tours_index_texts = {
     }
 }
 
-FIELD_CLASS = "block w-full min-w-0 min-h-11 border-b border-on-surface/70 bg-transparent text-base text-on-surface"
-FIELD_LABEL_CLASS = "block text-xs uppercase tracking-meta text-on-surface"
-STEP_CLASS = "size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40"
+FIELD_CLASS = "field"
+FIELD_LABEL_CLASS = "block meta text-on-surface"
+STEP_CLASS = "btn btn-outline btn-sm size-12 shrink-0 px-0 text-xl leading-none"
 
 
 def stepper(name, label, value, comm, note=""):
@@ -2043,7 +2041,7 @@ def booking_form(tour_key, lang):
         items = "".join(f'<option value="{i}">{html.escape(o["label"])}</option>' for i, o in enumerate(options))
         fields.append(field("option", f'<div class="relative"><select id="book-option" name="option" class="{FIELD_CLASS} appearance-none truncate pr-6">{items}</select><span class="material-symbols-outlined pointer-events-none absolute right-0 top-2.5" aria-hidden="true">expand_more</span></div>'))
     people = [
-        stepper("pax", comm["form_pax"], 1, comm),
+        stepper("adults", comm["form_adults"], 1, comm),
         checkbox("hasKids", comm["form_has_kids"]),
         '<div data-kids hidden>' + stepper("kids", comm["form_kids"], 0, comm, comm["form_kids_note"]) + "</div>",
     ]
@@ -2059,7 +2057,7 @@ def booking_form(tour_key, lang):
                     </div>
                     <div class="mt-2 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                         <div data-summary aria-live="polite" class="grid gap-5 text-sm tabular-nums sm:grid-cols-[auto_1fr] sm:gap-x-14 lg:min-h-21"></div>
-                        <button type="submit" class="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-card bg-action px-8 py-4 text-on-action transition-colors hover:bg-action/85 active:scale-[0.98] sm:w-fit">
+                        <button type="submit" class="btn w-full shrink-0 sm:w-fit">
                             {WA_ICON}
                             <span>{comm['sidebar_whatsapp_btn']}</span>
                         </button>
@@ -2080,7 +2078,7 @@ for tour_key, tour_info in tours_formatted.items():
         # Build Why Items HTML
         why_items_html = ""
         for item in content["why_items"]:
-            why_items_html += f"""                            <li class="reveal flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
+            why_items_html += f"""                            <li class="reveal flex gap-4 panel p-5 sm:flex-col sm:p-6">
                                 <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">{item['icon']}</span>
                                 <div>
                                     <h3 class="font-display text-subheading text-on-surface mb-1">{item['title']}</h3>
@@ -2111,7 +2109,7 @@ for tour_key, tour_info in tours_formatted.items():
         bring_items = WHAT_TO_BRING.get(cat, WHAT_TO_BRING["desierto"])[lang]
         what_to_bring_html = ""
         for b_icon, b_title, b_desc in bring_items:
-            what_to_bring_html += f"""                            <div class="flex items-start gap-4 rounded-card bg-surface-container p-5 sm:p-6">
+            what_to_bring_html += f"""                            <div class="flex items-start gap-4 panel p-5 sm:p-6">
                                 <span class="material-symbols-outlined text-2xl text-primary shrink-0" aria-hidden="true">{b_icon}</span>
                                 <div>
                                     <h3 class="font-medium text-on-surface mb-0.5">{b_title}</h3>
@@ -2125,15 +2123,15 @@ for tour_key, tour_info in tours_formatted.items():
         faq_schema = ""
         if "faqs" in content:
             faq_section_html = f"""        <!-- Preguntas frecuentes -->
-        <section class="pt-20 md:pt-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
+        <section class="section">
+            <div class="wrap grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
                 <h2 class="lg:col-span-4 lg:sticky lg:top-28 lg:self-start font-display text-display text-on-surface text-balance">{content['faq_title']}</h2>
                 <div class="lg:col-span-8 flex flex-col gap-3">"""
             
             faq_schema_items = []
             for faq in content["faqs"]:
                 faq_section_html += f"""
-                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
+                            <details class="group panel px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
                                     <h3 class="text-base md:text-subheading text-on-surface group-open:text-primary">{faq['q']}</h3>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
@@ -2311,6 +2309,7 @@ for tour_key, tour_info in tours_formatted.items():
             whatsapp_text=whatsapp_text_encoded,
             booking_form=booking_form(tour_key, lang),
             sidebar_whatsapp_btn=comm["sidebar_whatsapp_btn"],
+            form_terms=comm["form_terms"] if legal_pages.LISTAS else "",
             instant_reply_subtext=comm["instant_reply_subtext"],
             alt_contacts_label=comm["alt_contacts_label"],
             mail_subject_encoded=mail_subj_enc,
@@ -2435,8 +2434,8 @@ index_template = """<!DOCTYPE html>
 
     <main>
         <!-- Hero -->
-        <section class="px-4 sm:px-8 pt-3">
-            <div class="max-w-[1280px] mx-auto">
+        <section class="gutter pt-3">
+            <div class="wrap">
                 <nav aria-label="Breadcrumb" class="rise-in text-sm text-on-surface-variant px-2 pt-1 pb-4">
                     <a href="{home_link}" class="hover:text-primary hover:underline">{home_label}</a>
                     <span class="mx-2" aria-hidden="true">/</span>
@@ -2447,10 +2446,6 @@ index_template = """<!DOCTYPE html>
                     <div class="relative px-6 pt-28 pb-10 sm:px-10 lg:px-12 lg:pb-12">
                         <div class="photo-scrim absolute inset-0" aria-hidden="true"></div>
                         <div class="relative max-w-[720px]">
-                            <ul class="rise-in flex flex-wrap gap-2 mb-4 lg:mb-5 text-xs uppercase tracking-meta">
-                                <li class="rounded-full bg-tertiary px-4 py-1 text-on-action">{hero_badge_1}</li>
-                                <li class="rounded-full bg-action px-4 py-1 text-on-action">{hero_badge_2}</li>
-                            </ul>
                             <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-4 lg:mb-5 text-balance">{h1}</h1>
                             <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch]">{subtitle}</p>
                         </div>
@@ -2460,8 +2455,8 @@ index_template = """<!DOCTYPE html>
         </section>
 
         <!-- Tours -->
-        <section class="pt-10 md:pt-14 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto">
+        <section class="pt-10 md:pt-14 gutter">
+            <div class="wrap">
                 <div role="group" aria-label="{filter_group_label}" class="noscript:hidden flex flex-wrap gap-2 mb-8 md:mb-10">
 {filter_html}
                     <p role="status" data-filter-status data-one="tour" data-many="tours" class="sr-only"></p>
@@ -2473,12 +2468,12 @@ index_template = """<!DOCTYPE html>
         </section>
 
         <!-- Ayuda -->
-        <section class="py-20 md:py-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
+        <section class="py-20 md:py-24 gutter">
+            <div class="wrap reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
                     <h2 class="font-display text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">{cta_desc}</p>
-                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
+                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="btn">
                         {wa_icon}
                         <span>{cta_button_label}</span>
                     </a>
@@ -2507,7 +2502,9 @@ for lang in ["es", "en"]:
     
     # Tres columnas sin huecos: la primera tarjeta ocupa dos y la última la fila entera, según cuántas haya.
     total = len(sorted_tours)
-    layouts = {0: "wide" if total % 3 != 1 else "", total - 1: "panel" if total % 3 != 2 else ""}
+    layouts = {total - 1: "panel" if total % 3 != 2 else ""}
+    if total % 3 != 1:
+        layouts |= {0: "wide", 1: "beside"}
     
     grid_html = ""
     item_list_elements = []
@@ -2533,7 +2530,7 @@ for lang in ["es", "en"]:
         position += 1
     
     filter_html = "\n".join(
-        f'                    <button type="button" data-filter="{cat}" aria-pressed="{"false" if cat else "true"}" class="min-h-11 cursor-pointer rounded-full border border-on-surface px-5 text-sm text-on-surface transition-colors hover:bg-on-surface/10 aria-pressed:bg-on-surface aria-pressed:text-surface">{label if cat else f"{label} ({total})"}</button>'
+        f'                    <button type="button" data-filter="{cat}" aria-pressed="{"false" if cat else "true"}" class="btn btn-outline btn-sm">{label if cat else f"{label} ({total})"}</button>'
         for cat, label in filter_labels[lang].items()
     )
 
@@ -2560,8 +2557,6 @@ for lang in ["es", "en"]:
         home_link=comm["home_link"],
         num_items=len(tours_formatted),
         item_list_elements=",\n".join(item_list_elements),
-        hero_badge_1=f"{total} tours · {texts['from_label']} S/ {min(int(t['price_val']) for t in tours_formatted.values() if not t.get('quote_only'))}",
-        hero_badge_2="Mar, desierto, aire y cultura" if lang == "es" else "Sea, desert, air and culture",
         filter_group_label="Filtrar experiencias por categoría" if lang == "es" else "Filter experiences by category",
         filter_html=filter_html,
         grid_html=grid_html,
@@ -2584,5 +2579,7 @@ for lang in ["es", "en"]:
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(rendered_index)
     print(f"Generated Tours Index: {out_path}")
+
+legal_pages.render(ASSET_VERSION)
 
 print("All tour pages and index successfully generated!")

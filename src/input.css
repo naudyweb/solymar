@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* source(none): solo se leen las rutas @source de abajo, no documentos ni cachés del repo. */
+@import "tailwindcss" source(none);
 
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -90,6 +91,7 @@
   --radius-chip: 12px;
   --radius-card: 20px;
   --radius-hero: 40px;
+  --radius-btn: 99px;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --default-transition-duration: 180ms;
@@ -108,9 +110,29 @@
   }
 }
 
-@source "../**/*.html";
+@source "../*.html";
+@source "../en/**/*.html";
+@source "../blog/**/*.html";
 @source "../js/**/*.js";
 @source "../generate_pages.py";
+@source "../legal_pages.py";
+
+/* Medidas de los componentes (utilidades de más abajo). Cambiar un valor aquí cambia todo el sitio. */
+:root {
+  --photo-wide-h: 27.5rem; /* foto de la tarjeta ancha y de la que va a su lado */
+  --page-max: 1280px;
+  --page-gutter: 1rem;
+  --section-gap: 5rem;
+  --btn-h: 3.25rem;
+  --btn-h-sm: 2.75rem;
+  --photo-zoom: 1.03;
+  @media (width >= 40rem) {
+    --page-gutter: 2rem;
+  }
+  @media (width >= 48rem) {
+    --section-gap: 6rem;
+  }
+}
 
 /* Modo oscuro: los mismos roles de noche. El lienzo pasa a carbón y la tinta a papel, el
    pino se aclara para leerse, el marigold no cambia y los botones de acción se invierten.
@@ -206,6 +228,162 @@
   font-weight: 600;
 }
 
+/* ===== Componentes =====
+   Toda página arma sus botones, secciones, fotos y etiquetas con estas clases; las utilidades
+   de Tailwind quedan solo para la disposición (mt-*, w-full, grid...). */
+
+/* Botón único. Los tokens action/on-action ya cambian solos dentro de `marigold`, `on-photo` y
+   el modo oscuro. Variantes: `btn-outline` (secundario) y `btn-sm` (tarjetas, header, filtros). */
+@utility btn {
+  --_bg: var(--color-action);
+  --_ink: var(--color-on-action);
+  --_line: transparent;
+  --_bg-hover: color-mix(in oklab, var(--color-action) 85%, transparent);
+  --_ink-hover: var(--color-on-action);
+  --_h: var(--btn-h);
+  --_px: clamp(1rem, 5vw, 1.75rem);
+  --_text: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: var(--_h);
+  padding: 0.5rem var(--_px);
+  border: 1px solid var(--_line);
+  border-radius: var(--radius-btn);
+  background-color: var(--_bg);
+  color: var(--_ink);
+  font-size: var(--_text);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition-property: background-color, color, border-color, scale;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+  @media (width >= 40rem) {
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--_bg-hover);
+      color: var(--_ink-hover);
+    }
+  }
+  &:active {
+    scale: 0.98;
+  }
+  &[aria-pressed="true"] {
+    background-color: var(--color-on-surface);
+    color: var(--color-surface);
+  }
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+  }
+}
+@utility btn-outline {
+  --_bg: transparent;
+  --_ink: var(--color-on-surface);
+  --_line: var(--color-on-surface);
+  --_bg-hover: var(--color-on-surface);
+  --_ink-hover: var(--color-surface);
+}
+@utility btn-sm {
+  --_h: var(--btn-h-sm);
+  --_px: 1.25rem;
+  --_text: 0.875rem;
+}
+
+/* Enlace dentro del texto. */
+@utility link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--default-transition-duration);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Etiqueta pequeña en mayúsculas. */
+@utility meta {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 600;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+@utility badge {
+  @apply meta;
+  padding: 0.125rem 0.75rem;
+  border-radius: var(--radius-btn);
+}
+
+/* Disposición: margen lateral, ancho máximo y separación entre secciones. */
+@utility gutter {
+  padding-inline: var(--page-gutter);
+}
+@utility wrap {
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+@utility section {
+  padding: var(--section-gap) var(--page-gutter) 0;
+}
+
+@utility panel {
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-container);
+}
+
+/* Marco de foto con zoom suave al pasar por la tarjeta (`group`). El texto va debajo, nunca encima;
+   la única excepción es el hero, con `on-photo` + `photo-scrim`. */
+@utility photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-container);
+  & > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 500ms var(--ease-out-soft);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:is(:where(.group):hover *) > img {
+      scale: var(--photo-zoom);
+    }
+  }
+}
+
+/* Pie de tarjeta: botón y precio en una línea; si no caben, el precio sube encima del botón. */
+@utility card-foot {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+@utility price {
+  color: var(--color-on-surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-on-surface) 70%, transparent);
+  background-color: transparent;
+  color: var(--color-on-surface);
+  font-size: 1rem;
+}
+
 /* Bloques de reserva: superficie marigold igual en ambos temas. Redefine los tokens para que
    todo lo que va dentro (campos nieve, tinta y botones carbón) se lea sobre ella. */
 @utility marigold {
@@ -298,8 +476,18 @@
     &:not([data-filtered]) > :first-child {
       grid-column: span 8;
     }
+    /* La ancha y su vecina llevan la foto igual de alta: si no, a la vecina le queda un hueco sobre el botón. */
+    &:not([data-filtered]) > :nth-child(-n + 2) > :first-child {
+      aspect-ratio: auto;
+      height: var(--photo-wide-h);
+    }
     &:not([data-filtered]) > :nth-child(n + 7) {
-      grid-column: span 3;
+      grid-column: span 6;
+    }
+    @media (width >= 80rem) {
+      &:not([data-filtered]) > :nth-child(n + 7) {
+        grid-column: span 3;
+      }
     }
     &[data-filtered]:not([data-filtered="desierto"]) > * {
       grid-column: span 6;
@@ -396,8 +584,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero-slider.is-ready .hero-slide {
       transition: opacity 3s ease-in-out;
-      animation: kenburns 8s linear infinite alternate;
-      will-change: opacity, transform;
+      animation: kenburns 8s linear infinite alternate paused;
     }
     .hero-slider.is-ready .hero-slide.is-active,
     .hero-slide.is-active {
@@ -436,6 +623,17 @@
   }
 }
 
+/* Fundido corto entre páginas; sin soporte, la navegación es la normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
 /* Barra de reserva: con JS el formulario ocupa su sitio desde el primer pintado, para que no
    salte la página cuando booking.js lo active. Si booking.js no carga, el <script> lo quita
    y queda el botón directo de WhatsApp. */
@@ -460,6 +658,5 @@ h1, h2, h3, h4, h5, h6 {
 h1 { font-weight: 750; }
 h2 { font-weight: 650; }
 
-/* Jerarquía del texto: etiquetas en mayúsculas 600, botones y menú 500. */
-.uppercase { font-weight: 600; }
-button, nav a, [class*="rounded-card"].bg-action, a.rounded-card, a.rounded-full { font-weight: 500; }
+/* Menús: 500. Botones y etiquetas llevan su peso en `btn` y `meta`. */
+nav a, nav button { font-weight: 500; }

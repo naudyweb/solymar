@@ -1,3 +1,4 @@
+import os
 # -*- coding: utf-8 -*-
 import datetime
 
@@ -26,7 +27,11 @@ other_pages = [
     {"es": "blog/", "en": "en/blog/", "priority": "0.8"},
     {"es": "blog/lima-a-paracas", "en": "en/blog/lima-a-paracas", "priority": "0.8"},
     {"es": "blog/circuito-reserva-nacional-paracas", "en": "en/blog/circuito-reserva-nacional-paracas", "priority": "0.8"},
-    {"es": "blog/guia-islas-ballestas", "en": "en/blog/guia-islas-ballestas", "priority": "0.8"}
+    {"es": "blog/guia-islas-ballestas", "en": "en/blog/guia-islas-ballestas", "priority": "0.8"},
+    {"es": "terminos", "en": "en/terminos", "priority": "0.3"},
+    {"es": "reembolsos", "en": "en/reembolsos", "priority": "0.3"},
+    {"es": "privacidad", "en": "en/privacidad", "priority": "0.3"},
+    {"es": "cookies", "en": "en/cookies", "priority": "0.3"}
 ]
 
 # Generate XML entries
@@ -51,6 +56,9 @@ def make_entry(loc, alt_es, alt_en, alt_x, priority):
 
 # Other pages
 for page in other_pages:
+    # Las páginas legales no se generan hasta tener los datos de la empresa.
+    if page["priority"] == "0.3" and not os.path.exists(f"{page['es']}.html"):
+        continue
     alt_es = f"https://solymarparacas.com/{page['es']}"
     alt_en = f"https://solymarparacas.com/{page['en']}"
     alt_x = alt_es

@@ -98,6 +98,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://solymarparacas.com/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/cookies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/cookies"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/cookies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/cookies"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://solymarparacas.com/islas-ballestas</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/islas-ballestas"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/islas-ballestas"/>

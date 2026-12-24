@@ -27,10 +27,10 @@
   const cents = (soles) => Math.round(soles * 100);
   const money = (c) => 'S/ ' + (c % 100 ? (c / 100).toFixed(2) : c / 100);
 
-  /** El mínimo de pasajeros depende de la opción elegida. */
-  const minPax = (b, option) => (b.options[option] ? b.options[option].minPax : 1);
+  /** Mínimo de adultos: el de pasajeros de la opción elegida menos los niños, y siempre uno. */
+  const minAdults = (b, option, kids = 0) => Math.max(1, (b.options[option] ? b.options[option].minPax : 1) - kids);
 
-  /** b: datos del tour (data-booking). s: { option, pax, kids, back }; option es el índice en b.options. */
+  /** b: datos del tour (data-booking). s: { option, pax, kids, back }; pax es el total (adultos + niños), option es el índice en b.options. */
   function quote(b, s) {
     const t = TEXT[b.lang];
     const option = b.options[s.option];
@@ -126,7 +126,7 @@
   const whatsappUrl = (message) => `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(message)}`;
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { minPax, buildMessage, whatsappUrl, prefill };
+    module.exports = { minAdults, buildMessage, whatsappUrl, prefill };
     return;
   }
 
@@ -139,9 +139,10 @@
 
   const option = () => (f.option ? Number(f.option.value) : 0);
   const limits = {
-    pax: () => [minPax(b, option()), Infinity],
-    kids: () => [0, count('pax')]
+    adults: () => [minAdults(b, option(), kidsCount()), Infinity],
+    kids: () => [0, Infinity]
   };
+  const kidsCount = () => (f.hasKids.checked ? count('kids') : 0);
   // Lo que se está escribiendo puede estar vacío o fuera de rango: se calcula con el valor ya acotado.
   function count(name) {
     const [min, max] = limits[name]();
@@ -152,7 +153,7 @@
     return {
       first: f.first.value, last: f.last.value, date: f.date.value,
       option: option(), back: Boolean(f.back && f.back.checked),
-      pax: count('pax'), kids: f.hasKids.checked ? count('kids') : 0
+      pax: count('adults') + kidsCount(), kids: kidsCount()
     };
   }
 
@@ -163,12 +164,12 @@
     f.hasKids.closest('label').hidden = noKids;
     form.querySelector('[data-kids]').hidden = !f.hasKids.checked;
 
-    ['pax', 'kids'].forEach((name) => {
+    ['adults', 'kids'].forEach((name) => {
       const input = f[name];
       if (!input) return;
       const value = count(name);
       const [min, max] = limits[name]();
-      // Mientras se escribe no se toca nada: borrar "5" para poner "6" no debe recortar los niños.
+      // Mientras se escribe no se toca nada: borrar "5" para poner "6" no debe dejar un 1 en medio.
       if (!event || event.type !== 'input') input.value = value;
       input.min = min;
       if (max !== Infinity) input.max = max;
@@ -182,13 +183,13 @@
     const blocks = [];
     if (q.total) {
       const [soles, dollars] = q.total.split(' (');
-      blocks.push([['text-xs uppercase tracking-meta text-on-surface', t.total], ['font-display text-display text-on-surface', soles], ['text-on-surface-variant', `(${dollars}`]]);
+      blocks.push([['meta text-on-surface', t.total], ['font-display text-display text-on-surface', soles], ['text-on-surface-variant', `(${dollars}`]]);
       if (q.minimum) blocks[0].push(['text-on-surface-variant', q.minimum]);
       if (q.back) blocks[0].push(['text-on-surface-variant', `${t.back}: ${q.back}`]);
     }
     if (q.taxes) {
       blocks.push([
-        ['text-xs uppercase tracking-meta text-on-surface', t.taxes],
+        ['meta text-on-surface', t.taxes],
         ...q.taxes.lines.map((l) => ['text-on-surface-variant', l.text]),
         ['text-on-surface', `${t.taxTotal}: ${q.taxes.total}`]
       ]);
@@ -222,7 +223,7 @@
 
   const sent = prefill(window.location.search, isoDay(new Date()));
   if (sent.date) f.date.value = sent.date;
-  if (sent.pax) f.pax.value = sent.pax;
+  if (sent.pax) f.adults.value = sent.pax;
   update();
   form.hidden = false;
   // La barra fija de móvil taparía el formulario: se aparta mientras está en pantalla.
