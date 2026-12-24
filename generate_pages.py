@@ -813,7 +813,7 @@ tours = {
             ],
             "included": ["Entrada al circuito inflable flotante Yakupark", "Chaleco salvavidas de flotación obligatoria durante el juego", "Supervisión de salvavidas certificados en el agua"],
             "excluded": ["Traslados a la playa (el parque está ubicado frente al muelle de Paracas, de fácil acceso peatonal)"],
-            "schedule_label": "* Abierto todos los días de 10:00 AM a 5:30 PM. Compra tus tickets por turnos vía WhatsApp.",
+            "schedule_label": "* Abierto todos los días de 10:00 AM a 5:00 PM. Compra tus tickets por turnos vía WhatsApp.",
             "overrides": {"form_kids": "Niños (3 a 13 años)", "form_kids_note": "Yakukids: 3 a 6 años. Yakupark: desde 7, y hasta los 13 con un adulto."},
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
@@ -842,7 +842,7 @@ tours = {
             ],
             "included": ["General entry pass to Yakupark inflatable circuit", "Mandatory life jacket for the duration of the activity", "Continuous supervision by certified ocean lifeguards"],
             "excluded": ["Transfers (the park is located on El Chaco beach, easily accessible on foot from any hotel in Paracas)"],
-            "schedule_label": "* Open daily from 10:00 AM to 5:30 PM. Pre-book your time slot easily via WhatsApp.",
+            "schedule_label": "* Open daily from 10:00 AM to 5:00 PM. Pre-book your time slot easily via WhatsApp.",
             "overrides": {"form_kids": "Children (3 to 13 years)", "form_kids_note": "Yakukids: ages 3 to 6. Yakupark: from 7, with an adult up to 13."},
             "faq_title": "Frequently Asked Questions",
             "faqs": [
@@ -1611,8 +1611,8 @@ QUICK_FACTS = {
         "en": {"sched": "Daily 9:00 AM", "sched_sub": "Hotel pick-up", "dur": "3.5 Hours", "dur_sub": "Pisco river valley", "type": "Inca Archaeology", "type_sub": "Painted adobe fortress", "diff": "Easy", "diff_sub": "Gentle walking tour", "guide": "History Guide", "guide_sub": "Certified local expert", "group": "Small Group", "group_sub": "Round-trip transfer"}
     },
     "yakupark-paracas": {
-        "es": {"sched": "10:00 AM - 5:30 PM", "sched_sub": "Turnos continuos", "dur": "45 o 90 min", "dur_sub": "O día completo", "type": "Parque Acuático", "type_sub": "Obstáculos inflables en mar", "diff": "Divertido y Activo", "diff_sub": "Desde 7 años; Yakukids, 3 a 6", "guide": "Salvavidas en Agua", "guide_sub": "Staff de seguridad permanente", "group": "Circuito Abierto", "group_sub": "Chaleco obligatorio inc."},
-        "en": {"sched": "10:00 AM - 5:30 PM", "sched_sub": "Continuous sessions", "dur": "45 or 90 min", "dur_sub": "Or full day", "type": "Inflatable Water Park", "type_sub": "Floating sea obstacle course", "diff": "Fun & Active", "diff_sub": "Ages 7+; Yakukids, ages 3-6", "guide": "Certified Lifeguards", "guide_sub": "Stationed on obstacles", "group": "Open Session", "group_sub": "Mandatory vest included"}
+        "es": {"sched": "10:00 AM - 5:00 PM", "sched_sub": "Turnos continuos", "dur": "45 o 90 min", "dur_sub": "O día completo", "type": "Parque Acuático", "type_sub": "Obstáculos inflables en mar", "diff": "Divertido y Activo", "diff_sub": "Desde 7 años; Yakukids, 3 a 6", "guide": "Salvavidas en Agua", "guide_sub": "Staff de seguridad permanente", "group": "Circuito Abierto", "group_sub": "Chaleco obligatorio inc."},
+        "en": {"sched": "10:00 AM - 5:00 PM", "sched_sub": "Continuous sessions", "dur": "45 or 90 min", "dur_sub": "Or full day", "type": "Inflatable Water Park", "type_sub": "Floating sea obstacle course", "diff": "Fun & Active", "diff_sub": "Ages 7+; Yakukids, ages 3-6", "guide": "Certified Lifeguards", "guide_sub": "Stationed on obstacles", "group": "Open Session", "group_sub": "Mandatory vest included"}
     },
     "trekking": {
         "es": {"sched": "Diario 3:30 PM", "sched_sub": "Recojo en hotel 3:15 PM", "dur": "3 Horas", "dur_sub": "Retorno 6:30-7:00 PM", "type": "Sombras Doradas", "type_sub": "5 km acantilados y dunas", "diff": "Fácil - Moderado", "diff_sub": "Paso relajado para fotos", "guide": "Guía en Inglés / Español", "guide_sub": "Certificado en senderismo", "group": "Grupo Reducido", "group_sub": "Max 8-10 senderistas"},

@@ -115,8 +115,8 @@
     "min_charge_pax": null,
     "group_price": null,
     "quote_only": false,
-    "schedule_es": "* Abierto todos los días de 10:00 AM a 5:30 PM. Compra tus tickets por turnos vía WhatsApp.",
-    "schedule_en": "* Open daily from 10:00 AM to 5:30 PM. Pre-book your time slot easily via WhatsApp.",
+    "schedule_es": "* Abierto todos los días de 10:00 AM a 5:00 PM. Compra tus tickets por turnos vía WhatsApp.",
+    "schedule_en": "* Open daily from 10:00 AM to 5:00 PM. Pre-book your time slot easily via WhatsApp.",
     "url_es": "https://solymarparacas.com/yakupark-paracas",
     "url_en": "https://solymarparacas.com/en/yakupark-paracas"
   },
