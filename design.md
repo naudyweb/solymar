@@ -118,3 +118,7 @@ Warm, trustworthy, local. Sentence-case headlines, transparent prices in soles w
 - No Pine button fills.
 - No new eyebrow labels above titles.
 - Do not recolor the logo file; in dark mode it sits on a Paper pill.
+
+## Tipografías
+
+Autoalojadas y variables. Títulos (h1-h6, `font-display`) en **Bricolage Grotesque**: h1 750, h2 650, el resto 600. Texto en **Figtree**: 400 el cuerpo, 500 botones y menú, 600 etiquetas en mayúsculas y `strong`. No hay pesos finos (`font-light` vale 400). Esto sustituye lo que este documento diga sobre Inter.

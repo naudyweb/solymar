@@ -1,20 +1,38 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Inter";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 300 600;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("fonts/inter-latin-ext.woff2") format("woff2");
+  src: url("fonts/bricolage-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: "Inter";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 300 600;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("fonts/inter-latin.woff2") format("woff2");
+  src: url("fonts/bricolage-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("fonts/figtree-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -43,28 +61,29 @@
   --color-on-surface: #23212c;
   --color-on-surface-variant: #55525e;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-weight-light: 400;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
 
   --text-subheading: 1.125rem;
-  --text-subheading--line-height: 1.22;
+  --text-subheading--line-height: 1.45;
   --text-subheading--letter-spacing: -0.01em;
   --text-heading-sm: 1.375rem;
   --text-heading-sm--line-height: 1.15;
-  --text-heading-sm--letter-spacing: -0.015em;
+  --text-heading-sm--letter-spacing: -0.01em;
   --text-heading: 1.75rem;
-  --text-heading--line-height: 1.07;
-  --text-heading--letter-spacing: -0.015em;
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.01em;
   /* Estos tres ya son responsivos: el valor móvil está en el @media de abajo. */
   --text-heading-lg: 2.25rem;
-  --text-heading-lg--line-height: 1;
-  --text-heading-lg--letter-spacing: -0.02em;
+  --text-heading-lg--line-height: 1.15;
+  --text-heading-lg--letter-spacing: -0.01em;
   --text-display: 2.5rem;
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.01em;
   --text-display-lg: 3.5rem;
-  --text-display-lg--line-height: 0.95;
-  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.01em;
   --tracking-meta: 0.44px;
   --leading-relaxed: 1.5;
 
@@ -80,12 +99,12 @@
 @media (width < 48rem) {
   :root {
     --text-heading-lg: 1.625rem;
-    --text-heading-lg--line-height: 1.08;
+    --text-heading-lg--line-height: 1.15;
     --text-display: 1.75rem;
-    --text-display--line-height: 1.05;
-    --text-display--letter-spacing: -0.015em;
+    --text-display--line-height: 1.08;
+    --text-display--letter-spacing: -0.01em;
     --text-display-lg: 2rem;
-    --text-display-lg--line-height: 1;
+    --text-display-lg--line-height: 1.08;
   }
 }
 
@@ -146,7 +165,7 @@
   }
   strong,
   b {
-    font-weight: 500;
+    font-weight: 600;
   }
   ::selection {
     background: #fcbd1c;
@@ -184,7 +203,7 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 600;
 }
 
 /* Bloques de reserva: superficie marigold igual en ambos temas. Redefine los tokens para que
@@ -430,3 +449,17 @@
     }
   }
 }
+
+/* Títulos en Bricolage Grotesque con un peso por nivel; texto en Figtree. Sin capa para ganar a las utilidades. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+h1 { font-weight: 750; }
+h2 { font-weight: 650; }
+
+/* Jerarquía del texto: etiquetas en mayúsculas 600, botones y menú 500. */
+.uppercase { font-weight: 600; }
+button, nav a, [class*="rounded-card"].bg-action, a.rounded-card, a.rounded-full { font-weight: 500; }
