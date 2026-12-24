@@ -1,7 +1,7 @@
 # SolyMar Paracas - Agencia de Turismo y Aventura / Adventure Travel Agency
 
-> SolyMar Paracas es una agencia oficial de turismo de aventura con sede en El Chaco, Paracas (Ica, Perú), registrada ante MINCETUR. Tours en Paracas e Ica: Islas Ballestas, Reserva Nacional de Paracas, buceo, kayak y stand up paddle, Yakupark, trekking, parapente, cuatrimotos y mini buggies, buggies y sandboard en Huacachina y Adrenarena, Ruta del Pisco, Tambo Colorado y transporte privado.
-> SolyMar Paracas is a licensed adventure tour operator based in El Chaco, Paracas (Ica, Peru), registered with MINCETUR. Paracas and Ica tours: Ballestas Islands, Paracas National Reserve, scuba diving, kayaking and stand up paddle, Yakupark, sunset hiking, paragliding, ATVs and mini buggies, dune buggies and sandboarding in Huacachina and Adrenarena, Pisco Route, Tambo Colorado and private transfers.
+> SolyMar Paracas es una agencia oficial de turismo de aventura con sede en El Chaco, Paracas (Ica, Perú), registrada ante MINCETUR. Tours en Paracas e Ica: Islas Ballestas, Reserva Nacional de Paracas, buceo, kayak y stand up paddle, Yakupark, trekking, parapente, cuatrimotos y mini buggies, buggies y sandboard en Huacachina y el Desierto California, Oasis Costa Rica, Oasis Morón, atardecer y cena en el desierto, Ruta del Pisco, Tambo Colorado y transporte privado.
+> SolyMar Paracas is a licensed adventure tour operator based in El Chaco, Paracas (Ica, Peru), registered with MINCETUR. Paracas and Ica tours: Ballestas Islands, Paracas National Reserve, scuba diving, kayaking and stand up paddle, Yakupark, sunset hiking, paragliding, ATVs and mini buggies, dune buggies and sandboarding in Huacachina and the California Desert, Costa Rica Oasis, Moron Oasis, desert sunset toast and dinner, Pisco Route, Tambo Colorado and private transfers.
 
 ---
 
@@ -143,15 +143,53 @@
    - **Incluye:** Transporte turístico ida y vuelta al punto de inicio; Guía local certificado experto en senderismo; Bastones de trekking (bajo solicitud); Fotos del recorrido tomadas por el guía
    - **No incluye:** Boleto de entrada a la Reserva Nacional (S/ 11 adultos; niños de 5 a 16 años, S/ 3)
 
-14. **[Adrenarena Paracas: Buggies y Sandboard](https://solymarparacas.com/adrenarena)**
-   - Paseo en buggy tubular con chofer y sandboard en un parque privado con dunas de hasta 150 m, a 15 minutos de Paracas y sin necesidad de viajar a Ica.
-   - **Precio:** S/ 150 (≈ US$ 40)
-   - **Horario:** Salidas diarias programadas. Se recomiendan turnos de tarde a partir de las 3:30 PM.
-   - **Duración:** 3 - 4 Horas
-   - **Incluye:** Ingreso al parque de aventura privado Adrenarena; Paseo en buggy tubular con chofer especializado; Tablas y equipos para la práctica de sandboarding; Asistencia de guías socorristas en dunas
-   - **No incluye:** Traslado desde Paracas (disponible bajo solicitud)
+14. **[Sandboard y dunas en el Desierto California](https://solymarparacas.com/desierto-california-sandboard)**
+   - Paseo 4x4 por las dunas del Desierto California y sandboard con guía, a 20 minutos de Paracas. Compartido desde S/ 79 o privado, con o sin traslado.
+   - **Precio:** S/ 79 (≈ US$ 23)
+   - **Opciones:** Desde la base, compartido: S/ 79 · Desde Paracas, compartido: S/ 89 · Desde la base, privado: S/ 99 · Desde Paracas, privado: S/ 109 (compartido: la salida se confirma con 4 pasajeros en total; privado: mínimo 4 pasajeros o pago equivalente)
+   - **Horario:** Salidas a las 9:00 AM, 1:00 PM y 4:00 PM. Duración: 1 hora aprox. desde la base o 2 horas desde Paracas con traslado. El compartido sale con un mínimo de 4 pasajeros en total.
+   - **Incluye:** Paseo en 4x4 por las dunas del Desierto California; Sandboard recreativo con asistencia; Tabla encerada; Paradas en miradores para fotos; Conductor local con experiencia
+   - **No incluye:** Traslado desde Paracas en las opciones con salida desde la base; Alimentos y bebidas
 
-15. **[Transporte privado Lima - Paracas, Ica y Nazca](https://solymarparacas.com/transporte-personalizado)**
+15. **[Oasis Costa Rica: laguna, kayak y dunas en Paracas](https://solymarparacas.com/oasis-costa-rica-paracas)**
+   - Cruza las dunas hasta el Oasis Costa Rica, cerca de Paracas: kayak, paddle, bote a remo, baño en la laguna y sandboard. Desde S/ 109 por persona.
+   - **Precio:** S/ 109 (≈ US$ 32)
+   - **Opciones:** Desde la base, compartido: S/ 109 · Desde Paracas, compartido: S/ 119 · Desde la base, privado: S/ 139 · Desde Paracas, privado: S/ 149 (compartido: la salida se confirma con 4 pasajeros en total; privado: mínimo 4 pasajeros o pago equivalente)
+   - **Horario:** Salidas a las 9:00 AM, 12:00 PM y 3:00 PM. Duración: 2 horas aprox. desde la base o 3 horas desde Paracas con traslado. El compartido sale con un mínimo de 4 pasajeros en total.
+   - **Incluye:** Paseo por las dunas hasta el Oasis Costa Rica; Kayak, paddle board y bote a remo; Baño en la laguna; Sandboard recreativo; Chalecos salvavidas
+   - **No incluye:** Traslado desde Paracas en las opciones con salida desde la base; Alimentos y bebidas
+
+16. **[Oasis Morón y valle de Pisco: tour vivencial](https://solymarparacas.com/oasis-moron)**
+   - Tour vivencial al Oasis Morón desde Paracas: valle de Pisco, laguna entre dunas, sandboard y atardecer. S/ 250 por persona o S/ 700 de 1 a 3 viajeros.
+   - **Precio:** S/ 250 (≈ US$ 75) por persona desde 4 viajeros; de 1 a 3, S/ 700 por grupo
+   - **Opciones:** Desde Paracas, con traslado: S/ 250 · Desde la base (Km 234): S/ 250
+   - **Horario:** Salida por la tarde, con hora confirmada según la puesta de sol. Duración: 4 horas aprox. desde Paracas o 3.5 horas desde la base.
+   - **Incluye:** Recorrido por el valle de Pisco y el Oasis Morón; Sandboard recreativo; Botella de agua de 500 ml; Snack de fruta fresca; Traslado de ida y vuelta si sales desde Paracas
+   - **No incluye:** Guía profesional (opcional, consultar al reservar); Tabla profesional (opcional, consultar al reservar); Actividades náuticas en el oasis
+
+17. **[Trekking por las dunas hasta el oasis](https://solymarparacas.com/trekking-oasis-paracas)**
+   - Trekking guiado por las dunas hasta un oasis cerca de Paracas, con sandboard y atardecer. S/ 169 por persona con traslado, mínimo 4 pasajeros.
+   - **Precio:** S/ 169 (≈ US$ 50) por persona, mínimo 4 pasajeros o pago equivalente
+   - **Horario:** Salidas a las 8:30 AM y a las 2:30 PM (con atardecer). Duración: 4 horas aprox. en total, con el traslado desde Paracas.
+   - **Incluye:** Traslado de ida y vuelta desde Paracas; Guía durante la caminata; Visita al oasis; Sandboard recreativo con asistencia; Paradas para fotos y videos; Detalle sorpresa al final
+   - **No incluye:** Alimentos y bebidas
+
+18. **[Atardecer con brindis en las dunas de Paracas](https://solymarparacas.com/sunset-desierto-paracas)**
+   - Brindis al atardecer en las dunas cerca de Paracas, con alfombras, cojines, mesa, luces y piqueos. S/ 249 por persona o combinado con sandboard u oasis.
+   - **Precio:** S/ 249 (≈ US$ 74)
+   - **Opciones:** Solo el atardecer con brindis: S/ 249 · Dunas y sandboard + atardecer: S/ 329 · Oasis Costa Rica + atardecer: S/ 359
+   - **Horario:** Todos los días con reserva previa. La hora de encuentro se confirma según la puesta de sol de tu fecha.
+   - **Incluye:** Atardecer en las dunas del Desierto California; Montaje con alfombras, cojines, mesa e iluminación; Brindis; Piqueos, fruta y bebidas según el servicio acordado; Fogata cuando las condiciones lo permiten
+   - **No incluye:** Traslado desde Paracas: se confirma al reservar; Decoración o bebidas especiales fuera de lo acordado
+
+19. **[Cena privada en el desierto de Paracas](https://solymarparacas.com/cena-desierto-paracas)**
+   - Cena privada en las dunas cerca de Paracas: llegada en 4x4, mesas, luces, fogata y menú coordinado para tu grupo. Cotiza por WhatsApp.
+   - **Precio:** A cotizar
+   - **Horario:** Con reserva anticipada. Coordinamos la hora según tu evento y te enviamos una cotización cerrada por WhatsApp.
+   - **Incluye:** Paseo en 4x4 hasta el lugar de la cena; Mesas, mobiliario, alfombras y cojines; Iluminación ambiental y fogata; Menú y bebidas coordinados con tu grupo; Equipo de apoyo durante el evento
+   - **No incluye:** Servicios adicionales no incluidos en tu cotización (música en vivo, fotografía, decoración especial)
+
+20. **[Transporte privado Lima - Paracas, Ica y Nazca](https://solymarparacas.com/transporte-personalizado)**
    - Traslados privados puerta a puerta entre Lima, el aeropuerto, Paracas, Ica, Huacachina y Nazca. Agrega paradas y tours en ruta. Cotiza por WhatsApp.
    - **Precio:** A cotizar
    - **Horario:** Servicio disponible todos los días con reserva anticipada. La tarifa es por vehículo: cotización cerrada por WhatsApp según ruta, fecha y tamaño del grupo.
@@ -162,7 +200,7 @@
 ### Guías del blog
 - **[Qué ver en las Islas Ballestas: fauna, qué llevar y consejos](https://solymarparacas.com/blog/guia-islas-ballestas)**: Lobos marinos, pingüinos de Humboldt, aves guaneras y el Candelabro: qué ver en las Islas Ballestas, qué llevar y cómo evitar el mareo en la lancha.
 - **[Circuito de la Reserva Nacional de Paracas: mapa y ruta por tu cuenta](https://solymarparacas.com/blog/circuito-reserva-nacional-paracas)**: Mapa y paradas del circuito de la Reserva Nacional de Paracas por tu cuenta: Playa Roja, La Catedral y Lagunillas en moto, bicicleta o caminando.
-- **[Cómo llegar a Paracas desde Lima: 3 formas seguras y cómodas](https://solymarparacas.com/blog/lima-a-paracas)**: Compara las 3 formas de ir de Lima a Paracas: bus, transporte privado puerta a puerta o auto por la Panamericana Sur. Ventajas y consejos de seguridad.
+- **[Lima a Paracas: precios, horarios y cómo llegar](https://solymarparacas.com/blog/lima-a-paracas)**: Bus de Lima a Paracas desde S/ 70, de 4:00 AM a 1:30 PM. Compara precios, horarios, duración y peajes para ir en bus, transporte privado o auto.
 
 ---
 
@@ -270,15 +308,53 @@
    - **Includes:** Round-trip tourist transport to the trail head; Professional certified hiking guide; Hike poles (available on request); Group photos taken by our guide
    - **Not included:** Paracas National Reserve entrance fee (S/ 11 adults; children aged 5 to 16, S/ 3)
 
-14. **[Adrenarena Paracas: Buggies & Sandboarding](https://solymarparacas.com/en/adrenarena)**
-   - Dune buggy ride with a driver and sandboarding in a private park with dunes up to 150 m high, 15 minutes from Paracas. No need to travel to Ica.
-   - **Price:** S/ 150 (≈ US$ 40)
-   - **Schedule:** Daily departures. Afternoon shifts starting at 3:30 PM are highly recommended.
-   - **Duration:** 3 - 4 Hours
-   - **Includes:** Entry ticket to the private Adrenarena Adventure Park; Tubular buggy tour with an experienced driver; Sandboards and wax; Assistance of route safety guides
-   - **Not included:** Transport from Paracas (available on request)
+14. **[Sandboarding and Dunes in the California Desert](https://solymarparacas.com/en/desierto-california-sandboard)**
+   - 4x4 dune ride and guided sandboarding in the California Desert, 20 minutes from Paracas. Shared from S/ 79 or private, with or without transfer.
+   - **Price:** S/ 79 (≈ US$ 23)
+   - **Options:** From the base, shared: S/ 79 · From Paracas, shared: S/ 89 · From the base, private: S/ 99 · From Paracas, private: S/ 109 (shared: departure confirmed with 4 passengers in total; private: 4-passenger minimum or equivalent payment)
+   - **Schedule:** Departures at 9:00 AM, 1:00 PM and 4:00 PM. Duration: about 1 hour from the base or 2 hours from Paracas with transfer. Shared departures need at least 4 passengers in total.
+   - **Includes:** 4x4 ride across the California Desert dunes; Assisted recreational sandboarding; Waxed board; Viewpoint stops for photos; Experienced local driver
+   - **Not included:** Transfer from Paracas on the options that start at the base; Food and drinks
 
-15. **[Private Transfer: Lima, Paracas, Ica & Nazca](https://solymarparacas.com/en/transporte-personalizado)**
+15. **[Costa Rica Oasis: Lagoon, Kayak and Dunes in Paracas](https://solymarparacas.com/en/oasis-costa-rica-paracas)**
+   - Cross the dunes to the Costa Rica Oasis near Paracas: kayaking, paddle boarding, rowing, swimming and sandboarding. From S/ 109 per person.
+   - **Price:** S/ 109 (≈ US$ 32)
+   - **Options:** From the base, shared: S/ 109 · From Paracas, shared: S/ 119 · From the base, private: S/ 139 · From Paracas, private: S/ 149 (shared: departure confirmed with 4 passengers in total; private: 4-passenger minimum or equivalent payment)
+   - **Schedule:** Departures at 9:00 AM, 12:00 PM and 3:00 PM. Duration: about 2 hours from the base or 3 hours from Paracas with transfer. Shared departures need at least 4 passengers in total.
+   - **Includes:** Dune ride to the Costa Rica Oasis; Kayak, paddle board and rowboat; Swimming in the lagoon; Recreational sandboarding; Life jackets
+   - **Not included:** Transfer from Paracas on the options that start at the base; Food and drinks
+
+16. **[Moron Oasis and Pisco Valley Tour](https://solymarparacas.com/en/oasis-moron)**
+   - Visit the Moron Oasis from Paracas: Pisco valley, a lagoon among dunes, sandboarding and sunset. S/ 250 per person or S/ 700 for 1 to 3 travelers.
+   - **Price:** S/ 250 (≈ US$ 75) per person from 4 travelers; 1 to 3, S/ 700 per group
+   - **Options:** From Paracas, with transfer: S/ 250 · From the base (Km 234): S/ 250
+   - **Schedule:** Afternoon departure, with the time confirmed according to sunset. Duration: about 4 hours from Paracas or 3.5 hours from the base.
+   - **Includes:** Tour of the Pisco valley and the Moron Oasis; Recreational sandboarding; 500 ml bottle of water; Fresh fruit snack; Round-trip transfer if you leave from Paracas
+   - **Not included:** Professional guide (optional, ask when booking); Professional board (optional, ask when booking); Water activities at the oasis
+
+17. **[Desert Trek across the Dunes to the Oasis](https://solymarparacas.com/en/trekking-oasis-paracas)**
+   - Guided trek across the dunes to an oasis near Paracas, with sandboarding and sunset. S/ 169 per person with transfer, 4-passenger minimum.
+   - **Price:** S/ 169 (≈ US$ 50) per person, 4-passenger minimum or equivalent payment
+   - **Schedule:** Departures at 8:30 AM and 2:30 PM (with sunset). Duration: about 4 hours in total, including the transfer from Paracas.
+   - **Includes:** Round-trip transfer from Paracas; Guide throughout the walk; Visit to the oasis; Assisted recreational sandboarding; Photo and video stops; A small surprise at the end
+   - **Not included:** Food and drinks
+
+18. **[Sunset Toast on the Paracas Dunes](https://solymarparacas.com/en/sunset-desierto-paracas)**
+   - Sunset toast on the dunes near Paracas with rugs, cushions, table, lights and snacks. S/ 249 per person, or combined with sandboarding or the oasis.
+   - **Price:** S/ 249 (≈ US$ 74)
+   - **Options:** Sunset toast only: S/ 249 · Dunes and sandboarding + sunset: S/ 329 · Costa Rica Oasis + sunset: S/ 359
+   - **Schedule:** Every day with advance booking. The meeting time is confirmed according to sunset on your date.
+   - **Includes:** Sunset on the California Desert dunes; Setup with rugs, cushions, table and lighting; Toast; Snacks, fruit and drinks according to the agreed service; Bonfire when conditions allow
+   - **Not included:** Transfer from Paracas: confirmed when you book; Special decoration or drinks beyond what is agreed
+
+19. **[Private Desert Dinner in Paracas](https://solymarparacas.com/en/cena-desierto-paracas)**
+   - Private dinner on the dunes near Paracas: 4x4 arrival, tables, lighting, bonfire and a menu arranged for your group. Get a quote on WhatsApp.
+   - **Price:** Custom quote
+   - **Schedule:** Advance booking required. We agree the time with you and send a fixed quote on WhatsApp.
+   - **Includes:** 4x4 ride to the dinner spot; Tables, furniture, rugs and cushions; Ambient lighting and bonfire; Menu and drinks arranged with your group; Support team during the event
+   - **Not included:** Extra services not in your quote (live music, photography, special decoration)
+
+20. **[Private Transfer: Lima, Paracas, Ica & Nazca](https://solymarparacas.com/en/transporte-personalizado)**
    - Door-to-door private transfers between Lima, the airport, Paracas, Ica, Huacachina and Nazca. Add stops and tours along the way. Get a quote on WhatsApp.
    - **Price:** Custom quote
    - **Schedule:** Available every day with advance booking. Rates are per vehicle: get a fixed quote via WhatsApp based on route, date, and group size.
@@ -289,7 +365,7 @@
 ### Blog guides
 - **[What to see at the Ballestas Islands: wildlife, what to bring and tips](https://solymarparacas.com/en/blog/guia-islas-ballestas)**: Sea lions, Humboldt penguins, guano birds and the Candelabra: what to see at the Ballestas Islands, what to bring and how to avoid seasickness.
 - **[Paracas National Reserve map: a self-guided route](https://solymarparacas.com/en/blog/circuito-reserva-nacional-paracas)**: Map and stops to explore the Paracas National Reserve on your own: Red Beach, La Catedral and Lagunillas by scooter, bike or on foot, plus practical tips.
-- **[How to get from Lima to Paracas: 3 safe and comfortable ways](https://solymarparacas.com/en/blog/lima-a-paracas)**: Compare the 3 ways to travel from Lima to Paracas: bus, door-to-door private transfer or driving the Panamericana Sur. Advantages and safety tips.
+- **[Lima to Paracas: bus prices, times and how to get there](https://solymarparacas.com/en/blog/lima-a-paracas)**: Lima to Paracas by bus from S/ 70, with departures from 4:00 AM to 1:30 PM. Compare prices, times and tolls by bus, private transfer or car.
 
 ---
 

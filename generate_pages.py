@@ -665,7 +665,7 @@ tours = {
             "subtitle": "Maneja tu propia cuatrimoto individual o un mini buggy biplaza por los senderos de arena de la Reserva Nacional de Paracas.",
             "intro": "El tour de <strong>Cuatrimotos y Mini Buggies en Paracas</strong> es la aventura todoterreno más emocionante para explorar la Reserva Nacional a tu propio ritmo.",
             "intro_p2": "Conducirás vehículos automáticos de fácil manejo (cuatrimotos individuales o karts/buggies de dos asientos) siguiendo a nuestro guía instructor por rutas desérticas autorizadas hasta miradores con vistas impactantes del Océano Pacífico.",
-            "intro_p3": "Siente la brisa marina y la adrenalina de transitar por planos de sal, acantilados costeros y formaciones rocosas únicas en una ruta de 2 horas. Si prefieres que maneje un chofer, mira los tubulares y el sandboard de <a href='adrenarena' class='link'>Adrenarena Paracas</a>.",
+            "intro_p3": "Siente la brisa marina y la adrenalina de transitar por planos de sal, acantilados costeros y formaciones rocosas únicas en una ruta de 2 horas. Si prefieres que maneje un chofer, mira el paseo en 4x4 y el sandboard en el <a href='desierto-california-sandboard' class='link'>Desierto California</a>.",
             "why_title": "¿Cómo es el tour en cuatrimoto o mini buggy?",
             "why_items": [
                 {"icon": "sports_motorsports", "title": "Cuatrimotos o Buggies", "desc": "Elige entre cuatrimoto individual (ATV) para máximo dinamismo o mini buggy de 2 plazas para compartir con un copiloto."},
@@ -695,7 +695,7 @@ tours = {
             "subtitle": "Drive your own single quad bike or share a two-seater mini buggy across the stunning trails of the Paracas Reserve.",
             "intro": "The <strong>ATV & Mini Buggy tour in Paracas</strong> is the ultimate off-road adventure to explore the scenic coastal desert of the National Reserve at your own pace.",
             "intro_p2": "You will take the controls of easy-to-drive automatic machines (individual quad bikes or double dune karts) following an expert guide through approved tracks, stopping at high-altitude cliffs with views of the blue Pacific.",
-            "intro_p3": "Feel the sea breeze and the thrill of riding across salt flats, desert dunes, and yellow cliffs in a dynamic 2-hour experience. Prefer to leave the driving to someone else? Try the dune buggy ride and sandboarding at <a href='adrenarena' class='link'>Adrenarena Paracas</a>.",
+            "intro_p3": "Feel the sea breeze and the thrill of riding across salt flats, desert dunes, and yellow cliffs in a dynamic 2-hour experience. Prefer to leave the driving to someone else? Try the 4x4 dune ride and sandboarding in the <a href='desierto-california-sandboard' class='link'>California Desert</a>.",
             "why_title": "What to expect on the Paracas ATV tour",
             "why_items": [
                 {"icon": "sports_motorsports", "title": "ATVs or Dune Buggies", "desc": "Choose a single-rider quad bike for a sporty feel, or a double-seater mini buggy to share the driving experience."},
@@ -940,68 +940,507 @@ tours = {
             ]
         }
     },
-    "adrenarena": {
-        "filename": "adrenarena.html",
-        "image": "img/adrenarena.jpg",
-        "price": "S/ 150",
-        "price_val": "150",
+    # Servicios del desierto (tarifas públicas 2027 del operador). Privado y trekking: se cobra un mínimo de 4 pasajeros.
+    "desierto-california-sandboard": {
+        "filename": "desierto-california-sandboard.html",
+        "image": "img/desierto-california-tablas.webp",
+        "hero_gallery": [
+            {"image": "img/desierto-california-tablas.webp", "alt_es": "Viajeros suben una duna del Desierto California con sus tablas de sandboard", "alt_en": "Travelers climbing a dune in the California Desert with their sandboards"},
+            {"image": "img/desierto-california-atardecer.webp", "alt_es": "Pareja con tablas de sandboard al atardecer en las dunas", "alt_en": "Couple with sandboards at sunset on the dunes"},
+            {"image": "img/desierto-california-dunas.webp", "alt_es": "Dunas onduladas del Desierto California, entre Pisco y Paracas", "alt_en": "Rippled dunes of the California Desert, between Pisco and Paracas"},
+        ],
+        "price": "S/ 79",
+        "price_val": "79",
         "price_cur": "PEN",
+        "price_options": [
+            {"label_es": "Desde la base, compartido", "label_en": "From the base, shared", "price_val": "79", "min_group": 4},
+            {"label_es": "Desde Paracas, compartido", "label_en": "From Paracas, shared", "price_val": "89", "min_group": 4},
+            {"label_es": "Desde la base, privado", "label_en": "From the base, private", "price_val": "99", "min_charge_pax": 4},
+            {"label_es": "Desde Paracas, privado", "label_en": "From Paracas, private", "price_val": "109", "min_charge_pax": 4}
+        ],
         "category": "desierto",
         "es": {
-            "title": "Adrenarena Paracas: tubulares y sandboard | SolyMar",
-            "desc": "Paseo en buggy tubular con chofer y sandboard en un parque privado con dunas de hasta 150 m, a 15 minutos de Paracas y sin necesidad de viajar a Ica.",
-            "h1": "Adrenarena Paracas: Buggies y Sandboard",
-            "keywords": "adrenarena paracas, buggy paracas, sandboard paracas, areneros paracas, buggies cerca de paracas, aventura desierto paracas",
-            "subtitle": "Haz sandboard en Paracas y recorre las dunas en un tubular con chofer, dentro de un parque privado en el desierto.",
-            "intro": "<strong>Adrenarena</strong> es un parque de aventura privado ubicado a las afueras de Paracas, diseñado exclusivamente para el turismo de aventura en el desierto.",
-            "intro_p2": "Con dunas de hasta 150 metros de altura, es el lugar ideal para subir a bordo de potentes buggies todoterreno y deslizarte a toda velocidad en tablas de sandboard.",
-            "intro_p3": "Al ser un parque privado, garantizamos recorridos seguros en zonas exclusivas y sin las aglomeraciones de los circuitos públicos. ¿Quieres manejar tú? Elige las <a href='mini-buggies-paracas' class='link'>cuatrimotos en Paracas</a>.",
-            "why_title": "Sandboard y tubulares en Adrenarena",
+            "title": "Sandboard en Paracas: Desierto California | SolyMar",
+            "desc": "Paseo 4x4 por las dunas del Desierto California y sandboard con guía, a 20 minutos de Paracas. Compartido desde S/ 79 o privado, con o sin traslado.",
+            "h1": "Sandboard y dunas en el Desierto California",
+            "keywords": "sandboard paracas, desierto california paracas, paseo 4x4 dunas paracas, sandboarding pisco, tour desierto paracas",
+            "subtitle": "Cruza las dunas en un 4x4 y baja en tabla a tu ritmo, a solo 20 minutos de Paracas.",
+            "intro": "El <strong>Desierto California</strong> está entre Pisco y Paracas, así que puedes hacer <strong>sandboard cerca de Paracas</strong> sin viajar hasta Huacachina. Un conductor con experiencia te lleva en 4x4 por las crestas hasta los mejores miradores.",
+            "intro_p2": "En las pendientes te dan la tabla ya encerada y las indicaciones antes de cada bajada. Puedes bajar de pie o sentado: no hace falta experiencia.",
+            "intro_p3": "Elige salir desde Paracas, con traslado de ida y vuelta, o llegar por tu cuenta a la base. Si quieres sumar agua al recorrido, mira la <a href='oasis-costa-rica-paracas' class='link'>visita al Oasis Costa Rica</a>.",
+            "why_title": "¿Cómo es la experiencia en el desierto?",
             "why_items": [
-                {"icon": "toys", "title": "Buggies de Alta Gama", "desc": "Vehículos todoterreno con motores potentes y equipamiento de seguridad homologado internacionalmente."},
-                {"icon": "sports_skateboarding", "title": "Sandboard Profesional", "desc": "Tablas con fijaciones para botas que te permiten deslizarte de pie de forma controlada y segura."},
-                {"icon": "security", "title": "Circuito Cerrado y Seguro", "desc": "Zonas de dunas exclusivas y vigiladas para evitar cruces con otros vehículos."},
-                {"icon": "wb_sunny", "title": "Ubicación Estratégica", "desc": "A solo 15 minutos del muelle El Chaco en Paracas, sin necesidad de viajar hasta Ica."}
+                {"icon": "landscape", "title": "Dunas en 4x4", "desc": "Subidas y bajadas por las crestas con un conductor local que conoce el terreno."},
+                {"icon": "snowboarding", "title": "Sandboard con ayuda", "desc": "Tablas enceradas e instrucciones antes de cada descenso, también para principiantes."},
+                {"icon": "photo_camera", "title": "Paradas para fotos", "desc": "Miradores donde solo se ve arena y cielo, con tiempo para tus fotos."},
+                {"icon": "groups", "title": "Compartido o privado", "desc": "Únete a otros viajeros o reserva la salida solo para tu grupo."}
             ],
-            "included": ["Ingreso al parque de aventura privado Adrenarena", "Paseo en buggy tubular con chofer especializado", "Tablas y equipos para la práctica de sandboarding", "Asistencia de guías socorristas en dunas"],
-            "excluded": ["Traslado desde Paracas (disponible bajo solicitud)"],
-            "schedule_label": "* Salidas diarias programadas. Se recomiendan turnos de tarde a partir de las 3:30 PM.",
+            "included": ["Paseo en 4x4 por las dunas del Desierto California", "Sandboard recreativo con asistencia", "Tabla encerada", "Paradas en miradores para fotos", "Conductor local con experiencia"],
+            "excluded": ["Traslado desde Paracas en las opciones con salida desde la base", "Alimentos y bebidas"],
+            "schedule_label": "* Salidas a las 9:00 AM, 1:00 PM y 4:00 PM. Duración: 1 hora aprox. desde la base o 2 horas desde Paracas con traslado. El compartido sale con un mínimo de 4 pasajeros en total.",
+            "per_person_no_fees_label": "Por persona, compartido desde la base (mínimo 4 pasajeros por salida) · Desde Paracas con traslado: S/ 89",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta la entrada a Adrenarena?", "a": "La experiencia cuesta S/ 150 por persona e incluye el ingreso al parque privado, el recorrido en buggy tubular con chofer especializado, las tablas de sandboard y la asistencia de guías en las dunas. El traslado desde Paracas está disponible bajo solicitud."},
-                {"q": "¿Es apto para todas las edades?", "a": "Sí, el parque cuenta con circuitos adaptados. Ofrecemos paseos familiares pausados y circuitos de pura adrenalina para jóvenes de espíritu aventurero."},
-                {"q": "¿Qué diferencia hay entre Adrenarena y Huacachina?", "a": "Adrenarena está en Paracas, a solo 15 minutos del pueblo principal, y es un parque privado controlado: rutas exclusivas, sin cruces con otros vehículos y sin necesidad de viajar 1 hora 20 minutos hasta Ica."},
-                {"q": "¿Qué debo llevar?", "a": "Ropa cómoda, zapatillas deportivas cerradas, bloqueador solar y lentes para proteger los ojos del viento y la arena. Tu cámara o celular debe ir bien asegurado dentro del buggy."},
-                {"q": "¿Cuál es el mejor horario para ir?", "a": "Los turnos de tarde desde las 3:30 PM son los favoritos: la arena ya no quema para el sandboard y el circuito termina con la luz dorada del atardecer sobre las dunas."}
+                {"q": "¿Cuánto cuesta hacer sandboard cerca de Paracas?", "a": "En servicio compartido cuesta S/ 79 por persona desde la base o S/ 89 desde Paracas con traslado de ida y vuelta. En privado son S/ 99 desde la base o S/ 109 desde Paracas, con un cobro mínimo de 4 pasajeros."},
+                {"q": "¿Dónde queda la base y cómo llego?", "a": "Está en la Antigua Panamericana Sur Km 234, a unos 20 minutos en auto de Paracas. Si no tienes movilidad, elige una opción con traslado desde Paracas."},
+                {"q": "¿Necesito experiencia en sandboard?", "a": "No. Recibes indicaciones antes de cada bajada y puedes bajar de pie o sentado, según te sientas cómodo."},
+                {"q": "¿Qué horario conviene para ver el atardecer?", "a": "La salida de las 4:00 PM es la más cercana a la puesta de sol y la de menos calor. La hora exacta del atardecer cambia según el mes."},
+                {"q": "¿Puedo ir solo o en pareja?", "a": "Sí. En el compartido pagas solo tu lugar, pero la salida se confirma cuando hay al menos 4 pasajeros entre todos los viajeros. En el privado se cobra el equivalente a 4 pasajeros aunque sean menos."}
+            ],
+            "overrides": {"sidebar_guarantee_badge": "Mínimo 4 pasajeros", "meeting_hotel_text": "<strong>Con traslado:</strong> si eliges salir desde Paracas, te recogemos en tu hotel u hostal de Paracas / El Chaco y te traemos de vuelta. <strong>Desde la base:</strong> llegas por tu cuenta a la Antigua Panamericana Sur Km 234, a unos 20 minutos."}
+        },
+        "en": {
+            "title": "Sandboarding near Paracas: California Desert | SolyMar",
+            "desc": "4x4 dune ride and guided sandboarding in the California Desert, 20 minutes from Paracas. Shared from S/ 79 or private, with or without transfer.",
+            "h1": "Sandboarding and Dunes in the California Desert",
+            "keywords": "sandboarding paracas, california desert peru, dune buggy paracas, sandboarding pisco, paracas desert tour",
+            "subtitle": "Cross the dunes in a 4x4 and board down at your own pace, just 20 minutes from Paracas.",
+            "intro": "The <strong>California Desert</strong> lies between Pisco and Paracas, so you can go <strong>sandboarding near Paracas</strong> without traveling to Huacachina. An experienced driver takes you along the crests in a 4x4 to the best viewpoints.",
+            "intro_p2": "At each slope you get a freshly waxed board and instructions before you go down. Ride it standing or sitting: no experience needed.",
+            "intro_p3": "Leave from Paracas with round-trip transfer, or make your own way to the base. To add some water to the day, see the <a href='oasis-costa-rica-paracas' class='link'>Costa Rica Oasis visit</a>.",
+            "why_title": "What is the desert experience like?",
+            "why_items": [
+                {"icon": "landscape", "title": "4x4 Dune Ride", "desc": "Up and down the crests with a local driver who knows the terrain."},
+                {"icon": "snowboarding", "title": "Assisted Sandboarding", "desc": "Waxed boards and instructions before every descent, beginners included."},
+                {"icon": "photo_camera", "title": "Photo Stops", "desc": "Viewpoints with nothing but sand and sky, and time to take your pictures."},
+                {"icon": "groups", "title": "Shared or Private", "desc": "Join other travelers or book the departure just for your group."}
+            ],
+            "included": ["4x4 ride across the California Desert dunes", "Assisted recreational sandboarding", "Waxed board", "Viewpoint stops for photos", "Experienced local driver"],
+            "excluded": ["Transfer from Paracas on the options that start at the base", "Food and drinks"],
+            "schedule_label": "* Departures at 9:00 AM, 1:00 PM and 4:00 PM. Duration: about 1 hour from the base or 2 hours from Paracas with transfer. Shared departures need at least 4 passengers in total.",
+            "per_person_no_fees_label": "Per person, shared from the base (4-passenger minimum per departure) · From Paracas with transfer: S/ 89",
+            "faq_title": "Frequently Asked Questions",
+            "faqs": [
+                {"q": "How much does sandboarding near Paracas cost?", "a": "The shared tour costs S/ 79 per person from the base or S/ 89 from Paracas with round-trip transfer. The private tour is S/ 99 from the base or S/ 109 from Paracas, with a 4-passenger minimum charge."},
+                {"q": "Where is the base and how do I get there?", "a": "It is at Km 234 of the old Panamericana Sur highway, about 20 minutes by car from Paracas. If you have no transport, choose an option with transfer from Paracas."},
+                {"q": "Do I need sandboarding experience?", "a": "No. You get instructions before every descent and can ride standing or sitting, whichever feels comfortable."},
+                {"q": "Which departure is best for sunset?", "a": "The 4:00 PM departure is the closest to sunset and the coolest. The exact sunset time changes through the year."},
+                {"q": "Can I come alone or as a couple?", "a": "Yes. On the shared tour you pay only for your own place, but the departure is confirmed once there are at least 4 passengers in total. The private tour is charged as 4 passengers even if you are fewer."}
+            ],
+            "overrides": {"sidebar_guarantee_badge": "4-passenger minimum", "meeting_hotel_text": "<strong>With transfer:</strong> if you leave from Paracas, we pick you up at your hotel or hostel in Paracas / El Chaco and bring you back. <strong>From the base:</strong> make your own way to Km 234 of the old Panamericana Sur highway, about 20 minutes away."}
+        }
+    },
+    "oasis-costa-rica-paracas": {
+        "filename": "oasis-costa-rica-paracas.html",
+        "image": "img/oasis-costa-rica-laguna.webp",
+        "hero_gallery": [
+            {"image": "img/oasis-costa-rica-laguna.webp", "alt_es": "Bañistas en la laguna del Oasis Costa Rica, rodeada de dunas", "alt_en": "Swimmers in the Costa Rica Oasis lagoon, surrounded by dunes"},
+            {"image": "img/oasis-costa-rica-totoras.webp", "alt_es": "Laguna del oasis entre totoras y dunas", "alt_en": "The oasis lagoon between reeds and dunes"},
+            {"image": "img/oasis-costa-rica-paddle.webp", "alt_es": "Paddle board en la laguna del oasis", "alt_en": "Paddle boarding on the oasis lagoon"},
+        ],
+        "price": "S/ 109",
+        "price_val": "109",
+        "price_cur": "PEN",
+        "price_options": [
+            {"label_es": "Desde la base, compartido", "label_en": "From the base, shared", "price_val": "109", "min_group": 4},
+            {"label_es": "Desde Paracas, compartido", "label_en": "From Paracas, shared", "price_val": "119", "min_group": 4},
+            {"label_es": "Desde la base, privado", "label_en": "From the base, private", "price_val": "139", "min_charge_pax": 4},
+            {"label_es": "Desde Paracas, privado", "label_en": "From Paracas, private", "price_val": "149", "min_charge_pax": 4}
+        ],
+        "category": "desierto",
+        "es": {
+            "title": "Oasis Costa Rica en Paracas: kayak y dunas | SolyMar",
+            "desc": "Cruza las dunas hasta el Oasis Costa Rica, cerca de Paracas: kayak, paddle, bote a remo, baño en la laguna y sandboard. Desde S/ 109 por persona.",
+            "h1": "Oasis Costa Rica: laguna, kayak y dunas en Paracas",
+            "keywords": "oasis paracas, oasis costa rica pisco, laguna desierto paracas, kayak oasis paracas, paddle oasis pisco",
+            "subtitle": "Una laguna escondida entre dunas para remar, nadar y hacer sandboard el mismo día.",
+            "intro": "El <strong>Oasis Costa Rica</strong> es una laguna natural dentro del Desierto California, rodeada de totoras y arena. Se llega cruzando las dunas en 4x4, desde Paracas o desde la base.",
+            "intro_p2": "Ya en la laguna tienes tiempo para el <strong>kayak, el paddle board, el bote a remo</strong> y para nadar, con chaleco salvavidas incluido.",
+            "intro_p3": "El recorrido también incluye sandboard recreativo en las dunas. Si prefieres llegar al oasis caminando, mira el <a href='trekking-oasis-paracas' class='link'>trekking al oasis</a>.",
+            "why_title": "¿Qué se hace en el oasis?",
+            "why_items": [
+                {"icon": "kayaking", "title": "Kayak y bote a remo", "desc": "Aguas tranquilas entre totoras, cómodas si es tu primera vez remando."},
+                {"icon": "surfing", "title": "Paddle board", "desc": "Recorre la laguna de pie sobre la tabla, con las dunas de fondo."},
+                {"icon": "pool", "title": "Baño en la laguna", "desc": "Tiempo libre para nadar y descansar en la orilla de arena."},
+                {"icon": "snowboarding", "title": "Dunas y sandboard", "desc": "Paseo por las dunas y bajadas en tabla en el mismo recorrido."}
+            ],
+            "included": ["Paseo por las dunas hasta el Oasis Costa Rica", "Kayak, paddle board y bote a remo", "Baño en la laguna", "Sandboard recreativo", "Chalecos salvavidas"],
+            "excluded": ["Traslado desde Paracas en las opciones con salida desde la base", "Alimentos y bebidas"],
+            "schedule_label": "* Salidas a las 9:00 AM, 12:00 PM y 3:00 PM. Duración: 2 horas aprox. desde la base o 3 horas desde Paracas con traslado. El compartido sale con un mínimo de 4 pasajeros en total.",
+            "per_person_no_fees_label": "Por persona, compartido desde la base (mínimo 4 pasajeros por salida) · Desde Paracas con traslado: S/ 119",
+            "faq_title": "Preguntas Frecuentes",
+            "faqs": [
+                {"q": "¿Cuánto cuesta visitar el Oasis Costa Rica?", "a": "En servicio compartido cuesta S/ 109 por persona desde la base o S/ 119 desde Paracas con traslado de ida y vuelta. En privado son S/ 139 desde la base o S/ 149 desde Paracas, con un cobro mínimo de 4 pasajeros."},
+                {"q": "¿Hay un mínimo de pasajeros?", "a": "Sí, 4. En el compartido pagas solo tu lugar y la salida se confirma cuando hay al menos 4 pasajeros entre todos los viajeros. En el privado se cobra el equivalente a 4 aunque sean menos."},
+                {"q": "¿El kayak y el paddle se pagan aparte?", "a": "No. El kayak, el paddle board, el bote a remo y los chalecos salvavidas están incluidos en la tarifa."},
+                {"q": "¿Tengo que saber nadar o remar?", "a": "No necesitas experiencia remando. Usa siempre el chaleco salvavidas en el agua y avísanos al reservar si alguien del grupo no sabe nadar."},
+                {"q": "¿Qué llevo para el oasis?", "a": "Ropa de baño, toalla, sandalias, una muda seca, bloqueador y agua. Para las dunas conviene llevar también calzado cerrado."},
+                {"q": "¿Es lo mismo que la Huacachina?", "a": "No. La Huacachina está en Ica, a más de una hora de Paracas. El Oasis Costa Rica está en el desierto entre Pisco y Paracas y aquí sí se entra al agua."}
+            ],
+            "overrides": {"sidebar_guarantee_badge": "Mínimo 4 pasajeros", "meeting_hotel_text": "<strong>Con traslado:</strong> si eliges salir desde Paracas, te recogemos en tu hotel u hostal de Paracas / El Chaco y te traemos de vuelta. <strong>Desde la base:</strong> llegas por tu cuenta a la Antigua Panamericana Sur Km 234, a unos 20 minutos."}
+        },
+        "en": {
+            "title": "Costa Rica Oasis, Paracas: Kayak and Dunes | SolyMar",
+            "desc": "Cross the dunes to the Costa Rica Oasis near Paracas: kayaking, paddle boarding, rowing, swimming and sandboarding. From S/ 109 per person.",
+            "h1": "Costa Rica Oasis: Lagoon, Kayak and Dunes in Paracas",
+            "keywords": "paracas oasis, costa rica oasis pisco, desert lagoon paracas, kayak oasis peru, paddle boarding oasis paracas",
+            "subtitle": "A lagoon hidden among the dunes where you can paddle, swim and sandboard on the same outing.",
+            "intro": "The <strong>Costa Rica Oasis</strong> is a natural lagoon inside the California Desert, ringed by reeds and sand. You reach it by crossing the dunes in a 4x4, from Paracas or from the base.",
+            "intro_p2": "Once there you have time for <strong>kayaking, paddle boarding, rowing</strong> and swimming, with life jackets included.",
+            "intro_p3": "The outing also includes recreational sandboarding on the dunes. If you would rather reach the oasis on foot, see the <a href='trekking-oasis-paracas' class='link'>oasis trek</a>.",
+            "why_title": "What can you do at the oasis?",
+            "why_items": [
+                {"icon": "kayaking", "title": "Kayak and Rowboat", "desc": "Calm water between the reeds, comfortable for first-time paddlers."},
+                {"icon": "surfing", "title": "Paddle Boarding", "desc": "Glide across the lagoon standing up, with the dunes behind you."},
+                {"icon": "pool", "title": "Swimming", "desc": "Free time to swim and relax on the sandy shore."},
+                {"icon": "snowboarding", "title": "Dunes and Sandboarding", "desc": "A dune ride and board descents on the same outing."}
+            ],
+            "included": ["Dune ride to the Costa Rica Oasis", "Kayak, paddle board and rowboat", "Swimming in the lagoon", "Recreational sandboarding", "Life jackets"],
+            "excluded": ["Transfer from Paracas on the options that start at the base", "Food and drinks"],
+            "schedule_label": "* Departures at 9:00 AM, 12:00 PM and 3:00 PM. Duration: about 2 hours from the base or 3 hours from Paracas with transfer. Shared departures need at least 4 passengers in total.",
+            "per_person_no_fees_label": "Per person, shared from the base (4-passenger minimum per departure) · From Paracas with transfer: S/ 119",
+            "faq_title": "Frequently Asked Questions",
+            "faqs": [
+                {"q": "How much does the Costa Rica Oasis cost?", "a": "The shared tour costs S/ 109 per person from the base or S/ 119 from Paracas with round-trip transfer. The private tour is S/ 139 from the base or S/ 149 from Paracas, with a 4-passenger minimum charge."},
+                {"q": "Is there a minimum number of passengers?", "a": "Yes, 4. On the shared tour you pay only for your own place and the departure is confirmed once there are at least 4 passengers in total. The private tour is charged as 4 even if you are fewer."},
+                {"q": "Are kayaking and paddle boarding extra?", "a": "No. Kayak, paddle board, rowboat and life jackets are all included in the price."},
+                {"q": "Do I need to know how to swim or paddle?", "a": "You need no paddling experience. Always wear the life jacket on the water, and tell us when booking if anyone in your group cannot swim."},
+                {"q": "What should I bring to the oasis?", "a": "Swimwear, a towel, sandals, dry clothes, sunscreen and water. Closed shoes are also useful on the dunes."},
+                {"q": "Is it the same as Huacachina?", "a": "No. Huacachina is in Ica, more than an hour from Paracas. The Costa Rica Oasis is in the desert between Pisco and Paracas, and here you do get in the water."}
+            ],
+            "overrides": {"sidebar_guarantee_badge": "4-passenger minimum", "meeting_hotel_text": "<strong>With transfer:</strong> if you leave from Paracas, we pick you up at your hotel or hostel in Paracas / El Chaco and bring you back. <strong>From the base:</strong> make your own way to Km 234 of the old Panamericana Sur highway, about 20 minutes away."}
+        }
+    },
+    "oasis-moron": {
+        "filename": "oasis-moron.html",
+        "image": "img/oasis-moron-valle.webp",
+        "hero_gallery": [
+            {"image": "img/oasis-moron-valle.webp", "alt_es": "Caminante en la cresta de una duna frente al Oasis Morón y el valle de Pisco", "alt_en": "Walker on a dune crest facing the Moron Oasis and the Pisco valley"},
+            {"image": "img/oasis-moron-duna.webp", "alt_es": "Laguna del Oasis Morón vista desde lo alto de una duna", "alt_en": "The Moron Oasis lagoon seen from the top of a dune"},
+            {"image": "img/oasis-moron-orilla.webp", "alt_es": "Orilla del Oasis Morón con kayaks y bañistas", "alt_en": "Shore of the Moron Oasis with kayaks and swimmers"},
+            {"image": "img/oasis-moron-kayak.webp", "alt_es": "Kayaks en el Oasis Morón entre totoras", "alt_en": "Kayaks on the Moron Oasis between the reeds"},
+        ],
+        "price": "S/ 250",
+        "price_val": "250",
+        "price_cur": "PEN",
+        "price_options": [
+            {"label_es": "Desde Paracas, con traslado", "label_en": "From Paracas, with transfer", "price_val": "250"},
+            {"label_es": "Desde la base (Km 234)", "label_en": "From the base (Km 234)", "price_val": "250"}
+        ],
+        "group_price": {"max": 3, "price": 700},
+        "category": "desierto",
+        "es": {
+            "title": "Oasis Morón desde Paracas: valle y dunas | SolyMar",
+            "desc": "Tour vivencial al Oasis Morón desde Paracas: valle de Pisco, laguna entre dunas, sandboard y atardecer. S/ 250 por persona o S/ 700 de 1 a 3 viajeros.",
+            "h1": "Oasis Morón y valle de Pisco: tour vivencial",
+            "keywords": "oasis moron, oasis moron pisco, laguna moron, como llegar a laguna moron, tour laguna moron paracas",
+            "subtitle": "Chacras, casas tradicionales y una laguna entre dunas, con el atardecer al volver.",
+            "intro": "El <strong>Oasis Morón</strong>, conocido también como laguna Morón, aparece de golpe al llegar a lo alto de una duna. Este tour lo une con la vida del <strong>valle de Pisco</strong>: su agricultura, sus casas tradicionales, su historia y su fauna.",
+            "intro_p2": "Desde el mirador se baja a la playa de la laguna, con tiempo para bañarte. Las actividades náuticas se contratan y pagan ahí mismo.",
+            "intro_p3": "De regreso hay sandboard recreativo y el atardecer en el Desierto California. Para un plan más corto y con kayak incluido, mira el <a href='oasis-costa-rica-paracas' class='link'>Oasis Costa Rica</a>.",
+            "why_title": "¿Qué verás en el recorrido?",
+            "why_items": [
+                {"icon": "agriculture", "title": "Valle de Pisco", "desc": "Cultivos, casas tradicionales e historia local antes de entrar a las dunas."},
+                {"icon": "landscape", "title": "Mirador del oasis", "desc": "La laguna completa vista desde lo alto de una duna."},
+                {"icon": "pool", "title": "Playa y baño", "desc": "Bajada a la orilla con tiempo para nadar en la laguna."},
+                {"icon": "wb_twilight", "title": "Sandboard y atardecer", "desc": "Bajadas en tabla al volver y puesta de sol en el Desierto California."}
+            ],
+            "included": ["Recorrido por el valle de Pisco y el Oasis Morón", "Sandboard recreativo", "Botella de agua de 500 ml", "Snack de fruta fresca", "Traslado de ida y vuelta si sales desde Paracas"],
+            "excluded": ["Guía profesional (opcional, consultar al reservar)", "Tabla profesional (opcional, consultar al reservar)", "Actividades náuticas en el oasis"],
+            "schedule_label": "* Salida por la tarde, con hora confirmada según la puesta de sol. Duración: 4 horas aprox. desde Paracas o 3.5 horas desde la base.",
+            "price_sub_label": "Por persona, desde 4 viajeros",
+            "per_person_no_fees_label": "Por persona desde 4 viajeros · De 1 a 3: S/ 700 por grupo",
+            "faq_title": "Preguntas Frecuentes",
+            "faqs": [
+                {"q": "¿Cuánto cuesta el tour al Oasis Morón?", "a": "De 1 a 3 viajeros cuesta S/ 700 por todo el grupo. Desde 4 viajeros cuesta S/ 250 por persona. El precio es el mismo si sales desde Paracas o desde la base."},
+                {"q": "¿Cómo llego al Oasis Morón desde Paracas?", "a": "La forma más simple es el tour con traslado de ida y vuelta desde Paracas, de unas 4 horas en total. También puedes llegar por tu cuenta a la base, en la Antigua Panamericana Sur Km 234."},
+                {"q": "¿Se puede nadar en la laguna Morón?", "a": "Sí, el recorrido deja tiempo para bañarte en la playa del oasis. Lleva ropa de baño, toalla y una muda seca."},
+                {"q": "¿El kayak está incluido?", "a": "No. Las actividades náuticas del Oasis Morón se contratan y pagan en el lugar. Si quieres kayak y paddle incluidos, elige el Oasis Costa Rica."},
+                {"q": "¿El tour incluye guía?", "a": "El recorrido va con el equipo local que conduce. El guía profesional es opcional y se cotiza al reservar."}
+            ],
+            "overrides": {
+                "trust_badge_guide": "Equipo local",
+                "sidebar_guarantee_badge": "Con reserva previa", "meeting_hotel_text": "<strong>Con traslado:</strong> si eliges salir desde Paracas, te recogemos en tu hotel u hostal de Paracas / El Chaco y te traemos de vuelta. <strong>Desde la base:</strong> llegas por tu cuenta a la Antigua Panamericana Sur Km 234, a unos 20 minutos."
+            }
+        },
+        "en": {
+            "title": "Moron Oasis from Paracas: Valley and Dunes | SolyMar",
+            "desc": "Visit the Moron Oasis from Paracas: Pisco valley, a lagoon among dunes, sandboarding and sunset. S/ 250 per person or S/ 700 for 1 to 3 travelers.",
+            "h1": "Moron Oasis and Pisco Valley Tour",
+            "keywords": "moron oasis, laguna moron peru, moron lagoon pisco, how to get to laguna moron, paracas oasis tour",
+            "subtitle": "Farmland, traditional homes and a lagoon among the dunes, with sunset on the way back.",
+            "intro": "The <strong>Moron Oasis</strong>, also known as Laguna Moron, appears all at once when you reach the top of a dune. This tour pairs it with life in the <strong>Pisco valley</strong>: its farming, traditional homes, history and wildlife.",
+            "intro_p2": "From the viewpoint you walk down to the lagoon beach, with time for a swim. Water activities are booked and paid for on site.",
+            "intro_p3": "On the way back there is recreational sandboarding and sunset over the California Desert. For a shorter plan with kayaking included, see the <a href='oasis-costa-rica-paracas' class='link'>Costa Rica Oasis</a>.",
+            "why_title": "What will you see on the way?",
+            "why_items": [
+                {"icon": "agriculture", "title": "Pisco Valley", "desc": "Crops, traditional homes and local history before you enter the dunes."},
+                {"icon": "landscape", "title": "Oasis Viewpoint", "desc": "The whole lagoon seen from the top of a dune."},
+                {"icon": "pool", "title": "Beach and Swim", "desc": "A walk down to the shore with time to swim in the lagoon."},
+                {"icon": "wb_twilight", "title": "Sandboarding and Sunset", "desc": "Board descents on the way back and sunset over the California Desert."}
+            ],
+            "included": ["Tour of the Pisco valley and the Moron Oasis", "Recreational sandboarding", "500 ml bottle of water", "Fresh fruit snack", "Round-trip transfer if you leave from Paracas"],
+            "excluded": ["Professional guide (optional, ask when booking)", "Professional board (optional, ask when booking)", "Water activities at the oasis"],
+            "schedule_label": "* Afternoon departure, with the time confirmed according to sunset. Duration: about 4 hours from Paracas or 3.5 hours from the base.",
+            "price_sub_label": "Per person, from 4 travelers",
+            "per_person_no_fees_label": "Per person from 4 travelers · 1 to 3: S/ 700 per group",
+            "faq_title": "Frequently Asked Questions",
+            "faqs": [
+                {"q": "How much does the Moron Oasis tour cost?", "a": "For 1 to 3 travelers it costs S/ 700 for the whole group. From 4 travelers it costs S/ 250 per person. The price is the same from Paracas or from the base."},
+                {"q": "How do I get to the Moron Oasis from Paracas?", "a": "The simplest way is the tour with round-trip transfer from Paracas, about 4 hours in total. You can also make your own way to the base, at Km 234 of the old Panamericana Sur highway."},
+                {"q": "Can you swim in Laguna Moron?", "a": "Yes, the tour leaves time for a swim at the oasis beach. Bring swimwear, a towel and dry clothes."},
+                {"q": "Is kayaking included?", "a": "No. Water activities at the Moron Oasis are booked and paid for on site. If you want kayaking and paddle boarding included, choose the Costa Rica Oasis."},
+                {"q": "Does the tour include a guide?", "a": "You travel with the local team that drives. A professional guide is optional and quoted when you book."}
+            ],
+            "overrides": {
+                "trust_badge_guide": "Local team",
+                "sidebar_guarantee_badge": "Advance booking", "meeting_hotel_text": "<strong>With transfer:</strong> if you leave from Paracas, we pick you up at your hotel or hostel in Paracas / El Chaco and bring you back. <strong>From the base:</strong> make your own way to Km 234 of the old Panamericana Sur highway, about 20 minutes away."
+            }
+        }
+    },
+    "trekking-oasis-paracas": {
+        "filename": "trekking-oasis-paracas.html",
+        "image": "img/trekking-oasis-caminantes.webp",
+        "hero_gallery": [
+            {"image": "img/trekking-oasis-caminantes.webp", "alt_es": "Grupo caminando por las dunas del Desierto California", "alt_en": "Group walking across the dunes of the California Desert"},
+            {"image": "img/trekking-oasis-cresta.webp", "alt_es": "Viajero fotografía el oasis desde la cresta de una duna", "alt_en": "Traveler photographing the oasis from a dune crest"},
+        ],
+        "price": "S/ 169",
+        "price_val": "169",
+        "price_cur": "PEN",
+        "min_charge_pax": 4,
+        "category": "desierto",
+        "es": {
+            "title": "Trekking al oasis en Paracas: dunas a pie | SolyMar",
+            "desc": "Trekking guiado por las dunas hasta un oasis cerca de Paracas, con sandboard y atardecer. S/ 169 por persona con traslado, mínimo 4 pasajeros.",
+            "h1": "Trekking por las dunas hasta el oasis",
+            "keywords": "trekking desierto paracas, caminata dunas paracas, trekking oasis pisco, senderismo desierto ica",
+            "subtitle": "Cruza a pie las crestas del Desierto California y llega a una laguna escondida.",
+            "intro": "Este <strong>trekking por el desierto de Paracas</strong> cambia los acantilados por la arena: caminas con guía por las crestas de las dunas hasta llegar al <strong>oasis</strong>.",
+            "intro_p2": "Es una salida tranquila, para grupos pequeños que buscan silencio, viento y paisajes abiertos. En el camino hay paradas para fotos y bajadas de sandboard.",
+            "intro_p3": "La salida de la tarde termina con la puesta de sol y un detalle sorpresa. Si prefieres caminar frente al mar, mira el <a href='trekking' class='link'>trekking Sombras Doradas</a> en la Reserva Nacional.",
+            "why_title": "¿Cómo es la caminata al oasis?",
+            "why_items": [
+                {"icon": "hiking", "title": "Crestas de arena", "desc": "Caminata guiada con subidas de duna, para quienes disfrutan del esfuerzo."},
+                {"icon": "water", "title": "Llegada al oasis", "desc": "La laguna y sus totoras aparecen entre las dunas después de caminar."},
+                {"icon": "snowboarding", "title": "Sandboard", "desc": "Bajadas recreativas con ayuda durante el recorrido."},
+                {"icon": "wb_twilight", "title": "Atardecer", "desc": "La salida de la tarde llega a la puesta de sol en las dunas."}
+            ],
+            "included": ["Traslado de ida y vuelta desde Paracas", "Guía durante la caminata", "Visita al oasis", "Sandboard recreativo con asistencia", "Paradas para fotos y videos", "Detalle sorpresa al final"],
+            "excluded": ["Alimentos y bebidas"],
+            "schedule_label": "* Salidas a las 8:30 AM y a las 2:30 PM (con atardecer). Duración: 4 horas aprox. en total, con el traslado desde Paracas.",
+            "overrides": {"sidebar_guarantee_badge": "Mínimo 4 pasajeros"},
+            "price_sub_label": "Por persona, mínimo 4 pasajeros",
+            "per_person_no_fees_label": "Por persona · Se cobra un mínimo de 4 pasajeros",
+            "faq_title": "Preguntas Frecuentes",
+            "faqs": [
+                {"q": "¿Cuánto cuesta el trekking al oasis?", "a": "Cuesta S/ 169 por persona con traslado desde Paracas, guía y sandboard. Se cobra un mínimo de 4 pasajeros: si son menos, el grupo paga el equivalente a 4 (S/ 676)."},
+                {"q": "¿Es una caminata difícil?", "a": "Es moderada: subir dunas cansa más que caminar en terreno firme. Conviene tener un estado físico básico y avisarnos si alguien tiene una lesión o condición médica."},
+                {"q": "¿Qué salida elijo?", "a": "La de las 2:30 PM termina con el atardecer. La de las 8:30 AM es más fresca al empezar."},
+                {"q": "¿Qué ropa y calzado llevo?", "a": "Zapatillas cerradas, ropa ligera, gorro, bloqueador, una casaca para la tarde y al menos un litro de agua por persona."},
+                {"q": "¿En qué se diferencia del trekking Sombras Doradas?", "a": "Sombras Doradas recorre acantilados junto al mar en la Reserva Nacional de Paracas. Este va por las dunas del Desierto California y llega a un oasis."}
             ]
         },
         "en": {
-            "title": "Adrenarena Paracas: Sandboarding & Dune Buggy | SolyMar",
-            "desc": "Dune buggy ride with a driver and sandboarding in a private park with dunes up to 150 m high, 15 minutes from Paracas. No need to travel to Ica.",
-            "h1": "Adrenarena Paracas: Buggies & Sandboarding",
-            "keywords": "adrenarena paracas, buggy paracas, sandboarding paracas, sand dunes adventure, buggies near paracas, paracas desert adventure",
-            "subtitle": "Go sandboarding in Paracas and ride the dunes in a buggy with a driver, inside a private desert park.",
-            "intro": "<strong>Adrenarena</strong> is a private adventure park located just outside Paracas, designed exclusively for dune buggies and sandboarding activities.",
-            "intro_p2": "With dunes towering up to 150 meters, it is the perfect playground to ride high-powered off-road buggies and slide down sandy slopes.",
-            "intro_p3": "Being a private facility, we ensure controlled and safe routes away from the crowded public tracks of the region. Want to drive yourself? Take the <a href='mini-buggies-paracas' class='link'>Paracas ATV tour</a>.",
-            "why_title": "Sandboarding and dune buggies at Adrenarena",
+            "title": "Paracas Desert Trek to an Oasis on Foot | SolyMar",
+            "desc": "Guided trek across the dunes to an oasis near Paracas, with sandboarding and sunset. S/ 169 per person with transfer, 4-passenger minimum.",
+            "h1": "Desert Trek across the Dunes to the Oasis",
+            "keywords": "paracas desert trek, dune hike paracas, oasis trek pisco, desert hiking peru",
+            "subtitle": "Walk the crests of the California Desert and arrive at a hidden lagoon.",
+            "intro": "This <strong>Paracas desert trek</strong> swaps the sea cliffs for sand: you walk with a guide along the dune crests until you reach the <strong>oasis</strong>.",
+            "intro_p2": "It is a quiet outing for small groups who want silence, wind and open views. There are photo stops and sandboard descents along the way.",
+            "intro_p3": "The afternoon departure ends with sunset and a small surprise. If you would rather walk by the ocean, see the <a href='trekking' class='link'>Golden Shadows Trek</a> in the National Reserve.",
+            "why_title": "What is the oasis trek like?",
             "why_items": [
-                {"icon": "toys", "title": "Premium Buggies", "desc": "High-powered tubular vehicles equipped with professional roll cages and safety harness belts."},
-                {"icon": "sports_skateboarding", "title": "Sandboard Equipment", "desc": "Proper sandboards with foot straps, allowing you to slide down standing up or lying down safely."},
-                {"icon": "security", "title": "Exclusive Safe Trails", "desc": "Dedicated tracks inside the park, monitored to prevent collisions with other vehicles."},
-                {"icon": "wb_sunny", "title": "Close to Paracas", "desc": "Located only 15 minutes away from El Chaco pier, saving you from traveling to Ica."}
+                {"icon": "hiking", "title": "Sand Crests", "desc": "A guided walk with dune climbs, for people who enjoy the effort."},
+                {"icon": "water", "title": "Reaching the Oasis", "desc": "The lagoon and its reeds appear between the dunes after the walk."},
+                {"icon": "snowboarding", "title": "Sandboarding", "desc": "Assisted recreational descents along the route."},
+                {"icon": "wb_twilight", "title": "Sunset", "desc": "The afternoon departure reaches sunset on the dunes."}
             ],
-            "included": ["Entry ticket to the private Adrenarena Adventure Park", "Tubular buggy tour with an experienced driver", "Sandboards and wax", "Assistance of route safety guides"],
-            "excluded": ["Transport from Paracas (available on request)"],
-            "schedule_label": "* Daily departures. Afternoon shifts starting at 3:30 PM are highly recommended.",
+            "included": ["Round-trip transfer from Paracas", "Guide throughout the walk", "Visit to the oasis", "Assisted recreational sandboarding", "Photo and video stops", "A small surprise at the end"],
+            "excluded": ["Food and drinks"],
+            "schedule_label": "* Departures at 8:30 AM and 2:30 PM (with sunset). Duration: about 4 hours in total, including the transfer from Paracas.",
+            "overrides": {"sidebar_guarantee_badge": "4-passenger minimum"},
+            "price_sub_label": "Per person, 4-passenger minimum",
+            "per_person_no_fees_label": "Per person · 4-passenger minimum charged",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does Adrenarena cost?", "a": "The experience costs S/ 150 per person and includes entrance to the private park, the tubular buggy ride with a specialized driver, sandboards, and dune guide assistance. Transport from Paracas is available on request."},
-                {"q": "Is it suitable for children?", "a": "Yes, we adjust the speed based on passenger preference. We offer calm family rides as well as high-adrenaline circuits for thrill-seekers."},
-                {"q": "What is the difference between Adrenarena and Huacachina?", "a": "Adrenarena is in Paracas (15 minutes from the hotels) and is a private, monitored park: exclusive trails, no crossings with other vehicles, and no need to travel 1 hour 20 minutes to Ica."},
-                {"q": "What should I bring?", "a": "Comfortable sportswear, closed athletic shoes, sunblock, and sunglasses to protect your eyes from blowing sand. Cameras and phones must be well secured inside the buggy."},
-                {"q": "What is the best time to go?", "a": "The afternoon slots from 3:30 PM are the favorites: the sand no longer burns for sandboarding and the circuit ends with the golden sunset light over the dunes."}
+                {"q": "How much does the oasis trek cost?", "a": "It costs S/ 169 per person with transfer from Paracas, guide and sandboarding. A 4-passenger minimum is charged: smaller groups pay the equivalent of 4 (S/ 676)."},
+                {"q": "Is it a hard walk?", "a": "It is moderate: climbing dunes is more tiring than walking on firm ground. Basic fitness helps, and please tell us if anyone has an injury or medical condition."},
+                {"q": "Which departure should I choose?", "a": "The 2:30 PM departure ends with sunset. The 8:30 AM one is cooler at the start."},
+                {"q": "What should I wear?", "a": "Closed shoes, light clothing, a hat, sunscreen, a jacket for the late afternoon and at least one liter of water per person."},
+                {"q": "How is it different from the Golden Shadows Trek?", "a": "Golden Shadows follows sea cliffs in the Paracas National Reserve. This trek crosses the dunes of the California Desert and ends at an oasis."}
             ]
+        }
+    },
+    "sunset-desierto-paracas": {
+        "filename": "sunset-desierto-paracas.html",
+        "image": "img/sunset-desierto-montaje.webp",
+        "hero_gallery": [
+            {"image": "img/sunset-desierto-montaje.webp", "alt_es": "Montaje con alfombras, cojines y faroles frente al atardecer en las dunas", "alt_en": "Rugs, cushions and lanterns set up facing the sunset on the dunes"},
+            {"image": "img/sunset-desierto-siluetas.webp", "alt_es": "Siluetas con tablas de sandboard en el atardecer del desierto", "alt_en": "Silhouettes with sandboards in the desert sunset"},
+            {"image": "img/sunset-desierto-brindis.webp", "alt_es": "Grupo brindando en una mesa sobre las dunas al atardecer", "alt_en": "Group toasting at a table on the dunes at sunset"},
+        ],
+        "price": "S/ 249",
+        "price_val": "249",
+        "price_cur": "PEN",
+        "price_options": [
+            {"label_es": "Solo el atardecer con brindis", "label_en": "Sunset toast only", "price_val": "249"},
+            {"label_es": "Dunas y sandboard + atardecer", "label_en": "Dunes and sandboarding + sunset", "price_val": "329"},
+            {"label_es": "Oasis Costa Rica + atardecer", "label_en": "Costa Rica Oasis + sunset", "price_val": "359"}
+        ],
+        "category": "desierto",
+        "es": {
+            "title": "Atardecer en el desierto de Paracas con brindis | SolyMar",
+            "desc": "Brindis al atardecer en las dunas cerca de Paracas, con alfombras, cojines, mesa, luces y piqueos. S/ 249 por persona o combinado con sandboard u oasis.",
+            "h1": "Atardecer con brindis en las dunas de Paracas",
+            "keywords": "atardecer desierto paracas, sunset paracas, brindis en el desierto, plan romantico paracas, pedida de mano paracas",
+            "subtitle": "Llega con todo listo: alfombras, luces cálidas y un brindis cuando el sol toca la arena.",
+            "intro": "En este plan el <strong>atardecer en el desierto</strong> es lo principal. Antes de que llegues, el equipo prepara en las dunas del Desierto California un rincón con alfombras, cojines, mesa e iluminación.",
+            "intro_p2": "Funciona bien para <strong>parejas, aniversarios, pedidas de mano</strong>, familias y grupos de amigos. Cuéntanos la ocasión al reservar y coordinamos los detalles.",
+            "intro_p3": "Se reserva solo o combinado con el sandboard o el oasis antes de la puesta de sol. Para una velada más larga, mira la <a href='cena-desierto-paracas' class='link'>cena privada en el desierto</a>.",
+            "why_title": "¿Qué hace especial este atardecer?",
+            "why_items": [
+                {"icon": "wb_twilight", "title": "Primera fila", "desc": "Un lugar en las dunas elegido para ver bajar el sol sin apuro."},
+                {"icon": "deck", "title": "Montaje listo", "desc": "Alfombras, cojines, mesa y luces preparados antes de tu llegada."},
+                {"icon": "wine_bar", "title": "Brindis y piqueos", "desc": "Bebidas, fruta y piqueos según lo que acordemos al reservar."},
+                {"icon": "local_fire_department", "title": "Fogata", "desc": "Se enciende cuando el viento y la operación lo permiten."}
+            ],
+            "included": ["Atardecer en las dunas del Desierto California", "Montaje con alfombras, cojines, mesa e iluminación", "Brindis", "Piqueos, fruta y bebidas según el servicio acordado", "Fogata cuando las condiciones lo permiten"],
+            "excluded": ["Traslado desde Paracas: se confirma al reservar", "Decoración o bebidas especiales fuera de lo acordado"],
+            "schedule_label": "* Todos los días con reserva previa. La hora de encuentro se confirma según la puesta de sol de tu fecha.",
+            "faq_title": "Preguntas Frecuentes",
+            "faqs": [
+                {"q": "¿Cuánto cuesta el atardecer con brindis?", "a": "El atardecer solo cuesta S/ 249 por persona. Con paseo por las dunas y sandboard cuesta S/ 329, y con la visita al Oasis Costa Rica, S/ 359 por persona."},
+                {"q": "¿Tengo que contratar otro tour?", "a": "No. El atardecer con brindis se reserva por sí solo. Los combinados son opcionales."},
+                {"q": "¿Sirve para una pedida de mano o un aniversario?", "a": "Sí. Escríbenos la ocasión y lo que tienes en mente para coordinar el montaje y los tiempos antes de tu fecha."},
+                {"q": "¿La fogata está asegurada?", "a": "No siempre. Depende del viento y de las condiciones del lugar ese día."},
+                {"q": "¿Qué ropa llevo?", "a": "Ropa cómoda y una casaca: en el desierto refresca rápido cuando baja el sol. Las sandalias o zapatillas funcionan mejor que los tacos."}
+            ],
+            "overrides": {
+                "sidebar_guarantee_badge": "Con reserva previa",
+                "sidebar_small_group_badge": "Montaje incluido",
+                "trust_badge_guide": "Montaje listo a tu llegada",
+                "trust_badge_bus": "Hora según la puesta de sol",
+                "meeting_hotel_text": "<strong>Encuentro:</strong> confirmamos contigo la hora y el punto de encuentro al reservar. Avísanos si necesitas traslado desde Paracas / El Chaco.",
+                "bus_connection_text": "El plan termina después de la puesta de sol. Si tienes un bus esa noche, dinos la hora antes de reservar para confirmar que alcanzas a tomarlo. Puedes dejar tu equipaje en nuestra oficina."
+            }
+        },
+        "en": {
+            "title": "Paracas Desert Sunset with a Toast | SolyMar",
+            "desc": "Sunset toast on the dunes near Paracas with rugs, cushions, table, lights and snacks. S/ 249 per person, or combined with sandboarding or the oasis.",
+            "h1": "Sunset Toast on the Paracas Dunes",
+            "keywords": "paracas desert sunset, sunset experience paracas, romantic things to do paracas, proposal in the desert peru",
+            "subtitle": "Arrive with everything ready: rugs, warm lights and a toast as the sun touches the sand.",
+            "intro": "On this plan the <strong>desert sunset</strong> is the main event. Before you arrive, the team sets up a corner of the California Desert dunes with rugs, cushions, a table and lighting.",
+            "intro_p2": "It suits <strong>couples, anniversaries, proposals</strong>, families and groups of friends. Tell us the occasion when you book and we will arrange the details.",
+            "intro_p3": "Book it alone or combined with sandboarding or the oasis before sunset. For a longer evening, see the <a href='cena-desierto-paracas' class='link'>private desert dinner</a>.",
+            "why_title": "What makes this sunset special?",
+            "why_items": [
+                {"icon": "wb_twilight", "title": "Front Row", "desc": "A spot on the dunes chosen for watching the sun go down unhurried."},
+                {"icon": "deck", "title": "Ready When You Arrive", "desc": "Rugs, cushions, table and lights set up before you get there."},
+                {"icon": "wine_bar", "title": "Toast and Snacks", "desc": "Drinks, fruit and snacks as agreed when you book."},
+                {"icon": "local_fire_department", "title": "Bonfire", "desc": "Lit when wind and operating conditions allow."}
+            ],
+            "included": ["Sunset on the California Desert dunes", "Setup with rugs, cushions, table and lighting", "Toast", "Snacks, fruit and drinks according to the agreed service", "Bonfire when conditions allow"],
+            "excluded": ["Transfer from Paracas: confirmed when you book", "Special decoration or drinks beyond what is agreed"],
+            "schedule_label": "* Every day with advance booking. The meeting time is confirmed according to sunset on your date.",
+            "faq_title": "Frequently Asked Questions",
+            "faqs": [
+                {"q": "How much does the sunset toast cost?", "a": "The sunset alone costs S/ 249 per person. With the dune ride and sandboarding it costs S/ 329, and with the Costa Rica Oasis visit S/ 359 per person."},
+                {"q": "Do I have to book another tour?", "a": "No. The sunset toast can be booked on its own. The combinations are optional."},
+                {"q": "Is it suitable for a proposal or an anniversary?", "a": "Yes. Tell us the occasion and what you have in mind so we can arrange the setup and timing before your date."},
+                {"q": "Is the bonfire guaranteed?", "a": "Not always. It depends on the wind and the conditions on site that day."},
+                {"q": "What should I wear?", "a": "Comfortable clothes and a jacket: the desert cools quickly once the sun drops. Sandals or sneakers work better than heels."}
+            ],
+            "overrides": {
+                "sidebar_guarantee_badge": "Advance booking",
+                "sidebar_small_group_badge": "Setup included",
+                "trust_badge_guide": "Set up before you arrive",
+                "trust_badge_bus": "Timed to the sunset",
+                "meeting_hotel_text": "<strong>Meeting point:</strong> we confirm the time and place with you when you book. Let us know if you need a transfer from Paracas / El Chaco.",
+                "bus_connection_text": "The plan ends after sunset. If you have a bus that night, tell us the time before booking so we can confirm you will make it. You can leave your luggage at our office."
+            }
+        }
+    },
+    "cena-desierto-paracas": {
+        "filename": "cena-desierto-paracas.html",
+        "image": "img/cena-desierto-mesas.webp",
+        "hero_gallery": [
+            {"image": "img/cena-desierto-mesas.webp", "alt_es": "Mesas servidas con faroles y luces en las dunas al anochecer", "alt_en": "Tables set with lanterns and string lights on the dunes at dusk"},
+            {"image": "img/cena-desierto-laguna.webp", "alt_es": "Mesa servida entre dunas junto a la laguna", "alt_en": "Table set among the dunes beside the lagoon"},
+            {"image": "img/cena-desierto-noche.webp", "alt_es": "Campamento iluminado con fogata en el desierto de noche", "alt_en": "Lit camp with a bonfire in the desert at night"},
+        ],
+        "price": "Cotizar",
+        "price_val": "0",
+        "price_cur": "PEN",
+        "quote_only": True,
+        "category": "desierto",
+        "es": {
+            "title": "Cena en el desierto de Paracas, privada | SolyMar",
+            "desc": "Cena privada en las dunas cerca de Paracas: llegada en 4x4, mesas, luces, fogata y menú coordinado para tu grupo. Cotiza por WhatsApp.",
+            "h1": "Cena privada en el desierto de Paracas",
+            "keywords": "cena en el desierto paracas, cena romantica paracas, eventos en el desierto ica, cena privada dunas, evento corporativo paracas",
+            "subtitle": "Mesa servida entre dunas, luces cálidas, fogata y un menú pensado para tu grupo.",
+            "intro": "Una <strong>cena en el desierto</strong> solo para tu grupo, en las dunas del Desierto California. El 4x4 te lleva al lugar, donde las mesas, las luces y la fogata ya están listas.",
+            "intro_p2": "El <strong>menú, las bebidas y la ambientación</strong> se coordinan contigo antes de la fecha, según la ocasión y el número de invitados.",
+            "intro_p3": "Va bien para cumpleaños, aniversarios, pedidas de mano y reuniones de empresa. Si buscas algo más corto, mira el <a href='sunset-desierto-paracas' class='link'>atardecer con brindis</a>.",
+            "why_title": "¿Cómo se organiza la cena?",
+            "why_items": [
+                {"icon": "directions_car", "title": "Llegada en 4x4", "desc": "Paseo por las dunas hasta el lugar preparado para tu grupo."},
+                {"icon": "deck", "title": "Montaje completo", "desc": "Mesas, alfombras, cojines e iluminación integrados al paisaje."},
+                {"icon": "restaurant", "title": "Menú a medida", "desc": "Comida y bebidas acordadas antes, también con dietas especiales."},
+                {"icon": "local_fire_department", "title": "Fogata", "desc": "Fuego y cielo abierto para alargar la sobremesa."}
+            ],
+            "included": ["Paseo en 4x4 hasta el lugar de la cena", "Mesas, mobiliario, alfombras y cojines", "Iluminación ambiental y fogata", "Menú y bebidas coordinados con tu grupo", "Equipo de apoyo durante el evento"],
+            "excluded": ["Servicios adicionales no incluidos en tu cotización (música en vivo, fotografía, decoración especial)"],
+            "schedule_label": "* Con reserva anticipada. Coordinamos la hora según tu evento y te enviamos una cotización cerrada por WhatsApp.",
+            "price_sub_label": "Según grupo, menú y fecha",
+            "per_person_no_fees_label": "Cotización según grupo, menú y fecha",
+            "faq_title": "Preguntas Frecuentes",
+            "faqs": [
+                {"q": "¿Cuánto cuesta una cena en el desierto?", "a": "Depende del número de invitados, el menú, las bebidas y el montaje. Envíanos la fecha y cuántos son por WhatsApp y te respondemos con una cotización cerrada."},
+                {"q": "¿Para qué ocasiones se puede reservar?", "a": "Cumpleaños, aniversarios, pedidas de mano, reuniones familiares y eventos de empresa. El montaje se adapta a cada ocasión."},
+                {"q": "¿Se puede adaptar el menú?", "a": "Sí. Cuéntanos si hay vegetarianos, alergias u otras restricciones al pedir la cotización para incluirlas en la propuesta."},
+                {"q": "¿Con cuánta anticipación reservo?", "a": "Lo antes posible, porque hay que coordinar menú, bebidas y montaje. Escríbenos aunque falte poco y te confirmamos si se puede."},
+                {"q": "¿Hace frío de noche?", "a": "Sí, la temperatura baja al ponerse el sol y suele correr viento. Lleva una casaca aunque el día haya sido caluroso."}
+            ],
+            "overrides": {
+                "sidebar_guarantee_badge": "Con reserva previa",
+                "sidebar_small_group_badge": "Solo tu grupo",
+                "trust_badge_guide": "Evento privado",
+                "trust_badge_bus": "Hora a coordinar",
+                "meeting_hotel_text": "<strong>Encuentro:</strong> acordamos contigo la hora y el punto de recojo al confirmar la cotización.",
+                "bus_connection_text": "La cena termina de noche, así que conviene dormir en Paracas y tomar el bus al día siguiente. Si tienes que viajar esa misma noche, dinos la hora al pedir la cotización."
+            }
+        },
+        "en": {
+            "title": "Private Desert Dinner in Paracas | SolyMar",
+            "desc": "Private dinner on the dunes near Paracas: 4x4 arrival, tables, lighting, bonfire and a menu arranged for your group. Get a quote on WhatsApp.",
+            "h1": "Private Desert Dinner in Paracas",
+            "keywords": "desert dinner paracas, romantic dinner paracas, desert event peru, private dinner dunes, corporate event paracas",
+            "subtitle": "A table among the dunes, warm lights, a bonfire and a menu planned for your group.",
+            "intro": "A <strong>desert dinner</strong> just for your group, on the dunes of the California Desert. The 4x4 takes you to the spot, where the tables, lights and bonfire are already in place.",
+            "intro_p2": "The <strong>menu, drinks and setting</strong> are arranged with you beforehand, based on the occasion and the number of guests.",
+            "intro_p3": "It works well for birthdays, anniversaries, proposals and company gatherings. For something shorter, see the <a href='sunset-desierto-paracas' class='link'>sunset toast</a>.",
+            "why_title": "How is the dinner organized?",
+            "why_items": [
+                {"icon": "directions_car", "title": "4x4 Arrival", "desc": "A ride across the dunes to the spot prepared for your group."},
+                {"icon": "deck", "title": "Full Setup", "desc": "Tables, rugs, cushions and lighting that blend into the landscape."},
+                {"icon": "restaurant", "title": "Custom Menu", "desc": "Food and drinks agreed in advance, special diets included."},
+                {"icon": "local_fire_department", "title": "Bonfire", "desc": "Fire and open sky to linger after dinner."}
+            ],
+            "included": ["4x4 ride to the dinner spot", "Tables, furniture, rugs and cushions", "Ambient lighting and bonfire", "Menu and drinks arranged with your group", "Support team during the event"],
+            "excluded": ["Extra services not in your quote (live music, photography, special decoration)"],
+            "schedule_label": "* Advance booking required. We agree the time with you and send a fixed quote on WhatsApp.",
+            "price_sub_label": "Based on group, menu and date",
+            "per_person_no_fees_label": "Quoted by group, menu and date",
+            "faq_title": "Frequently Asked Questions",
+            "faqs": [
+                {"q": "How much does a desert dinner cost?", "a": "It depends on the number of guests, the menu, the drinks and the setup. Send us the date and group size on WhatsApp and we will reply with a fixed quote."},
+                {"q": "What occasions can I book it for?", "a": "Birthdays, anniversaries, proposals, family gatherings and company events. The setup is adapted to each one."},
+                {"q": "Can the menu be adapted?", "a": "Yes. Tell us about vegetarians, allergies or other restrictions when you ask for the quote so they are part of the proposal."},
+                {"q": "How far ahead should I book?", "a": "As early as you can, because the menu, drinks and setup need arranging. Write to us even at short notice and we will confirm whether it is possible."},
+                {"q": "Is it cold at night?", "a": "Yes, the temperature drops after sunset and it is often windy. Bring a jacket even if the day was hot."}
+            ],
+            "overrides": {
+                "sidebar_guarantee_badge": "Advance booking",
+                "sidebar_small_group_badge": "Your group only",
+                "trust_badge_guide": "Private event",
+                "trust_badge_bus": "Time arranged with you",
+                "meeting_hotel_text": "<strong>Meeting point:</strong> we agree the time and pick-up point with you when you confirm the quote.",
+                "bus_connection_text": "Dinner ends at night, so we suggest sleeping in Paracas and taking the bus the next day. If you must travel that same night, tell us the time when you ask for the quote."
+            }
         }
     },
     "transporte-personalizado": {
@@ -1093,7 +1532,12 @@ PRICE_USD_MAP = {
     "tambo-colorado": "≈ US$ 22",
     "yakupark-paracas": "≈ US$ 14",
     "trekking": "≈ US$ 33",
-    "adrenarena": "≈ US$ 40",
+    "desierto-california-sandboard": "≈ US$ 23",
+    "oasis-costa-rica-paracas": "≈ US$ 32",
+    "oasis-moron": "≈ US$ 75",
+    "trekking-oasis-paracas": "≈ US$ 50",
+    "sunset-desierto-paracas": "≈ US$ 74",
+    "cena-desierto-paracas": "Custom Quote",
     "transporte-personalizado": "Custom Quote",
 }
 
@@ -1164,9 +1608,29 @@ QUICK_FACTS = {
         "es": {"sched": "Diario 3:30 PM", "sched_sub": "Recojo en hotel 3:15 PM", "dur": "3 Horas", "dur_sub": "Retorno 6:30-7:00 PM", "type": "Sombras Doradas", "type_sub": "5 km acantilados y dunas", "diff": "Fácil - Moderado", "diff_sub": "Paso relajado para fotos", "guide": "Guía en Inglés / Español", "guide_sub": "Certificado en senderismo", "group": "Grupo Reducido", "group_sub": "Max 8-10 senderistas"},
         "en": {"sched": "Daily 3:30 PM", "sched_sub": "Hotel pick-up 3:15 PM", "dur": "3 Hours", "dur_sub": "Back by 6:30-7:00 PM", "type": "Golden Shadows", "type_sub": "5 km ocean cliffs & dunes", "diff": "Easy - Moderate", "diff_sub": "Relaxed photo pace", "guide": "English-Speaking Guide", "guide_sub": "Certified hiking expert", "group": "Small Group", "group_sub": "Max 8-10 hikers"}
     },
-    "adrenarena": {
-        "es": {"sched": "Previa reserva", "sched_sub": "Turnos mañana y tarde", "dur": "3 - 4 Horas", "dur_sub": "Experiencia completa", "type": "Parque Mega Dunas", "type_sub": "Aventura extrema desierto", "diff": "Moderado - Alto", "diff_sub": "Para amantes de emoción", "guide": "Instructores Expertos", "guide_sub": "Personal certificado", "group": "Grupo Reducido", "group_sub": "Equipos de seguridad inc."},
-        "en": {"sched": "By reservation", "sched_sub": "Morning & afternoon slots", "dur": "3 - 4 Hours", "dur_sub": "Full park experience", "type": "Mega Dunes Park", "type_sub": "Extreme desert adventure", "diff": "Moderate - High", "diff_sub": "Thrill-seeker friendly", "guide": "Expert Instructors", "guide_sub": "Certified safety crew", "group": "Small Group", "group_sub": "Full safety gear inc."}
+    "desierto-california-sandboard": {
+        "es": {"sched": "9 AM, 1 PM y 4 PM", "sched_sub": "Salidas diarias", "dur": "1 - 2 Horas", "dur_sub": "Según punto de salida", "type": "4x4 y Sandboard", "type_sub": "Desierto California", "diff": "Fácil", "diff_sub": "Sin experiencia previa", "guide": "Conductor Local", "guide_sub": "Con experiencia en dunas", "group": "Compartido o Privado", "group_sub": "Mínimo 4 pasajeros"},
+        "en": {"sched": "9 AM, 1 PM & 4 PM", "sched_sub": "Daily departures", "dur": "1 - 2 Hours", "dur_sub": "Depends on starting point", "type": "4x4 & Sandboarding", "type_sub": "California Desert", "diff": "Easy", "diff_sub": "No experience needed", "guide": "Local Driver", "guide_sub": "Experienced on the dunes", "group": "Shared or Private", "group_sub": "4-passenger minimum"}
+    },
+    "oasis-costa-rica-paracas": {
+        "es": {"sched": "9 AM, 12 PM y 3 PM", "sched_sub": "Salidas diarias", "dur": "2 - 3 Horas", "dur_sub": "Según punto de salida", "type": "Oasis y Dunas", "type_sub": "Kayak, paddle y sandboard", "diff": "Fácil", "diff_sub": "Sin experiencia previa", "guide": "Equipo Local", "guide_sub": "Asistencia en el recorrido", "group": "Compartido o Privado", "group_sub": "Mínimo 4 pasajeros"},
+        "en": {"sched": "9 AM, 12 PM & 3 PM", "sched_sub": "Daily departures", "dur": "2 - 3 Hours", "dur_sub": "Depends on starting point", "type": "Oasis & Dunes", "type_sub": "Kayak, paddle & sandboard", "diff": "Easy", "diff_sub": "No experience needed", "guide": "Local Team", "guide_sub": "Assistance along the way", "group": "Shared or Private", "group_sub": "4-passenger minimum"}
+    },
+    "oasis-moron": {
+        "es": {"sched": "Por la tarde", "sched_sub": "Hora según el atardecer", "dur": "3.5 - 4 Horas", "dur_sub": "Según punto de salida", "type": "Tour Vivencial", "type_sub": "Valle, laguna y dunas", "diff": "Fácil", "diff_sub": "Bajada a pie a la laguna", "guide": "Equipo Local", "guide_sub": "Guía profesional opcional", "group": "1 a 3: S/ 700", "group_sub": "Precio por grupo"},
+        "en": {"sched": "Afternoon", "sched_sub": "Timed to the sunset", "dur": "3.5 - 4 Hours", "dur_sub": "Depends on starting point", "type": "Local Life Tour", "type_sub": "Valley, lagoon & dunes", "diff": "Easy", "diff_sub": "Walk down to the lagoon", "guide": "Local Team", "guide_sub": "Professional guide optional", "group": "1 to 3: S/ 700", "group_sub": "Price per group"}
+    },
+    "trekking-oasis-paracas": {
+        "es": {"sched": "8:30 AM y 2:30 PM", "sched_sub": "La tarde incluye atardecer", "dur": "4 Horas", "dur_sub": "Con traslado desde Paracas", "type": "Caminata Guiada", "type_sub": "Dunas y oasis", "diff": "Moderado", "diff_sub": "Subidas en arena", "guide": "Guía Local", "guide_sub": "Durante la caminata", "group": "Grupo Pequeño", "group_sub": "Mínimo 4 pasajeros"},
+        "en": {"sched": "8:30 AM & 2:30 PM", "sched_sub": "Afternoon includes sunset", "dur": "4 Hours", "dur_sub": "With transfer from Paracas", "type": "Guided Hike", "type_sub": "Dunes and oasis", "diff": "Moderate", "diff_sub": "Sand climbs", "guide": "Local Guide", "guide_sub": "Throughout the walk", "group": "Small Group", "group_sub": "4-passenger minimum"}
+    },
+    "sunset-desierto-paracas": {
+        "es": {"sched": "Al atardecer", "sched_sub": "Hora según la fecha", "dur": "A coordinar", "dur_sub": "Se confirma al reservar", "type": "Brindis en las Dunas", "type_sub": "Montaje incluido", "diff": "Muy Fácil", "diff_sub": "Solo relajarse", "guide": "Equipo de Montaje", "guide_sub": "Todo listo a tu llegada", "group": "Parejas y Grupos", "group_sub": "También combinado"},
+        "en": {"sched": "At sunset", "sched_sub": "Time depends on date", "dur": "Flexible", "dur_sub": "Confirmed when booking", "type": "Toast on the Dunes", "type_sub": "Setup included", "diff": "Very Easy", "diff_sub": "Just relax", "guide": "Setup Team", "guide_sub": "Ready when you arrive", "group": "Couples & Groups", "group_sub": "Combinations available"}
+    },
+    "cena-desierto-paracas": {
+        "es": {"sched": "A coordinar", "sched_sub": "Con reserva previa", "dur": "A coordinar", "dur_sub": "Según tu evento", "type": "Cena Privada", "type_sub": "Dunas, luces y fogata", "diff": "Muy Fácil", "diff_sub": "Llegada en 4x4", "guide": "Equipo de Apoyo", "guide_sub": "Durante el evento", "group": "Solo tu Grupo", "group_sub": "Menú a medida"},
+        "en": {"sched": "Flexible", "sched_sub": "Advance booking", "dur": "Flexible", "dur_sub": "Based on your event", "type": "Private Dinner", "type_sub": "Dunes, lights & bonfire", "diff": "Very Easy", "diff_sub": "4x4 arrival", "guide": "Support Team", "guide_sub": "During the event", "group": "Your Group Only", "group_sub": "Custom menu"}
     },
     "transporte-personalizado": {
         "es": {"sched": "100% a tu medida", "sched_sub": "Disponible 24/7", "dur": "A convenir", "dur_sub": "Según ruta elegida", "type": "Traslado Privado", "type_sub": "Puerta a puerta", "diff": "Confort Ejecutivo", "diff_sub": "Vehículos modernos climatizados", "guide": "Conductor Profesional", "guide_sub": "Puntual y experimentado", "group": "Servicio Exclusivo", "group_sub": "Solo para tu grupo"},
@@ -1326,7 +1790,7 @@ HERO_GALLERIES = {
     "islas-ballestas": ["img/islas-ballestas.jpg", "img/ballestas-y-reserva-full-day.jpg"],
     "reserva-nacional-paracas": ["img/reserva-nacional-paracas.jpg", "img/trekking-4.jpg", "img/caminata-paracas.jpg"],
     "ballestas-y-reserva-full-day": ["img/ballestas-y-reserva-full-day.jpg", "img/islas-ballestas.jpg", "img/reserva-nacional-paracas.jpg"],
-    "buggies-sandboard-huacachina": ["img/huacachina.jpg", "img/adrenarena.jpg"],
+    "buggies-sandboard-huacachina": ["img/huacachina.jpg"],
     "paracas-huacachina-full-day": ["img/huacachina.jpg", "img/islas-ballestas.jpg"],
     "buceo": ["img/buceo.jpg", "img/snorkel.jpg"],
     "kayak-paddle-paracas": ["img/kayak-paddle.jpg", "img/caminata-paracas.jpg"],
@@ -1336,7 +1800,7 @@ HERO_GALLERIES = {
 }
 
 # Bump when css/style.css or js/*.js change: the server caches them for a month.
-ASSET_VERSION = "2026122316"
+ASSET_VERSION = "2026122320"
 
 # Shared SVG snippet (WhatsApp mark from Simple Icons)
 WA_ICON = '<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
@@ -1876,17 +2340,22 @@ RELATED = {
     "islas-ballestas": ["buceo", "ballestas-y-reserva-full-day", "reserva-nacional-paracas"],
     "buceo": ["islas-ballestas", "kayak-paddle-paracas", "parapente"],
     "kayak-paddle-paracas": ["yakupark-paracas", "buceo", "islas-ballestas"],
-    "yakupark-paracas": ["kayak-paddle-paracas", "islas-ballestas", "adrenarena"],
+    "yakupark-paracas": ["kayak-paddle-paracas", "islas-ballestas", "oasis-costa-rica-paracas"],
     "reserva-nacional-paracas": ["ballestas-y-reserva-full-day", "trekking", "mini-buggies-paracas"],
     "ballestas-y-reserva-full-day": ["reserva-nacional-paracas", "paracas-huacachina-full-day", "islas-ballestas"],
     "paracas-huacachina-full-day": ["buggies-sandboard-huacachina", "ballestas-y-reserva-full-day", "transporte-personalizado"],
-    "buggies-sandboard-huacachina": ["paracas-huacachina-full-day", "adrenarena", "ruta-del-pisco-bodegas-ica"],
-    "adrenarena": ["mini-buggies-paracas", "buggies-sandboard-huacachina", "parapente"],
-    "mini-buggies-paracas": ["adrenarena", "trekking", "reserva-nacional-paracas"],
-    "trekking": ["reserva-nacional-paracas", "mini-buggies-paracas", "parapente"],
+    "buggies-sandboard-huacachina": ["paracas-huacachina-full-day", "desierto-california-sandboard", "ruta-del-pisco-bodegas-ica"],
+    "mini-buggies-paracas": ["desierto-california-sandboard", "trekking", "reserva-nacional-paracas"],
+    "trekking": ["trekking-oasis-paracas", "reserva-nacional-paracas", "sunset-desierto-paracas"],
     "parapente": ["trekking", "reserva-nacional-paracas", "buceo"],
     "ruta-del-pisco-bodegas-ica": ["tambo-colorado", "buggies-sandboard-huacachina", "transporte-personalizado"],
     "tambo-colorado": ["ruta-del-pisco-bodegas-ica", "transporte-personalizado", "reserva-nacional-paracas"],
+    "desierto-california-sandboard": ["oasis-costa-rica-paracas", "sunset-desierto-paracas", "mini-buggies-paracas"],
+    "oasis-costa-rica-paracas": ["oasis-moron", "desierto-california-sandboard", "kayak-paddle-paracas"],
+    "oasis-moron": ["oasis-costa-rica-paracas", "trekking-oasis-paracas", "ruta-del-pisco-bodegas-ica"],
+    "trekking-oasis-paracas": ["trekking", "oasis-costa-rica-paracas", "oasis-moron"],
+    "sunset-desierto-paracas": ["cena-desierto-paracas", "desierto-california-sandboard", "trekking"],
+    "cena-desierto-paracas": ["sunset-desierto-paracas", "oasis-costa-rica-paracas", "transporte-personalizado"],
     "transporte-personalizado": ["paracas-huacachina-full-day", "ruta-del-pisco-bodegas-ica", "tambo-colorado"],
 }
 
@@ -1947,7 +2416,7 @@ def tour_card(tour_key, lang, root_prefix, heading, with_desc=False, layout=""):
 tours_index_texts = {
     "es": {
         "title": "Precios de tours en Paracas e Ica | SolyMar",
-        "desc": "Compara tours en Paracas, Pisco e Ica: Islas Ballestas, Reserva Nacional, Huacachina, buceo, parapente y más. Precio, horario y qué incluye cada uno.",
+        "desc": "Compara tours en Paracas, Pisco e Ica: Islas Ballestas, Reserva Nacional, dunas, oasis, Huacachina, buceo y más. Precio, horario y qué incluye cada uno.",
         "h1": "Precios de tours en Paracas, Pisco e Ica",
         "subtitle": "Compara la lista completa por precio y elige entre mar, desierto, aire y cultura. Somos SolyMar, tu agencia local en Paracas.",
         "from_label": "Desde",
@@ -1959,7 +2428,7 @@ tours_index_texts = {
     },
     "en": {
         "title": "Paracas and Ica Tour Prices: Full List | SolyMar",
-        "desc": "Compare tours in Paracas, Pisco and Ica: Ballestas Islands, National Reserve, Huacachina, scuba diving, paragliding and more. Price, times and inclusions.",
+        "desc": "Compare tours in Paracas, Pisco and Ica: Ballestas Islands, National Reserve, dunes, oases, Huacachina, scuba diving and more. Price, times and inclusions.",
         "h1": "Paracas, Pisco & Ica Tour Prices",
         "subtitle": "Compare the full list by price and choose between sea, desert, air and culture. We are SolyMar, your local agency in Paracas.",
         "from_label": "From",
@@ -1999,7 +2468,7 @@ def booking_form(tour_key, lang):
     huacachina = bool(tax and tax["huacachina"])
     return_price = tour.get("return_price")
     options = [
-        {"label": o[f"label_{lang}"], "price": float(o["price_val"]), "tax": o.get("tax"), "usd": o.get("usd"), "minPax": o.get("min_pax", 1), "noKids": o.get("no_kids", False)}
+        {"label": o[f"label_{lang}"], "price": float(o["price_val"]), "tax": o.get("tax"), "usd": o.get("usd"), "minPax": o.get("min_pax", 1), "noKids": o.get("no_kids", False), "minCharge": o.get("min_charge_pax"), "minGroup": o.get("min_group")}
         for o in tour.get("price_options", [])
     ]
     data = {
@@ -2011,6 +2480,7 @@ def booking_form(tour_key, lang):
         "usd": 0 if quote_only else int(PRICE_USD_MAP[tour_key].split()[-1]),
         "returnPrice": return_price,
         "minCharge": tour.get("min_charge_pax"),
+        "group": tour.get("group_price"),
         "options": options,
         "tax": tax and {"adult": tax["adult"], "child": tax["child"]},
         "dunes": HUACACHINA_TAX if huacachina else None,
@@ -2072,7 +2542,7 @@ for tour_key, tour_info in tours_formatted.items():
     for lang in ["es", "en"]:
         root_prefix = "../" if lang == "en" else ""
         content = tour_info[lang]
-        comm = common[lang]
+        comm = common[lang] | content.get("overrides", {})
         
         
         # Build Why Items HTML
@@ -2193,7 +2663,7 @@ for tour_key, tour_info in tours_formatted.items():
         # Pricing logic
         if tour_info.get("quote_only"):
             price_display = "Cotizar" if lang == "es" else "Get a Quote"
-            price_sub = "Tarifa por vehículo, según ruta" if lang == "es" else "Per vehicle, based on route"
+            price_sub = content.get("price_sub_label", "Tarifa por vehículo, según ruta" if lang == "es" else "Per vehicle, based on route")
             sidebar_price_block = f'<p class="font-display text-heading-lg text-on-surface mt-3">{price_display}</p>'
             qf_price_badge = price_display
             offers_json = ""

@@ -14,7 +14,7 @@ WIDTHS = (480, 680, 960, 1264, 1600)
 QUALITY = 68
 OUT_DIR = "img/w"
 SOURCES = [
-    "img/adrenarena.jpg", "img/atv-gokart.jpg", "img/ballestas-y-reserva-full-day.jpg",
+    "img/atv-gokart.jpg", "img/ballestas-y-reserva-full-day.jpg",
     "img/bicicleta-reserva-paracas.jpg", "img/buceo.jpg", "img/caminata-paracas.jpg",
     "img/huacachina.jpg", "img/islas-ballestas.jpg", "img/kayak-paddle.jpg",
     "img/parapente.jpg", "img/reserva-nacional-paracas.jpg", "img/ruta-del-pisco.jpg",
@@ -22,6 +22,12 @@ SOURCES = [
     "img/trekking-2.jpg", "img/trekking-3.jpg", "img/trekking-4.jpg",
     "img/trekking-5.jpg", "img/trekking-6.jpg",
     "img/yakupark.jpg", "img/snorkel.jpg", "img/gokarts.webp", "img/Atv-GoKart-Paracas.webp",
+    "img/desierto-california-4x4.webp", "img/desierto-california-tablas.webp", "img/desierto-california-atardecer.webp", "img/desierto-california-dunas.webp",
+    "img/oasis-costa-rica-laguna.webp", "img/oasis-costa-rica-totoras.webp", "img/oasis-costa-rica-paddle.webp",
+    "img/oasis-moron-valle.webp", "img/oasis-moron-duna.webp", "img/oasis-moron-orilla.webp",
+    "img/oasis-moron-kayak.webp", "img/trekking-oasis-caminantes.webp", "img/trekking-oasis-cresta.webp",
+    "img/sunset-desierto-montaje.webp", "img/sunset-desierto-siluetas.webp", "img/sunset-desierto-brindis.webp",
+    "img/cena-desierto-mesas.webp", "img/cena-desierto-laguna.webp", "img/cena-desierto-noche.webp",
 ]
 
 

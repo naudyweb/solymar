@@ -158,6 +158,24 @@ test('Ruta del Pisco cobra mínimo 3 pasajeros y el buceo usa sus dólares publi
   assert.ok(message('buceo', { ...state, option: 1 }).includes('S/ 1700 (≈ US$ 510)'));
 });
 
+test('desierto: el privado cobra mínimo 4 y Oasis Morón cobra por grupo hasta 3', () => {
+  const total = (slug, state, lang) => message(slug, state, lang).match(/(?:Total del tour|Tour total):\* (.*)/)[1];
+  assert.equal(total('desierto-california-sandboard', { pax: 2 }), 'S/ 158 (≈ US$ 46)');
+  assert.ok(message('desierto-california-sandboard', { pax: 3 }).includes('S/ 237 (≈ US$ 69)\n   • la salida compartida se confirma con 4 pasajeros en total'));
+  assert.ok(!message('oasis-costa-rica-paracas', { pax: 4, option: 1 }).includes('se confirma con'));
+  const privado = message('desierto-california-sandboard', { pax: 2, option: 3 });
+  assert.ok(privado.includes('S/ 436 (≈ US$ 127)\n   • se cobra el mínimo de 4 pasajeros'), privado);
+  assert.equal(total('oasis-costa-rica-paracas', { pax: 5, option: 2 }), 'S/ 695 (≈ US$ 204)');
+  assert.equal(total('trekking-oasis-paracas', { pax: 1 }), 'S/ 676 (≈ US$ 200)');
+  for (const pax of [1, 3]) {
+    const grupo = message('oasis-moron', { pax });
+    assert.ok(grupo.includes('S/ 700 (≈ US$ 210)\n   • tarifa por grupo de 1 a 3 pasajeros'), grupo);
+  }
+  const cuatro = message('oasis-moron', { pax: 4, kids: 1 }, 'en');
+  assert.ok(cuatro.includes('S/ 1000 (≈ US$ 300)') && !cuatro.includes('flat rate'), cuatro);
+  assert.ok(!message('cena-desierto-paracas', { pax: 8 }).includes('💰'));
+});
+
 test('la portada precarga fecha y pasajeros solo si son válidos', () => {
   const at = (search) => prefill(search, '2027-01-15');
   assert.deepEqual(at('?fecha=2027-01-15&pax=4'), { date: '2027-01-15', pax: '4' });

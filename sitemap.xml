@@ -322,18 +322,98 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://solymarparacas.com/adrenarena</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/adrenarena"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/adrenarena"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/adrenarena"/>
+    <loc>https://solymarparacas.com/desierto-california-sandboard</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/desierto-california-sandboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/desierto-california-sandboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/desierto-california-sandboard"/>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://solymarparacas.com/en/adrenarena</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/adrenarena"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/adrenarena"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/adrenarena"/>
+    <loc>https://solymarparacas.com/en/desierto-california-sandboard</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/desierto-california-sandboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/desierto-california-sandboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/desierto-california-sandboard"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/oasis-costa-rica-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/oasis-costa-rica-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/oasis-costa-rica-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/oasis-costa-rica-paracas"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/oasis-costa-rica-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/oasis-costa-rica-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/oasis-costa-rica-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/oasis-costa-rica-paracas"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/oasis-moron</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/oasis-moron"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/oasis-moron"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/oasis-moron"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/oasis-moron</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/oasis-moron"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/oasis-moron"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/oasis-moron"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/trekking-oasis-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/trekking-oasis-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/trekking-oasis-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/trekking-oasis-paracas"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/trekking-oasis-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/trekking-oasis-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/trekking-oasis-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/trekking-oasis-paracas"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/sunset-desierto-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/sunset-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/sunset-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/sunset-desierto-paracas"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/sunset-desierto-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/sunset-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/sunset-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/sunset-desierto-paracas"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/cena-desierto-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/cena-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/cena-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/cena-desierto-paracas"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/cena-desierto-paracas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/cena-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/cena-desierto-paracas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/cena-desierto-paracas"/>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>

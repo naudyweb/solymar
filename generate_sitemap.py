@@ -17,7 +17,12 @@ tours_keys = [
     "tambo-colorado",
     "yakupark-paracas",
     "trekking",
-    "adrenarena",
+    "desierto-california-sandboard",
+    "oasis-costa-rica-paracas",
+    "oasis-moron",
+    "trekking-oasis-paracas",
+    "sunset-desierto-paracas",
+    "cena-desierto-paracas",
     "transporte-personalizado"
 ]
 

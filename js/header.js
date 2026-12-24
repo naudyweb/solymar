@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
             toDark: "Activar modo oscuro",
             toLight: "Activar modo claro",
             waText: "Hola%2C+quiero+reservar+un+tour",
-            groups: ["Mar", "Desierto", "Aire, cultura y traslados"],
+            groups: ["Mar", "Desierto", "Dunas y oasis", "Aire, cultura y traslados"],
             tours: {
                 "islas-ballestas": "Islas Ballestas",
                 "buceo": "Buceo",
@@ -25,9 +25,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 "ballestas-y-reserva-full-day": "Ballestas + Reserva",
                 "paracas-huacachina-full-day": "Paracas + Huacachina",
                 "buggies-sandboard-huacachina": "Buggies Huacachina",
-                "adrenarena": "Adrenarena",
                 "mini-buggies-paracas": "Cuatrimotos y mini buggies",
                 "trekking": "Trekking Sombras Doradas",
+                "desierto-california-sandboard": "Dunas y sandboard",
+                "oasis-costa-rica-paracas": "Oasis Costa Rica",
+                "oasis-moron": "Oasis Morón",
+                "trekking-oasis-paracas": "Trekking al oasis",
+                "sunset-desierto-paracas": "Atardecer con brindis",
+                "cena-desierto-paracas": "Cena en el desierto",
                 "parapente": "Parapente",
                 "ruta-del-pisco-bodegas-ica": "Ruta del Pisco",
                 "tambo-colorado": "Tambo Colorado",
@@ -45,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
             toDark: "Switch to dark mode",
             toLight: "Switch to light mode",
             waText: "Hi%2C+I+would+like+to+book+a+tour",
-            groups: ["Sea", "Desert", "Air, culture & transfers"],
+            groups: ["Sea", "Desert", "Dunes & oases", "Air, culture & transfers"],
             tours: {
                 "islas-ballestas": "Ballestas Islands",
                 "buceo": "Diving",
@@ -55,9 +60,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 "ballestas-y-reserva-full-day": "Ballestas + Reserve",
                 "paracas-huacachina-full-day": "Paracas + Huacachina",
                 "buggies-sandboard-huacachina": "Huacachina Buggies",
-                "adrenarena": "Adrenarena",
                 "mini-buggies-paracas": "ATVs & mini buggies",
                 "trekking": "Golden Shadows Trek",
+                "desierto-california-sandboard": "Dunes and sandboarding",
+                "oasis-costa-rica-paracas": "Costa Rica Oasis",
+                "oasis-moron": "Moron Oasis",
+                "trekking-oasis-paracas": "Oasis trek",
+                "sunset-desierto-paracas": "Sunset toast",
+                "cena-desierto-paracas": "Desert dinner",
                 "parapente": "Paragliding",
                 "ruta-del-pisco-bodegas-ica": "Pisco Route",
                 "tambo-colorado": "Tambo Colorado",
@@ -88,7 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const tourGroups = [
         ["islas-ballestas", "buceo", "kayak-paddle-paracas", "yakupark-paracas"],
-        ["reserva-nacional-paracas", "ballestas-y-reserva-full-day", "paracas-huacachina-full-day", "buggies-sandboard-huacachina", "adrenarena", "mini-buggies-paracas", "trekking"],
+        ["reserva-nacional-paracas", "ballestas-y-reserva-full-day", "paracas-huacachina-full-day", "buggies-sandboard-huacachina", "mini-buggies-paracas", "trekking"],
+        ["desierto-california-sandboard", "oasis-costa-rica-paracas", "oasis-moron", "trekking-oasis-paracas", "sunset-desierto-paracas", "cena-desierto-paracas"],
         ["parapente", "ruta-del-pisco-bodegas-ica", "tambo-colorado", "transporte-personalizado"]
     ];
     const tourLinks = tourGroups.map((slugs, i) => `
@@ -126,8 +137,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${t.experiences}
                         <span class="hidden lg:flex"><span class="material-symbols-outlined text-xl" aria-hidden="true">expand_more</span></span>
                     </button>
-                    <div class="pl-4 py-2 lg:absolute lg:top-full lg:-left-6 lg:hidden lg:group-hover:block lg:group-focus-within:block lg:bg-surface-container-low lg:w-[640px] lg:p-6 lg:rounded-card">
-                        <div class="flex flex-col gap-2 lg:grid lg:grid-cols-3 lg:gap-6">${tourLinks}
+                    <div class="pl-4 py-2 lg:absolute lg:top-full lg:-left-6 lg:hidden lg:group-hover:block lg:group-focus-within:block lg:bg-surface-container-low lg:w-[800px] lg:p-6 lg:rounded-card">
+                        <div class="flex flex-col gap-2 lg:grid lg:grid-cols-4 lg:gap-6">${tourLinks}
                         </div>
                         <a href="${baseNavPath}tours" class="inline-block py-2.5 mt-1 text-[0.9375rem] link lg:mt-4">${t.all}</a>
                     </div>

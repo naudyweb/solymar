@@ -38,6 +38,8 @@ RewriteRule ^sobrevuelo-lineas-de-nazca(\.html)?$ /tours [R=301,L,NC]
 RewriteRule ^en/sobrevuelo-lineas-de-nazca(\.html)?$ /en/tours [R=301,L,NC]
 RewriteRule ^snorkel(\.html)?$ /buceo [R=301,L,NC]
 RewriteRule ^en/snorkel(\.html)?$ /en/buceo [R=301,L,NC]
+RewriteRule ^adrenarena(\.html)?$ /desierto-california-sandboard [R=301,L,NC]
+RewriteRule ^en/adrenarena(\.html)?$ /en/desierto-california-sandboard [R=301,L,NC]
 
 # 4. EVITAR LISTADO DE DIRECTORIOS
 Options -Indexes
