@@ -10,7 +10,7 @@ Se debe correr cada vez que se agrega/edita un tour en generate_pages.py.
 Nota: generate_pages.py no tiene un bloque "if __name__ == '__main__':", asi que
 un `import generate_pages` normal regeneraria todas las paginas del sitio como
 efecto secundario. Para evitar eso, este script lee el archivo fuente y extrae
-solo la asignacion literal `tours = {...}` con el modulo ast, sin ejecutar el
+solo las asignaciones literales `tours` y `sorted_tours` con el modulo ast, sin ejecutar el
 resto del archivo.
 """
 import ast
@@ -19,16 +19,12 @@ import json
 with open("generate_pages.py", encoding="utf-8") as f:
     _tree = ast.parse(f.read(), filename="generate_pages.py")
 
-tours = None
-for _node in _tree.body:
-    if isinstance(_node, ast.Assign) and any(
-        isinstance(_t, ast.Name) and _t.id == "tours" for _t in _node.targets
-    ):
-        tours = ast.literal_eval(_node.value)
-        break
-
-if tours is None:
-    raise RuntimeError("No se encontro la variable 'tours' en generate_pages.py")
+_data = {
+    _node.targets[0].id: ast.literal_eval(_node.value)
+    for _node in _tree.body
+    if isinstance(_node, ast.Assign) and getattr(_node.targets[0], "id", None) in ("tours", "sorted_tours")
+}
+tours, sorted_tours = _data["tours"], _data["sorted_tours"]
 
 CAT_LABELS = {
     "mar": {"es": "Aventura Marina", "en": "Marine Adventure"},
@@ -40,7 +36,8 @@ CAT_LABELS = {
 CAT_ORDER = {"mar": 0, "desierto": 1, "aire": 2, "cultura": 3, "traslados": 4}
 
 out = []
-for slug, t in tours.items():
+for slug in sorted_tours:
+    t = tours[slug]
     clean_filename = t["filename"].removesuffix(".html")
     out.append({
         "slug": slug,
@@ -54,6 +51,8 @@ for slug, t in tours.items():
         "price_val": t["price_val"],
         "price_cur": t["price_cur"],
         "price_options": t.get("price_options", []),
+        "min_charge_pax": t.get("min_charge_pax"),
+        "group_price": t.get("group_price"),
         "quote_only": bool(t.get("quote_only", False)),
         "schedule_es": t["es"].get("schedule_label", ""),
         "schedule_en": t["en"].get("schedule_label", ""),
@@ -80,7 +79,7 @@ for variant in RESERVAS_ONLY_VARIANTS:
     base = next(t for t in out if t["slug"] == variant["base"])
     out.append({**base, **{k: v for k, v in variant.items() if k != "base"}})
 
-out.sort(key=lambda x: (x["category_order"], x["title_es"]))
+out.sort(key=lambda x: x["category_order"])  # estable: dentro de cada categoria queda el orden de sorted_tours
 
 with open("reservas/tours.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)

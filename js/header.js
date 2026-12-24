@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
             toDark: "Activar modo oscuro",
             toLight: "Activar modo claro",
             waText: "Hola%2C+quiero+reservar+un+tour",
-            groups: ["Mar", "Desierto", "Dunas y oasis", "Aire, cultura y traslados"],
+            groups: ["Mar", "Dunas y oasis", "Desierto", "Aire, cultura y traslados"],
             tours: {
                 "islas-ballestas": "Islas Ballestas",
                 "buceo": "Buceo",
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
             toDark: "Switch to dark mode",
             toLight: "Switch to light mode",
             waText: "Hi%2C+I+would+like+to+book+a+tour",
-            groups: ["Sea", "Desert", "Dunes & oases", "Air, culture & transfers"],
+            groups: ["Sea", "Dunes & oases", "Desert", "Air, culture & transfers"],
             tours: {
                 "islas-ballestas": "Ballestas Islands",
                 "buceo": "Diving",
@@ -98,8 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const tourGroups = [
         ["islas-ballestas", "buceo", "kayak-paddle-paracas", "yakupark-paracas"],
-        ["reserva-nacional-paracas", "ballestas-y-reserva-full-day", "paracas-huacachina-full-day", "buggies-sandboard-huacachina", "mini-buggies-paracas", "trekking"],
-        ["desierto-california-sandboard", "oasis-costa-rica-paracas", "oasis-moron", "trekking-oasis-paracas", "sunset-desierto-paracas", "cena-desierto-paracas"],
+        ["desierto-california-sandboard", "oasis-costa-rica-paracas", "sunset-desierto-paracas", "oasis-moron", "trekking-oasis-paracas", "cena-desierto-paracas"],
+        ["reserva-nacional-paracas", "ballestas-y-reserva-full-day", "mini-buggies-paracas", "buggies-sandboard-huacachina", "paracas-huacachina-full-day", "trekking"],
         ["parapente", "ruta-del-pisco-bodegas-ica", "tambo-colorado", "transporte-personalizado"]
     ];
     const tourLinks = tourGroups.map((slugs, i) => `
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${t.experiences}
                         <span class="hidden lg:flex"><span class="material-symbols-outlined text-xl" aria-hidden="true">expand_more</span></span>
                     </button>
-                    <div class="pl-4 py-2 lg:absolute lg:top-full lg:-left-6 lg:hidden lg:group-hover:block lg:group-focus-within:block lg:bg-surface-container-low lg:w-[800px] lg:p-6 lg:rounded-card">
+                    <div class="pl-4 py-2 lg:absolute lg:top-full lg:-left-20 xl:-left-6 lg:hidden lg:group-hover:block lg:group-focus-within:block lg:bg-surface-container-low lg:w-[800px] lg:p-6 lg:rounded-card">
                         <div class="flex flex-col gap-2 lg:grid lg:grid-cols-4 lg:gap-6">${tourLinks}
                         </div>
                         <a href="${baseNavPath}tours" class="inline-block py-2.5 mt-1 text-[0.9375rem] link lg:mt-4">${t.all}</a>

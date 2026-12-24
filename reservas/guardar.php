@@ -40,6 +40,13 @@ if ($tourSlug === RESERVAS_TRASLADO_VIP_SLUG) {
     ] : null;
 } else {
     $tour = reservas_tour_by_slug($tourSlug);
+    if (!$tour && $id) {
+        // Reserva de un tour que ya no se vende: se puede seguir editando con el titulo guardado.
+        $stmt = $pdo->prepare('SELECT tour_slug AS slug, tour_title_es AS title_es, tour_title_en AS title_en
+                               FROM reservations WHERE id = ? AND tour_slug = ?');
+        $stmt->execute([$id, $tourSlug]);
+        $tour = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
 }
 
 if (!$tour || $clientName === '' || $tourDate === '') {

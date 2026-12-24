@@ -65,6 +65,11 @@ reservas_render_flash();
                     <?= $isTrasladoVip ? 'selected' : '' ?>>
                     Traslado VIP
                 </option>
+                <?php if ($editing && !$isTrasladoVip && !reservas_tour_by_slug($editing['tour_slug'])): // tour que ya no se vende ?>
+                    <option value="<?= htmlspecialchars($editing['tour_slug'], ENT_QUOTES) ?>" selected>
+                        <?= htmlspecialchars($editing['tour_title_es'], ENT_QUOTES) ?> (ya no se vende)
+                    </option>
+                <?php endif; ?>
                 <?php foreach ($toursByCategory as $cat): ?>
                     <optgroup label="<?= htmlspecialchars($cat['label_es'], ENT_QUOTES) ?>">
                         <?php foreach ($cat['tours'] as $tour): ?>
@@ -190,7 +195,9 @@ reservas_render_flash();
                 <label for="price_total" class="block text-sm font-medium mb-1">Precio total</label>
                 <input type="text" id="price_total" name="price_total"
                        value="<?= htmlspecialchars($editing['price_total'] ?? '', ENT_QUOTES) ?>"
+                       aria-describedby="price-note"
                        class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                <p id="price-note" aria-live="polite" class="text-sm text-on-surface-variant mt-1"></p>
             </div>
             <div>
                 <label for="currency" class="block text-sm font-medium mb-1">Moneda</label>
@@ -232,6 +239,7 @@ reservas_render_flash();
     </form>
 </div>
 
+<script src="js/precio.js?v=<?= filemtime(__DIR__ . '/js/precio.js') ?>"></script>
 <script>
 const TOURS = <?= json_encode($tours, JSON_UNESCAPED_UNICODE) ?>;
 const isEditing = <?= $editing ? 'true' : 'false' ?>;
@@ -274,9 +282,9 @@ const priceOption = document.getElementById('price_option');
 function updatePriceOptions(tour) {
     const options = (tour && tour.price_options) || [];
     priceOption.innerHTML = '';
-    options.forEach(opt => {
+    options.forEach((opt, i) => {
         const symbol = tour.price_cur === 'USD' ? '$' : 'S/';
-        priceOption.add(new Option(`${opt.label_es} (${symbol} ${opt.price_val})`, opt.price_val));
+        priceOption.add(new Option(`${opt.label_es} (${symbol} ${opt.price_val})`, i));
     });
     priceOptionField.classList.toggle('hidden', options.length === 0);
 }
@@ -291,6 +299,7 @@ document.getElementById('tour_slug').addEventListener('change', function () {
     updateTrasladoVisibility();
     updatePriceOptions(TOURS.find(t => t.slug === this.value));
     if (isEditing) return; // no pisar datos ya guardados al editar
+    document.getElementById('price-note').textContent = '';
 
     if (this.value === TRASLADO_VIP_SLUG) {
         document.getElementById('meeting_point_es').value = '';
@@ -321,10 +330,10 @@ document.getElementById('num_people').addEventListener('input', function () {
 
 function recalcPrice(tour) {
     const people = parseInt(document.getElementById('num_people').value || '1', 10);
-    const unit = (tour.price_options || []).length ? priceOption.value : tour.price_val;
-    const total = parseFloat(unit) * (people || 1);
+    const { total, note } = reservasPrecio(tour, (tour.price_options || [])[priceOption.value], people || 1);
     const symbol = tour.price_cur === 'USD' ? '$' : 'S/';
     document.getElementById('price_total').value = `${symbol} ${total.toFixed(2)}`;
+    document.getElementById('price-note').textContent = note;
 }
 </script>
 <?php

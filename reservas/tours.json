@@ -1,5 +1,25 @@
 [
   {
+    "slug": "islas-ballestas",
+    "category": "mar",
+    "category_order": 0,
+    "category_label_es": "Aventura Marina",
+    "category_label_en": "Marine Adventure",
+    "title_es": "Tour a las Islas Ballestas desde Paracas",
+    "title_en": "Ballestas Islands Tour from Paracas",
+    "price": "S/ 80",
+    "price_val": "80",
+    "price_cur": "PEN",
+    "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
+    "quote_only": false,
+    "schedule_es": "* Salidas diarias a las 8:00 AM y 10:00 AM desde el muelle El Chaco. Te recomendamos el primer turno (mar más calmado).",
+    "schedule_en": "* Daily departures at 8:00 AM and 10:00 AM from El Chaco pier. The first departure is recommended for calmer seas.",
+    "url_es": "https://solymarparacas.com/islas-ballestas",
+    "url_en": "https://solymarparacas.com/en/islas-ballestas"
+  },
+  {
     "slug": "buceo",
     "category": "mar",
     "category_order": 0,
@@ -24,6 +44,8 @@
         "usd": 255
       }
     ],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Salidas diarias a las 8:30 AM. Duración total de la actividad: 3.5 horas aprox.",
     "schedule_en": "* Daily departures at 8:30 AM. Total activity duration: approx. 3.5 hours.",
@@ -42,29 +64,13 @@
     "price_val": "60",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Disponible todos los días desde las 6:30 AM hasta las 12:00 PM. Se recomienda la mañana para evitar vientos fuertes (Paracas).",
     "schedule_en": "* Available daily from 6:30 AM to 12:00 PM. Morning hours are highly recommended to avoid the daily wind gusts.",
     "url_es": "https://solymarparacas.com/kayak-paddle-paracas",
     "url_en": "https://solymarparacas.com/en/kayak-paddle-paracas"
-  },
-  {
-    "slug": "islas-ballestas",
-    "category": "mar",
-    "category_order": 0,
-    "category_label_es": "Aventura Marina",
-    "category_label_en": "Marine Adventure",
-    "title_es": "Tour a las Islas Ballestas desde Paracas",
-    "title_en": "Ballestas Islands Tour from Paracas",
-    "price": "S/ 80",
-    "price_val": "80",
-    "price_cur": "PEN",
-    "price_options": [],
-    "quote_only": false,
-    "schedule_es": "* Salidas diarias a las 8:00 AM y 10:00 AM desde el muelle El Chaco. Te recomendamos el primer turno (mar más calmado).",
-    "schedule_en": "* Daily departures at 8:00 AM and 10:00 AM from El Chaco pier. The first departure is recommended for calmer seas.",
-    "url_es": "https://solymarparacas.com/islas-ballestas",
-    "url_en": "https://solymarparacas.com/en/islas-ballestas"
   },
   {
     "slug": "yakupark-paracas",
@@ -78,6 +84,8 @@
     "price_val": "50",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Abierto todos los días de 10:00 AM a 5:30 PM. Compra tus tickets por turnos vía WhatsApp.",
     "schedule_en": "* Open daily from 10:00 AM to 5:30 PM. Pre-book your time slot easily via WhatsApp.",
@@ -85,123 +93,69 @@
     "url_en": "https://solymarparacas.com/en/yakupark-paracas"
   },
   {
-    "slug": "sunset-desierto-paracas",
+    "slug": "reserva-nacional-paracas",
     "category": "desierto",
     "category_order": 1,
     "category_label_es": "Desierto",
     "category_label_en": "Desert",
-    "title_es": "Atardecer con brindis en las dunas de Paracas",
-    "title_en": "Sunset Toast on the Paracas Dunes",
-    "price": "S/ 249",
-    "price_val": "249",
+    "title_es": "Tour por la Reserva Nacional de Paracas",
+    "title_en": "Paracas National Reserve Tour",
+    "price": "S/ 50",
+    "price_val": "50",
+    "price_cur": "PEN",
+    "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
+    "quote_only": false,
+    "schedule_es": "* Salida diaria a las 11:00 AM desde nuestra oficina o recojo en hotel. Duración: 3.5 horas aprox.",
+    "schedule_en": "* Daily departure at 11:00 AM from our office or hotel pick-up. Duration: approx. 3.5 hours.",
+    "url_es": "https://solymarparacas.com/reserva-nacional-paracas",
+    "url_en": "https://solymarparacas.com/en/reserva-nacional-paracas"
+  },
+  {
+    "slug": "desierto-california-sandboard",
+    "category": "desierto",
+    "category_order": 1,
+    "category_label_es": "Desierto",
+    "category_label_en": "Desert",
+    "title_es": "Sandboard y dunas en el Desierto California",
+    "title_en": "Sandboarding and Dunes in the California Desert",
+    "price": "S/ 79",
+    "price_val": "79",
     "price_cur": "PEN",
     "price_options": [
       {
-        "label_es": "Solo el atardecer con brindis",
-        "label_en": "Sunset toast only",
-        "price_val": "249"
+        "label_es": "Desde la base, compartido",
+        "label_en": "From the base, shared",
+        "price_val": "79",
+        "min_group": 4
       },
       {
-        "label_es": "Dunas y sandboard + atardecer",
-        "label_en": "Dunes and sandboarding + sunset",
-        "price_val": "329"
+        "label_es": "Desde Paracas, compartido",
+        "label_en": "From Paracas, shared",
+        "price_val": "89",
+        "min_group": 4
       },
       {
-        "label_es": "Oasis Costa Rica + atardecer",
-        "label_en": "Costa Rica Oasis + sunset",
-        "price_val": "359"
+        "label_es": "Desde la base, privado",
+        "label_en": "From the base, private",
+        "price_val": "99",
+        "min_charge_pax": 4
+      },
+      {
+        "label_es": "Desde Paracas, privado",
+        "label_en": "From Paracas, private",
+        "price_val": "109",
+        "min_charge_pax": 4
       }
     ],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
-    "schedule_es": "* Todos los días con reserva previa. La hora de encuentro se confirma según la puesta de sol de tu fecha.",
-    "schedule_en": "* Every day with advance booking. The meeting time is confirmed according to sunset on your date.",
-    "url_es": "https://solymarparacas.com/sunset-desierto-paracas",
-    "url_en": "https://solymarparacas.com/en/sunset-desierto-paracas"
-  },
-  {
-    "slug": "buggies-sandboard-huacachina-desde-paracas",
-    "category": "desierto",
-    "category_order": 1,
-    "category_label_es": "Desierto",
-    "category_label_en": "Desert",
-    "title_es": "Buggies y Sandboard en Huacachina desde Paracas",
-    "title_en": "Huacachina Dune Buggy & Sandboarding from Paracas",
-    "price": "S/ 100",
-    "price_val": "100",
-    "price_cur": "PEN",
-    "price_options": [],
-    "quote_only": false,
-    "schedule_es": "* Incluye traslado desde Paracas a Huacachina. Turnos recomendados a las 4:00 PM y 4:30 PM para disfrutar de la puesta del sol.",
-    "schedule_en": "* Includes transfer from Paracas to Huacachina. Best times are 4:00 PM and 4:30 PM to enjoy the sunset.",
-    "url_es": "https://solymarparacas.com/buggies-sandboard-huacachina",
-    "url_en": "https://solymarparacas.com/en/buggies-sandboard-huacachina"
-  },
-  {
-    "slug": "buggies-sandboard-huacachina",
-    "category": "desierto",
-    "category_order": 1,
-    "category_label_es": "Desierto",
-    "category_label_en": "Desert",
-    "title_es": "Buggies y sandboard en Huacachina",
-    "title_en": "Huacachina Dune Buggy & Sandboarding Tour",
-    "price": "S/ 70",
-    "price_val": "70",
-    "price_cur": "PEN",
-    "price_options": [],
-    "quote_only": false,
-    "schedule_es": "* Turnos recomendados a las 4:00 PM y 4:30 PM para disfrutar de la puesta del sol sin el calor sofocante del mediodía.",
-    "schedule_en": "* Best times are 4:00 PM and 4:30 PM to enjoy the sunset and avoid the intense midday heat.",
-    "url_es": "https://solymarparacas.com/buggies-sandboard-huacachina",
-    "url_en": "https://solymarparacas.com/en/buggies-sandboard-huacachina"
-  },
-  {
-    "slug": "cena-desierto-paracas",
-    "category": "desierto",
-    "category_order": 1,
-    "category_label_es": "Desierto",
-    "category_label_en": "Desert",
-    "title_es": "Cena privada en el desierto de Paracas",
-    "title_en": "Private Desert Dinner in Paracas",
-    "price": "Cotizar",
-    "price_val": "0",
-    "price_cur": "PEN",
-    "price_options": [],
-    "quote_only": true,
-    "schedule_es": "* Con reserva anticipada. Coordinamos la hora según tu evento y te enviamos una cotización cerrada por WhatsApp.",
-    "schedule_en": "* Advance booking required. We agree the time with you and send a fixed quote on WhatsApp.",
-    "url_es": "https://solymarparacas.com/cena-desierto-paracas",
-    "url_en": "https://solymarparacas.com/en/cena-desierto-paracas"
-  },
-  {
-    "slug": "mini-buggies-paracas",
-    "category": "desierto",
-    "category_order": 1,
-    "category_label_es": "Desierto",
-    "category_label_en": "Desert",
-    "title_es": "Cuatrimotos y mini buggies en Paracas",
-    "title_en": "Paracas ATV & Mini Buggy Tour",
-    "price": "S/ 80",
-    "price_val": "80",
-    "price_cur": "PEN",
-    "price_options": [
-      {
-        "label_es": "Mini buggy (2 plazas)",
-        "label_en": "Mini buggy (2 seats)",
-        "price_val": "80",
-        "min_pax": 2
-      },
-      {
-        "label_es": "Cuatrimoto (1 persona por moto)",
-        "label_en": "ATV (1 person per quad)",
-        "price_val": "120",
-        "no_kids": true
-      }
-    ],
-    "quote_only": false,
-    "schedule_es": "* Salidas diarias programadas a las 9:00 AM, 11:30 AM, 2:00 PM y 4:00 PM. Duración: 2 horas aprox.",
-    "schedule_en": "* Daily departures at 9:00 AM, 11:30 AM, 2:00 PM, and 4:00 PM. Duration: approx. 2 hours.",
-    "url_es": "https://solymarparacas.com/mini-buggies-paracas",
-    "url_en": "https://solymarparacas.com/en/mini-buggies-paracas"
+    "schedule_es": "* Salidas a las 9:00 AM, 1:00 PM y 4:00 PM. Duración: 1 hora aprox. desde la base o 2 horas desde Paracas con traslado. El compartido sale con un mínimo de 4 pasajeros en total.",
+    "schedule_en": "* Departures at 9:00 AM, 1:00 PM and 4:00 PM. Duration: about 1 hour from the base or 2 hours from Paracas with transfer. Shared departures need at least 4 passengers in total.",
+    "url_es": "https://solymarparacas.com/desierto-california-sandboard",
+    "url_en": "https://solymarparacas.com/en/desierto-california-sandboard"
   },
   {
     "slug": "ballestas-y-reserva-full-day",
@@ -215,6 +169,8 @@
     "price_val": "120",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Salida diaria a las 7:45 AM. Retorno aproximado a las 3:00 PM. Ideal si vienes desde Lima o vas hacia Ica.",
     "schedule_en": "* Daily departures at 7:45 AM. Return around 3:00 PM. Perfect for travelers coming from Lima or heading to Ica.",
@@ -258,6 +214,8 @@
         "min_charge_pax": 4
       }
     ],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Salidas a las 9:00 AM, 12:00 PM y 3:00 PM. Duración: 2 horas aprox. desde la base o 3 horas desde Paracas con traslado. El compartido sale con un mínimo de 4 pasajeros en total.",
     "schedule_en": "* Departures at 9:00 AM, 12:00 PM and 3:00 PM. Duration: about 2 hours from the base or 3 hours from Paracas with transfer. Shared departures need at least 4 passengers in total.",
@@ -265,33 +223,93 @@
     "url_en": "https://solymarparacas.com/en/oasis-costa-rica-paracas"
   },
   {
-    "slug": "oasis-moron",
+    "slug": "mini-buggies-paracas",
     "category": "desierto",
     "category_order": 1,
     "category_label_es": "Desierto",
     "category_label_en": "Desert",
-    "title_es": "Oasis Morón y valle de Pisco: tour vivencial",
-    "title_en": "Moron Oasis and Pisco Valley Tour",
-    "price": "S/ 250",
-    "price_val": "250",
+    "title_es": "Cuatrimotos y mini buggies en Paracas",
+    "title_en": "Paracas ATV & Mini Buggy Tour",
+    "price": "S/ 80",
+    "price_val": "80",
     "price_cur": "PEN",
     "price_options": [
       {
-        "label_es": "Desde Paracas, con traslado",
-        "label_en": "From Paracas, with transfer",
-        "price_val": "250"
+        "label_es": "Mini buggy (2 plazas)",
+        "label_en": "Mini buggy (2 seats)",
+        "price_val": "80",
+        "min_pax": 2
       },
       {
-        "label_es": "Desde la base (Km 234)",
-        "label_en": "From the base (Km 234)",
-        "price_val": "250"
+        "label_es": "Cuatrimoto (1 persona por moto)",
+        "label_en": "ATV (1 person per quad)",
+        "price_val": "120",
+        "no_kids": true
       }
     ],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
-    "schedule_es": "* Salida por la tarde, con hora confirmada según la puesta de sol. Duración: 4 horas aprox. desde Paracas o 3.5 horas desde la base.",
-    "schedule_en": "* Afternoon departure, with the time confirmed according to sunset. Duration: about 4 hours from Paracas or 3.5 hours from the base.",
-    "url_es": "https://solymarparacas.com/oasis-moron",
-    "url_en": "https://solymarparacas.com/en/oasis-moron"
+    "schedule_es": "* Salidas diarias programadas a las 9:00 AM, 11:30 AM, 2:00 PM y 4:00 PM. Duración: 2 horas aprox.",
+    "schedule_en": "* Daily departures at 9:00 AM, 11:30 AM, 2:00 PM, and 4:00 PM. Duration: approx. 2 hours.",
+    "url_es": "https://solymarparacas.com/mini-buggies-paracas",
+    "url_en": "https://solymarparacas.com/en/mini-buggies-paracas"
+  },
+  {
+    "slug": "buggies-sandboard-huacachina",
+    "category": "desierto",
+    "category_order": 1,
+    "category_label_es": "Desierto",
+    "category_label_en": "Desert",
+    "title_es": "Buggies y sandboard en Huacachina",
+    "title_en": "Huacachina Dune Buggy & Sandboarding Tour",
+    "price": "S/ 70",
+    "price_val": "70",
+    "price_cur": "PEN",
+    "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
+    "quote_only": false,
+    "schedule_es": "* Turnos recomendados a las 4:00 PM y 4:30 PM para disfrutar de la puesta del sol sin el calor sofocante del mediodía.",
+    "schedule_en": "* Best times are 4:00 PM and 4:30 PM to enjoy the sunset and avoid the intense midday heat.",
+    "url_es": "https://solymarparacas.com/buggies-sandboard-huacachina",
+    "url_en": "https://solymarparacas.com/en/buggies-sandboard-huacachina"
+  },
+  {
+    "slug": "sunset-desierto-paracas",
+    "category": "desierto",
+    "category_order": 1,
+    "category_label_es": "Desierto",
+    "category_label_en": "Desert",
+    "title_es": "Atardecer con brindis en las dunas de Paracas",
+    "title_en": "Sunset Toast on the Paracas Dunes",
+    "price": "S/ 249",
+    "price_val": "249",
+    "price_cur": "PEN",
+    "price_options": [
+      {
+        "label_es": "Solo el atardecer con brindis",
+        "label_en": "Sunset toast only",
+        "price_val": "249"
+      },
+      {
+        "label_es": "Dunas y sandboard + atardecer",
+        "label_en": "Dunes and sandboarding + sunset",
+        "price_val": "329"
+      },
+      {
+        "label_es": "Oasis Costa Rica + atardecer",
+        "label_en": "Costa Rica Oasis + sunset",
+        "price_val": "359"
+      }
+    ],
+    "min_charge_pax": null,
+    "group_price": null,
+    "quote_only": false,
+    "schedule_es": "* Todos los días con reserva previa. La hora de encuentro se confirma según la puesta de sol de tu fecha.",
+    "schedule_en": "* Every day with advance booking. The meeting time is confirmed according to sunset on your date.",
+    "url_es": "https://solymarparacas.com/sunset-desierto-paracas",
+    "url_en": "https://solymarparacas.com/en/sunset-desierto-paracas"
   },
   {
     "slug": "paracas-huacachina-full-day",
@@ -324,6 +342,8 @@
         }
       }
     ],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Salida diaria a las 7:45 AM desde el muelle de Paracas. Buggies a las 5:00 PM; el tour termina a las 6:00 PM en Huacachina. Retorno a Paracas no incluido: opcional por S/ 30 por persona.",
     "schedule_en": "* Daily departures at 7:45 AM. Dune buggies at 5:00 PM; the tour ends at 6:00 PM in Huacachina. Return to Paracas not included: optional for S/ 30 per person.",
@@ -331,83 +351,38 @@
     "url_en": "https://solymarparacas.com/en/paracas-huacachina-full-day"
   },
   {
-    "slug": "desierto-california-sandboard",
+    "slug": "oasis-moron",
     "category": "desierto",
     "category_order": 1,
     "category_label_es": "Desierto",
     "category_label_en": "Desert",
-    "title_es": "Sandboard y dunas en el Desierto California",
-    "title_en": "Sandboarding and Dunes in the California Desert",
-    "price": "S/ 79",
-    "price_val": "79",
+    "title_es": "Oasis Morón y valle de Pisco: tour vivencial",
+    "title_en": "Moron Oasis and Pisco Valley Tour",
+    "price": "S/ 250",
+    "price_val": "250",
     "price_cur": "PEN",
     "price_options": [
       {
-        "label_es": "Desde la base, compartido",
-        "label_en": "From the base, shared",
-        "price_val": "79",
-        "min_group": 4
+        "label_es": "Desde Paracas, con traslado",
+        "label_en": "From Paracas, with transfer",
+        "price_val": "250"
       },
       {
-        "label_es": "Desde Paracas, compartido",
-        "label_en": "From Paracas, shared",
-        "price_val": "89",
-        "min_group": 4
-      },
-      {
-        "label_es": "Desde la base, privado",
-        "label_en": "From the base, private",
-        "price_val": "99",
-        "min_charge_pax": 4
-      },
-      {
-        "label_es": "Desde Paracas, privado",
-        "label_en": "From Paracas, private",
-        "price_val": "109",
-        "min_charge_pax": 4
+        "label_es": "Desde la base (Km 234)",
+        "label_en": "From the base (Km 234)",
+        "price_val": "250"
       }
     ],
+    "min_charge_pax": null,
+    "group_price": {
+      "max": 3,
+      "price": 700
+    },
     "quote_only": false,
-    "schedule_es": "* Salidas a las 9:00 AM, 1:00 PM y 4:00 PM. Duración: 1 hora aprox. desde la base o 2 horas desde Paracas con traslado. El compartido sale con un mínimo de 4 pasajeros en total.",
-    "schedule_en": "* Departures at 9:00 AM, 1:00 PM and 4:00 PM. Duration: about 1 hour from the base or 2 hours from Paracas with transfer. Shared departures need at least 4 passengers in total.",
-    "url_es": "https://solymarparacas.com/desierto-california-sandboard",
-    "url_en": "https://solymarparacas.com/en/desierto-california-sandboard"
-  },
-  {
-    "slug": "reserva-nacional-paracas",
-    "category": "desierto",
-    "category_order": 1,
-    "category_label_es": "Desierto",
-    "category_label_en": "Desert",
-    "title_es": "Tour por la Reserva Nacional de Paracas",
-    "title_en": "Paracas National Reserve Tour",
-    "price": "S/ 50",
-    "price_val": "50",
-    "price_cur": "PEN",
-    "price_options": [],
-    "quote_only": false,
-    "schedule_es": "* Salida diaria a las 11:00 AM desde nuestra oficina o recojo en hotel. Duración: 3.5 horas aprox.",
-    "schedule_en": "* Daily departure at 11:00 AM from our office or hotel pick-up. Duration: approx. 3.5 hours.",
-    "url_es": "https://solymarparacas.com/reserva-nacional-paracas",
-    "url_en": "https://solymarparacas.com/en/reserva-nacional-paracas"
-  },
-  {
-    "slug": "trekking",
-    "category": "desierto",
-    "category_order": 1,
-    "category_label_es": "Desierto",
-    "category_label_en": "Desert",
-    "title_es": "Trekking en Paracas: Sombras Doradas al atardecer",
-    "title_en": "Paracas Sunset Hike: Golden Shadows Trek",
-    "price": "S/ 120",
-    "price_val": "120",
-    "price_cur": "PEN",
-    "price_options": [],
-    "quote_only": false,
-    "schedule_es": "* Salida diaria por la tarde a las 3:30 PM para coincidir con la puesta del sol. Duración: 3 horas aprox.",
-    "schedule_en": "* Daily departures in the afternoon at 3:30 PM. Duration: approx. 3 hours.",
-    "url_es": "https://solymarparacas.com/trekking",
-    "url_en": "https://solymarparacas.com/en/trekking"
+    "schedule_es": "* Salida por la tarde, con hora confirmada según la puesta de sol. Duración: 4 horas aprox. desde Paracas o 3.5 horas desde la base.",
+    "schedule_en": "* Afternoon departure, with the time confirmed according to sunset. Duration: about 4 hours from Paracas or 3.5 hours from the base.",
+    "url_es": "https://solymarparacas.com/oasis-moron",
+    "url_en": "https://solymarparacas.com/en/oasis-moron"
   },
   {
     "slug": "trekking-oasis-paracas",
@@ -421,11 +396,73 @@
     "price_val": "169",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": 4,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Salidas a las 8:30 AM y a las 2:30 PM (con atardecer). Duración: 4 horas aprox. en total, con el traslado desde Paracas.",
     "schedule_en": "* Departures at 8:30 AM and 2:30 PM (with sunset). Duration: about 4 hours in total, including the transfer from Paracas.",
     "url_es": "https://solymarparacas.com/trekking-oasis-paracas",
     "url_en": "https://solymarparacas.com/en/trekking-oasis-paracas"
+  },
+  {
+    "slug": "trekking",
+    "category": "desierto",
+    "category_order": 1,
+    "category_label_es": "Desierto",
+    "category_label_en": "Desert",
+    "title_es": "Trekking en Paracas: Sombras Doradas al atardecer",
+    "title_en": "Paracas Sunset Hike: Golden Shadows Trek",
+    "price": "S/ 120",
+    "price_val": "120",
+    "price_cur": "PEN",
+    "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
+    "quote_only": false,
+    "schedule_es": "* Salida diaria por la tarde a las 3:30 PM para coincidir con la puesta del sol. Duración: 3 horas aprox.",
+    "schedule_en": "* Daily departures in the afternoon at 3:30 PM. Duration: approx. 3 hours.",
+    "url_es": "https://solymarparacas.com/trekking",
+    "url_en": "https://solymarparacas.com/en/trekking"
+  },
+  {
+    "slug": "cena-desierto-paracas",
+    "category": "desierto",
+    "category_order": 1,
+    "category_label_es": "Desierto",
+    "category_label_en": "Desert",
+    "title_es": "Cena privada en el desierto de Paracas",
+    "title_en": "Private Desert Dinner in Paracas",
+    "price": "Cotizar",
+    "price_val": "0",
+    "price_cur": "PEN",
+    "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
+    "quote_only": true,
+    "schedule_es": "* Con reserva anticipada. Coordinamos la hora según tu evento y te enviamos una cotización cerrada por WhatsApp.",
+    "schedule_en": "* Advance booking required. We agree the time with you and send a fixed quote on WhatsApp.",
+    "url_es": "https://solymarparacas.com/cena-desierto-paracas",
+    "url_en": "https://solymarparacas.com/en/cena-desierto-paracas"
+  },
+  {
+    "slug": "buggies-sandboard-huacachina-desde-paracas",
+    "category": "desierto",
+    "category_order": 1,
+    "category_label_es": "Desierto",
+    "category_label_en": "Desert",
+    "title_es": "Buggies y Sandboard en Huacachina desde Paracas",
+    "title_en": "Huacachina Dune Buggy & Sandboarding from Paracas",
+    "price": "S/ 100",
+    "price_val": "100",
+    "price_cur": "PEN",
+    "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
+    "quote_only": false,
+    "schedule_es": "* Incluye traslado desde Paracas a Huacachina. Turnos recomendados a las 4:00 PM y 4:30 PM para disfrutar de la puesta del sol.",
+    "schedule_en": "* Includes transfer from Paracas to Huacachina. Best times are 4:00 PM and 4:30 PM to enjoy the sunset.",
+    "url_es": "https://solymarparacas.com/buggies-sandboard-huacachina",
+    "url_en": "https://solymarparacas.com/en/buggies-sandboard-huacachina"
   },
   {
     "slug": "parapente",
@@ -439,6 +476,8 @@
     "price_val": "320",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* El vuelo está sujeto a condiciones óptimas de viento. Típicamente se realiza entre las 10:00 AM y las 4:00 PM.",
     "schedule_en": "* Paragliding is highly dependent on wind conditions. Flight windows are usually between 10:00 AM and 4:00 PM.",
@@ -457,6 +496,8 @@
     "price_val": "100",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": 3,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Salidas diarias a las 10:30 AM desde Ica o Paracas. Duración: 4.5 horas aprox. Mínimo 3 pasajeros: si son menos, se paga la diferencia.",
     "schedule_en": "* Daily departures at 10:30 AM from Ica or Paracas. Duration: approx. 4.5 hours. 3-passenger minimum: smaller groups pay the difference.",
@@ -475,6 +516,8 @@
     "price_val": "80",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": false,
     "schedule_es": "* Salida diaria a las 9:00 AM desde tu hotel en Paracas o Pisco. Duración: 3.5 horas aprox.",
     "schedule_en": "* Daily departures at 9:00 AM from Paracas or Pisco hotels. Duration: approx. 3.5 hours.",
@@ -493,6 +536,8 @@
     "price_val": "0",
     "price_cur": "PEN",
     "price_options": [],
+    "min_charge_pax": null,
+    "group_price": null,
     "quote_only": true,
     "schedule_es": "* Servicio disponible todos los días con reserva anticipada. La tarifa es por vehículo: cotización cerrada por WhatsApp según ruta, fecha y tamaño del grupo.",
     "schedule_en": "* Available every day with advance booking. Rates are per vehicle: get a fixed quote via WhatsApp based on route, date, and group size.",

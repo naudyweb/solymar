@@ -462,14 +462,14 @@
       aspect-ratio: auto;
       height: var(--photo-wide-h);
     }
-    /* De la 11.ª en adelante son tarjetas de desierto: filtradas también van de a cuatro, si no queda una sola al final. */
+    /* Desierto filtrado: las tres primeras (hasta la 4.ª posición) en una fila y las otras cuatro en la siguiente; si no, queda una sola al final. */
     &:not([data-filtered]) > :nth-child(n + 7),
-    &[data-filtered="desierto"] > :nth-child(n + 11) {
+    &[data-filtered="desierto"] > :nth-child(n + 5) {
       grid-column: span 6;
     }
     @media (width >= 80rem) {
       &:not([data-filtered]) > :nth-child(n + 7),
-      &[data-filtered="desierto"] > :nth-child(n + 11) {
+      &[data-filtered="desierto"] > :nth-child(n + 5) {
         grid-column: span 3;
       }
     }
