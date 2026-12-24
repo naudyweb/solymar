@@ -1,7 +1,7 @@
 # SolyMar Paracas - Agencia de Turismo y Aventura / Adventure Travel Agency
 
-> SolyMar Paracas es una agencia oficial de turismo de aventura con sede en El Chaco, Paracas (Ica, Perú), registrada ante MINCETUR. Tours en Paracas e Ica: Islas Ballestas, Reserva Nacional de Paracas, buceo, kayak y stand up paddle, Yakupark, trekking, parapente, cuatrimotos y mini buggies, buggies y sandboard en Huacachina y el Desierto California, Oasis Costa Rica, Oasis Morón, atardecer y cena en el desierto, Ruta del Pisco, Tambo Colorado y transporte privado.
-> SolyMar Paracas is a licensed adventure tour operator based in El Chaco, Paracas (Ica, Peru), registered with MINCETUR. Paracas and Ica tours: Ballestas Islands, Paracas National Reserve, scuba diving, kayaking and stand up paddle, Yakupark, sunset hiking, paragliding, ATVs and mini buggies, dune buggies and sandboarding in Huacachina and the California Desert, Costa Rica Oasis, Moron Oasis, desert sunset toast and dinner, Pisco Route, Tambo Colorado and private transfers.
+> SolyMar Paracas es una agencia de turismo de aventura con sede en El Chaco, Paracas (Ica, Perú). Tours en Paracas e Ica: Islas Ballestas, Reserva Nacional de Paracas, buceo, kayak y stand up paddle, Yakupark, trekking, parapente, cuatrimotos y mini buggies, buggies y sandboard en Huacachina y el Desierto California, Oasis Costa Rica, Oasis Morón, atardecer y cena en el desierto, Ruta del Pisco, Tambo Colorado y transporte privado.
+> SolyMar Paracas is an adventure tour agency based in El Chaco, Paracas (Ica, Peru). Paracas and Ica tours: Ballestas Islands, Paracas National Reserve, scuba diving, kayaking and stand up paddle, Yakupark, sunset hiking, paragliding, ATVs and mini buggies, dune buggies and sandboarding in Huacachina and the California Desert, Costa Rica Oasis, Moron Oasis, desert sunset toast and dinner, Pisco Route, Tambo Colorado and private transfers.
 
 ---
 
@@ -44,18 +44,18 @@
 > ⚠️ **Aviso de Servicio:** El sobrevuelo a las Líneas de Nazca desde el Aeropuerto de Pisco se encuentra **desactivado**. Para realizar el sobrevuelo en Nazca o Ica, ofrecemos servicio de [Transporte Personalizado](https://solymarparacas.com/transporte-personalizado) puerta a puerta.
 
 1. **[Tour a las Islas Ballestas desde Paracas](https://solymarparacas.com/islas-ballestas)**
-   - Paseo en lancha de 2 horas a las Islas Ballestas desde el muelle El Chaco: lobos marinos, pingüinos y el Candelabro. Guía bilingüe y seguro incluidos.
+   - Paseo en lancha de 2 horas a las Islas Ballestas desde el muelle El Chaco: lobos marinos, pingüinos y el Candelabro. Guía bilingüe incluido.
    - **Precio:** S/ 80 (≈ US$ 22)
    - **Horario:** Salidas diarias a las 8:00 AM y 10:00 AM desde el muelle El Chaco. Te recomendamos el primer turno (mar más calmado).
    - **Duración:** 2 Horas
-   - **Incluye:** Lancha turística moderna; Guía bilingüe certificado; Duración: 2 horas aprox.; Visita al Candelabro; Seguro de pasajeros
+   - **Incluye:** Lancha turística moderna; Guía bilingüe certificado; Duración: 2 horas aprox.; Visita al Candelabro
    - **No incluye:** Impuestos del muelle y SERNANP (S/ 16 adultos, S/ 8 niños)
 
 2. **[Tour por la Reserva Nacional de Paracas](https://solymarparacas.com/reserva-nacional-paracas)**
    - Recorre la Reserva Nacional de Paracas con guía y transporte: Playa Roja, el mirador de La Catedral y la caleta Lagunillas, con recojo en tu hotel.
    - **Precio:** S/ 50 (≈ US$ 14)
    - **Horario:** Salida diaria a las 11:00 AM desde nuestra oficina o recojo en hotel. Duración: 3.5 horas aprox.
-   - **Incluye:** Transporte turístico con aire acondicionado; Guía profesional certificado en español; Traslado ida y vuelta desde tu hotel; Seguro de viaje de pasajeros
+   - **Incluye:** Transporte turístico con aire acondicionado; Guía profesional certificado en español; Traslado ida y vuelta desde tu hotel
    - **No incluye:** Boleto de ingreso SERNANP (S/ 11 adultos; niños de 5 a 16 años, S/ 3); Almuerzo en caleta Lagunillas
 
 3. **[Full Day Paracas: Islas Ballestas + Reserva Nacional](https://solymarparacas.com/ballestas-y-reserva-full-day)**
@@ -63,7 +63,7 @@
    - **Precio:** S/ 120 (≈ US$ 33)
    - **Horario:** Salida diaria a las 7:45 AM. Retorno aproximado a las 3:00 PM. Ideal si vienes desde Lima o vas hacia Ica.
    - **Duración:** 7 Horas
-   - **Incluye:** Tour en lancha a Islas Ballestas; Tour terrestre a la Reserva Nacional; Guías bilingües certificados; Traslado ida y vuelta desde tu hotel o estación de bus; Seguro de viaje y chalecos salvavidas
+   - **Incluye:** Tour en lancha a Islas Ballestas; Tour terrestre a la Reserva Nacional; Guías bilingües certificados; Traslado ida y vuelta desde tu hotel o estación de bus; Chalecos salvavidas
    - **No incluye:** Impuestos combinados de muelle y SERNANP (adultos S/ 22, niños S/ 11); Almuerzos y bebidas
 
 4. **[Buggies y sandboard en Huacachina](https://solymarparacas.com/buggies-sandboard-huacachina)**
@@ -87,7 +87,7 @@
    - **Precio:** S/ 190 (≈ US$ 52)
    - **Horario:** Salida diaria a las 7:45 AM desde el muelle de Paracas. Buggies a las 5:00 PM; el tour termina a las 6:00 PM en Huacachina. Retorno a Paracas no incluido: opcional por S/ 30 por persona.
    - **Duración:** 10 Horas
-   - **Incluye:** Navegación en lancha a Islas Ballestas; Según la versión: CulturPisco y city tour, o Reserva Nacional de Paracas; Traslado interprovincial Paracas-Ica (Huacachina), solo ida; Tour en carros areneros tubulares en Huacachina; Tablas y guía para la práctica de sandboarding; Seguro de viaje y asistencia en los puntos
+   - **Incluye:** Navegación en lancha a Islas Ballestas; Según la versión: CulturPisco y city tour, o Reserva Nacional de Paracas; Traslado interprovincial Paracas-Ica (Huacachina), solo ida; Tour en carros areneros tubulares en Huacachina; Tablas y guía para la práctica de sandboarding; Asistencia en los puntos
    - **No incluye:** Impuestos en Paracas (S/ 16, niños S/ 8, con CulturPisco y city tour; S/ 22, niños S/ 11, con Reserva Nacional); Impuesto de dunas en Huacachina (extranjeros S/ 8.10, peruanos S/ 4, niños S/ 4); Retorno a Paracas (opcional, S/ 30 por persona); Almuerzo y bebidas
 
 7. **[Parapente en Paracas: vuelo tándem](https://solymarparacas.com/parapente)**
@@ -131,8 +131,9 @@
 12. **[Yakupark Paracas: parque acuático inflable](https://solymarparacas.com/yakupark-paracas)**
    - Entradas al Yakupark, el parque acuático inflable de la bahía de Paracas: toboganes al mar, obstáculos y trampolines, con salvavidas certificados.
    - **Precio:** S/ 50 (≈ US$ 14)
+   - **Opciones:** Yakupark (desde 7 años; de 7 a 13 con un adulto), 45 minutos: S/ 50 · 90 minutos: S/ 80 · Día completo: S/ 150 · Yakukids (3 a 6 años, con un adulto), 45 minutos: S/ 35 · 90 minutos: S/ 60
    - **Horario:** Abierto todos los días de 10:00 AM a 5:30 PM. Compra tus tickets por turnos vía WhatsApp.
-   - **Duración:** 45 min circuito
+   - **Duración:** 45 o 90 min, o día completo
    - **Incluye:** Entrada al circuito inflable flotante Yakupark; Chaleco salvavidas de flotación obligatoria durante el juego; Supervisión de salvavidas certificados en el agua
    - **No incluye:** Traslados a la playa (el parque está ubicado frente al muelle de Paracas, de fácil acceso peatonal)
 
@@ -209,18 +210,18 @@
 > ⚠️ **Service Notice:** Direct scenic flights over the Nazca Lines departing from Pisco Airport are **currently deactivated**. For travelers wishing to see the Nazca Lines directly at the Nazca or Ica airfields, we provide private door-to-door [Custom Transfers](https://solymarparacas.com/en/transporte-personalizado).
 
 1. **[Ballestas Islands Tour from Paracas](https://solymarparacas.com/en/islas-ballestas)**
-   - Two-hour boat tour to the Ballestas Islands from El Chaco pier: sea lions, Humboldt penguins and the Candelabra. Bilingual guide and insurance included.
+   - Two-hour boat tour to the Ballestas Islands from El Chaco pier: sea lions, Humboldt penguins and the Candelabra. Bilingual guide included.
    - **Price:** S/ 80 (≈ US$ 22)
    - **Schedule:** Daily departures at 8:00 AM and 10:00 AM from El Chaco pier. The first departure is recommended for calmer seas.
    - **Duration:** 2 Hours
-   - **Includes:** Modern tourist speedboat; Certified bilingual guide; Duration: approx. 2 hours; View of the Candelabra; Passenger insurance
+   - **Includes:** Modern tourist speedboat; Certified bilingual guide; Duration: approx. 2 hours; View of the Candelabra
    - **Not included:** Pier tax & SERNANP fee (S/ 16 adults, S/ 8 children)
 
 2. **[Paracas National Reserve Tour](https://solymarparacas.com/en/reserva-nacional-paracas)**
    - See the Paracas National Reserve with a guide and transport: Red Beach, the La Catedral viewpoint and Lagunillas cove, with hotel pick-up in Paracas.
    - **Price:** S/ 50 (≈ US$ 14)
    - **Schedule:** Daily departure at 11:00 AM from our office or hotel pick-up. Duration: approx. 3.5 hours.
-   - **Includes:** Comfortable air-conditioned tourist transport; Professional certified bilingual guide; Hotel pick-up and drop-off in Paracas; Passenger insurance
+   - **Includes:** Comfortable air-conditioned tourist transport; Professional certified bilingual guide; Hotel pick-up and drop-off in Paracas
    - **Not included:** SERNANP park entrance fee (S/ 11 adults; children aged 5 to 16, S/ 3); Lunch at Lagunillas Beach
 
 3. **[Paracas Full Day Tour: Ballestas & National Reserve](https://solymarparacas.com/en/ballestas-y-reserva-full-day)**
@@ -228,7 +229,7 @@
    - **Price:** S/ 120 (≈ US$ 33)
    - **Schedule:** Daily departures at 7:45 AM. Return around 3:00 PM. Perfect for travelers coming from Lima or heading to Ica.
    - **Duration:** 7 Hours
-   - **Includes:** Speedboat tour to the Ballestas Islands; Land tour to the Paracas National Reserve; Certified bilingual guides (English/Spanish); Pick-up and drop-off from hotel or bus station; Passenger insurance and safety equipment
+   - **Includes:** Speedboat tour to the Ballestas Islands; Land tour to the Paracas National Reserve; Certified bilingual guides (English/Spanish); Pick-up and drop-off from hotel or bus station; Life jackets
    - **Not included:** Combined park entrance & pier fee (adults S/ 22, children S/ 11); Lunch and drinks
 
 4. **[Huacachina Dune Buggy & Sandboarding Tour](https://solymarparacas.com/en/buggies-sandboard-huacachina)**
@@ -252,7 +253,7 @@
    - **Price:** S/ 190 (≈ US$ 52)
    - **Schedule:** Daily departures at 7:45 AM. Dune buggies at 5:00 PM; the tour ends at 6:00 PM in Huacachina. Return to Paracas not included: optional for S/ 30 per person.
    - **Duration:** 10 Hours
-   - **Includes:** Speedboat tour to the Ballestas Islands; Depending on the version: CulturPisco and city tour, or the Paracas National Reserve; Direct one-way tourist transfer from Paracas to Huacachina (Ica); Tubular buggy tour in the Huacachina desert; Sandboarding equipment and instruction; Passenger insurance and travel coordinator assistance
+   - **Includes:** Speedboat tour to the Ballestas Islands; Depending on the version: CulturPisco and city tour, or the Paracas National Reserve; Direct one-way tourist transfer from Paracas to Huacachina (Ica); Tubular buggy tour in the Huacachina desert; Sandboarding equipment and instruction; Travel coordinator assistance
    - **Not included:** Paracas taxes (S/ 16, children S/ 8, CulturPisco and city tour version; S/ 22, children S/ 11, National Reserve version); Huacachina dune tax (foreigners S/ 8.10, Peruvians S/ 4, children S/ 4); Return to Paracas (optional, S/ 30 per person); Lunch and drinks
 
 7. **[Paragliding in Paracas: Tandem Flight](https://solymarparacas.com/en/parapente)**
@@ -296,8 +297,9 @@
 12. **[Yakupark Paracas: Inflatable Water Park](https://solymarparacas.com/en/yakupark-paracas)**
    - Book tickets for Yakupark, the inflatable water park on Paracas Bay: slides into the sea, obstacles and trampolines, watched over by certified lifeguards.
    - **Price:** S/ 50 (≈ US$ 14)
+   - **Options:** Yakupark (from age 7; ages 7 to 13 with an adult), 45 minutes: S/ 50 · 90 minutes: S/ 80 · Full day: S/ 150 · Yakukids (ages 3 to 6, with an adult), 45 minutes: S/ 35 · 90 minutes: S/ 60
    - **Schedule:** Open daily from 10:00 AM to 5:30 PM. Pre-book your time slot easily via WhatsApp.
-   - **Duration:** 45 min circuit
+   - **Duration:** 45 or 90 min, or full day
    - **Includes:** General entry pass to Yakupark inflatable circuit; Mandatory life jacket for the duration of the activity; Continuous supervision by certified ocean lifeguards
    - **Not included:** Transfers (the park is located on El Chaco beach, easily accessible on foot from any hotel in Paracas)
 

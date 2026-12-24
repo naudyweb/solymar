@@ -16,13 +16,13 @@ LISTAS = all(EMPRESA.values())
 def dato(key, lang):
     falta = {"es": "pendiente", "en": "pending"}[lang]
     nombre = {"razon_social": ("razón social", "legal name"), "ruc": ("RUC", "tax ID"),
-              "direccion": ("dirección fiscal", "registered address"), "correo": ("correo", "email")}[key]
+              "direccion": ("dirección", "address"), "correo": ("correo", "email")}[key]
     return EMPRESA[key] or f"<mark>[{falta}: {nombre[lang == 'en']}]</mark>"
 
 
 def empresa(lang):
     es = lang == "es"
-    return (f"SolyMar Paracas, {'nombre comercial de' if es else 'trading name of'} {dato('razon_social', lang)}, "
+    return (f"SolyMar Paracas, {'a cargo de' if es else 'run by'} {dato('razon_social', lang)}, "
             f"RUC {dato('ruc', lang)}, {dato('direccion', lang)}. "
             f"{'Teléfono' if es else 'Phone'}: +51 961 542 547. {'Correo' if es else 'Email'}: {dato('correo', lang)}.")
 

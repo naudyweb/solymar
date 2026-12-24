@@ -98,6 +98,54 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://solymarparacas.com/terminos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/terminos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/terminos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/terminos"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/terminos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/terminos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/terminos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/terminos"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/reembolsos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/reembolsos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/reembolsos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/reembolsos"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/reembolsos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/reembolsos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/reembolsos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/reembolsos"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/privacidad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/privacidad"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://solymarparacas.com/en/privacidad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solymarparacas.com/privacidad"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://solymarparacas.com/cookies</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://solymarparacas.com/cookies"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://solymarparacas.com/en/cookies"/>

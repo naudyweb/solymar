@@ -176,6 +176,13 @@ test('desierto: el privado cobra mínimo 4 y Oasis Morón cobra por grupo hasta 
   assert.ok(!message('cena-desierto-paracas', { pax: 8 }).includes('💰'));
 });
 
+test('Yakukids cobra solo a los niños; Yakupark, a todos', () => {
+  const kids = message('yakupark-paracas', { option: 3, pax: 3, kids: 2 });
+  assert.ok(kids.includes('   • Niños (3 a 13 años): 2') && kids.includes('S/ 70 (≈ US$ 20)\n   • se cobra solo a los niños'), kids);
+  const park = message('yakupark-paracas', { option: 1, pax: 3, kids: 1 }, 'en');
+  assert.ok(park.includes('S/ 240 (≈ US$ 67)') && !park.includes('only children'), park);
+});
+
 test('la portada precarga fecha y pasajeros solo si son válidos', () => {
   const at = (search) => prefill(search, '2027-01-15');
   assert.deepEqual(at('?fecha=2027-01-15&pax=4'), { date: '2027-01-15', pax: '4' });

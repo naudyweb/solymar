@@ -97,9 +97,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const langPath = isEn ? "en/" : "";
     const basePath = `${isEn ? (isBlog ? "../../" : "../") : (isBlog ? "../" : "")}${langPath}`;
     // Activar cuando reservas/empresa.json esté completo y el libro publicado.
-    const LIBRO_ACTIVO = false;
+    const LIBRO_ACTIVO = true;
     // true cuando reservas/empresa.json esté completo y existan terminos, reembolsos y privacidad (hay una prueba).
-    const LEGAL_LISTO = false;
+    const LEGAL_LISTO = true;
 
     // Generar Footer
     const footerContainer = document.querySelector('.footer');

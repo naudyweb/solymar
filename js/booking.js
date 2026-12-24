@@ -10,14 +10,14 @@
     es: {
       hi: '¡Hola SolyMar! Quiero hacer una reserva.', option: 'Opción', name: 'Nombre', date: 'Fecha', pax: 'Pasajeros',
       adults: 'Adultos', kids: 'Niños', kidsAge: 'Niños (5 a 16)',
-      minimum: (n) => `se cobra el mínimo de ${n} pasajeros`, minGroup: (n) => `la salida compartida se confirma con ${n} pasajeros en total`, group: (n) => `tarifa por grupo de 1 a ${n} pasajeros`, back: 'Retorno a Paracas', total: 'Total del tour', taxes: 'Impuestos (se pagan aparte)', taxTotal: 'Total impuestos', dunes: 'dunas', or: 'o', plusDunes: 'dunas de adultos',
+      minimum: (n) => `se cobra el mínimo de ${n} pasajeros`, minGroup: (n) => `la salida compartida se confirma con ${n} pasajeros en total`, group: (n) => `tarifa por grupo de 1 a ${n} pasajeros`, kidsOnly: 'se cobra solo a los niños', back: 'Retorno a Paracas', total: 'Total del tour', taxes: 'Impuestos (se pagan aparte)', taxTotal: 'Total impuestos', dunes: 'dunas', or: 'o', plusDunes: 'dunas de adultos',
       tbc: 'a confirmar', bye: '¿Me confirman la disponibilidad? ¡Gracias!',
       days: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
     },
     en: {
       hi: 'Hi SolyMar! I would like to make a booking.', option: 'Option', name: 'Name', date: 'Date', pax: 'Passengers',
       adults: 'Adults', kids: 'Children', kidsAge: 'Children (5 to 16)',
-      minimum: (n) => `${n}-passenger minimum charged`, minGroup: (n) => `shared departure confirmed with ${n} passengers in total`, group: (n) => `flat rate for groups of 1 to ${n}`, back: 'Return to Paracas', total: 'Tour total', taxes: 'Taxes (paid separately)', taxTotal: 'Total taxes', dunes: 'dunes', or: 'or', plusDunes: 'adult dune fee',
+      minimum: (n) => `${n}-passenger minimum charged`, minGroup: (n) => `shared departure confirmed with ${n} passengers in total`, group: (n) => `flat rate for groups of 1 to ${n}`, kidsOnly: 'only children are charged', back: 'Return to Paracas', total: 'Tour total', taxes: 'Taxes (paid separately)', taxTotal: 'Total taxes', dunes: 'dunes', or: 'or', plusDunes: 'adult dune fee',
       tbc: 'to be confirmed', bye: 'Could you confirm availability? Thank you!',
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
     }
@@ -43,11 +43,12 @@
     ].filter((g) => g.count > 0);
     const back = s.back && b.returnPrice ? b.returnPrice * s.pax : 0;
     // Con menos pasajeros que el mínimo cobrable, el grupo paga la diferencia.
-    const billed = Math.max(s.pax, (option && option.minCharge) || b.minCharge || 1);
+    const billed = option && option.kidsOnly ? kids : Math.max(s.pax, (option && option.minCharge) || b.minCharge || 1);
     // Los grupos chicos pueden tener un precio cerrado por todo el grupo.
     const group = b.group && s.pax <= b.group.max ? b.group : null;
     let minimum = null;
     if (group) minimum = t.group(group.max);
+    else if (option && option.kidsOnly) minimum = t.kidsOnly;
     else if (billed > s.pax) minimum = t.minimum(billed);
     else if (option && option.minGroup > s.pax) minimum = t.minGroup(option.minGroup);
     let total = null;
@@ -100,7 +101,7 @@
     const out = [`👋 ${t.hi}`, '', `${EMOJI[b.category]} *${b.title}*`];
     if (q.option) out.push(`🔀 *${t.option}:* ${q.option.label}`);
     out.push('', `👤 *${t.name}:* ${s.first.trim()} ${s.last.trim()}`, `📅 *${t.date}:* ${day} ${d}/${m}/${y}`, `👥 *${t.pax}:* ${s.pax}`);
-    if (q.kids) q.groups.forEach((g) => out.push(bullet(`${g.kids ? t.kidsAge : g.label}: ${g.count}`)));
+    if (q.kids) q.groups.forEach((g) => out.push(bullet(`${g.kids ? b.kidsLabel || t.kidsAge : g.label}: ${g.count}`)));
     if (q.total) out.push('');
     if (q.back) out.push(`🚌 *${t.back}:* ${q.back}`);
     if (q.total) out.push(`💰 *${t.total}:* ${q.total}`);
@@ -143,9 +144,10 @@
   const summary = form.querySelector('[data-summary]');
 
   const option = () => (f.option ? Number(f.option.value) : 0);
+  const kidsOnly = () => Boolean(b.options[option()] && b.options[option()].kidsOnly);
   const limits = {
     adults: () => [minAdults(b, option(), kidsCount()), Infinity],
-    kids: () => [0, Infinity]
+    kids: () => [kidsOnly() ? 1 : 0, Infinity]
   };
   const kidsCount = () => (f.hasKids.checked ? count('kids') : 0);
   // Lo que se está escribiendo puede estar vacío o fuera de rango: se calcula con el valor ya acotado.
@@ -166,7 +168,8 @@
     f.date.min = isoDay(new Date());
     const noKids = Boolean(b.options[option()] && b.options[option()].noKids);
     if (noKids) f.hasKids.checked = false;
-    f.hasKids.closest('label').hidden = noKids;
+    if (kidsOnly()) f.hasKids.checked = true;
+    f.hasKids.closest('label').hidden = noKids || kidsOnly();
     form.querySelector('[data-kids]').hidden = !f.hasKids.checked;
 
     ['adults', 'kids'].forEach((name) => {

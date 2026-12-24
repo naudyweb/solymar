@@ -15,7 +15,7 @@ tours = {
         "category": "mar",
         "es": {
             "title": "Tour Islas Ballestas: precio y horarios | SolyMar",
-            "desc": "Paseo en lancha de 2 horas a las Islas Ballestas desde el muelle El Chaco: lobos marinos, pingüinos y el Candelabro. Guía bilingüe y seguro incluidos.",
+            "desc": "Paseo en lancha de 2 horas a las Islas Ballestas desde el muelle El Chaco: lobos marinos, pingüinos y el Candelabro. Guía bilingüe incluido.",
             "h1": "Tour a las Islas Ballestas desde Paracas",
             "keywords": "tour islas ballestas, islas ballestas precio, islas ballestas cuanto cuesta, tour ballestas paracas, islas ballestas horarios, galapagos peruanas, paseo en lancha paracas, que ver en islas ballestas",
             "subtitle": "Navega por las \"Galápagos peruanas\" y observa lobos marinos, pingüinos de Humboldt y miles de aves a pocos metros de tu lancha.",
@@ -29,12 +29,12 @@ tours = {
                 {"icon": "flutter_dash", "title": "Aves Guaneras", "desc": "Miles de piqueros, guanayes, pelícanos y zarcillos cubriendo los cielos."},
                 {"icon": "water", "title": "Delfines en Ruta", "desc": "Con frecuencia, grupos de delfines acompañan la embarcación en el trayecto."}
             ],
-            "included": ["Lancha turística moderna", "Guía bilingüe certificado", "Duración: 2 horas aprox.", "Visita al Candelabro", "Seguro de pasajeros"],
+            "included": ["Lancha turística moderna", "Guía bilingüe certificado", "Duración: 2 horas aprox.", "Visita al Candelabro"],
             "excluded": ["Impuestos del muelle y SERNANP (S/ 16 adultos, S/ 8 niños)"],
             "schedule_label": "* Salidas diarias a las 8:00 AM y 10:00 AM desde el muelle El Chaco. Te recomendamos el primer turno (mar más calmado).",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el tour a las Islas Ballestas?", "a": "Nuestro tour cuesta S/ 80 por persona e incluye lancha moderna, guía certificado y seguro. Aparte se pagan en el muelle los impuestos (tasa SERNANP + embarque): S/ 16 los adultos y S/ 8 los niños de 5 a 16 años. A diferencia de los precios \"gancho\" que verás en internet, nosotros te informamos el costo total real antes de reservar: sin sorpresas ni cobros ocultos."},
+                {"q": "¿Cuánto cuesta el tour a las Islas Ballestas?", "a": "Nuestro tour cuesta S/ 80 por persona e incluye lancha moderna y guía certificado. Aparte se pagan en el muelle los impuestos (tasa SERNANP + embarque): S/ 16 los adultos y S/ 8 los niños de 5 a 16 años. A diferencia de los precios \"gancho\" que verás en internet, nosotros te informamos el costo total real antes de reservar: sin sorpresas ni cobros ocultos."},
                 {"q": "¿Cuál es el mejor horario para ir a las Islas Ballestas?", "a": "El primer turno de las 8:00 AM es el más recomendado: el mar está más calmado, hay mejor visibilidad y la fauna está más activa. El turno de las 10:00 AM también es bueno, aunque suele haber algo más de viento y oleaje."},
                 {"q": "¿Se puede bajar a las islas o nadar?", "a": "No, las Islas Ballestas son un área natural protegida. El recorrido es 100% en lancha y no se permite el desembarco ni nadar, para proteger a los lobos marinos y pingüinos."},
                 {"q": "¿Es apto para niños, adultos mayores o embarazadas?", "a": "Sí, es un paseo muy seguro que no requiere esfuerzo físico: todos los pasajeros viajan sentados y con chaleco salvavidas obligatorio. Niños desde los 2 años, adultos mayores y gestantes (con embarazo sin complicaciones) lo disfrutan sin problema."},
@@ -45,7 +45,7 @@ tours = {
         },
         "en": {
             "title": "Ballestas Islands Tour: Price & Departure Times | SolyMar",
-            "desc": "Two-hour boat tour to the Ballestas Islands from El Chaco pier: sea lions, Humboldt penguins and the Candelabra. Bilingual guide and insurance included.",
+            "desc": "Two-hour boat tour to the Ballestas Islands from El Chaco pier: sea lions, Humboldt penguins and the Candelabra. Bilingual guide included.",
             "h1": "Ballestas Islands Tour from Paracas",
             "keywords": "ballestas islands tour, ballestas islands price, ballestas islands tour cost, ballestas islands paracas, ballestas islands schedule, peruvian galapagos, boat tour paracas, what to see ballestas islands",
             "subtitle": "Cruise the \"Peruvian Galapagos\" and watch sea lions, Humboldt penguins and thousands of seabirds just meters from your boat.",
@@ -59,12 +59,12 @@ tours = {
                 {"icon": "flutter_dash", "title": "Guano Birds", "desc": "Thousands of boobies, cormorants, pelicans, and terns soaring in the skies."},
                 {"icon": "water", "title": "Dolphin Spotting", "desc": "Frequently, groups of playful dolphins accompany our speedboats along the way."}
             ],
-            "included": ["Modern tourist speedboat", "Certified bilingual guide", "Duration: approx. 2 hours", "View of the Candelabra", "Passenger insurance"],
+            "included": ["Modern tourist speedboat", "Certified bilingual guide", "Duration: approx. 2 hours", "View of the Candelabra"],
             "excluded": ["Pier tax & SERNANP fee (S/ 16 adults, S/ 8 children)"],
             "schedule_label": "* Daily departures at 8:00 AM and 10:00 AM from El Chaco pier. The first departure is recommended for calmer seas.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Ballestas Islands tour cost?", "a": "Our tour costs S/ 80 per person and includes a modern speedboat, certified guide, and insurance. Pier taxes (SERNANP + boarding fee) are paid separately: S/ 16 for adults and S/ 8 for children aged 5 to 16. Unlike the \"teaser\" prices you may see online, we tell you the real total cost before you book: no surprises, no hidden fees."},
+                {"q": "How much does the Ballestas Islands tour cost?", "a": "Our tour costs S/ 80 per person and includes a modern speedboat and certified guide. Pier taxes (SERNANP + boarding fee) are paid separately: S/ 16 for adults and S/ 8 for children aged 5 to 16. Unlike the \"teaser\" prices you may see online, we tell you the real total cost before you book: no surprises, no hidden fees."},
                 {"q": "What is the best departure time for the Ballestas Islands?", "a": "The 8:00 AM departure is the best one: the sea is calmer, visibility is better, and wildlife is most active. The 10:00 AM departure is also good, though wind and swell tend to pick up later in the morning."},
                 {"q": "Can we walk on the islands or swim?", "a": "No, the Ballestas Islands are a protected reserve. The tour is 100% boat-based; stepping onto the islands or swimming is strictly prohibited to protect the sea lion and penguin colonies."},
                 {"q": "Is it suitable for children, seniors, or pregnant travelers?", "a": "Yes, it is a very safe, zero-effort ride. All passengers remain seated wearing mandatory life jackets. Children from age 2, seniors, and pregnant travelers (with uncomplicated pregnancies) enjoy it without any issue."},
@@ -97,7 +97,7 @@ tours = {
                 {"icon": "restaurant", "title": "Playa Lagunillas", "desc": "Caleta de pescadores donde realizamos una parada para disfrutar de gastronomía local de pescados y mariscos."},
                 {"icon": "visibility", "title": "Mirador de la Península", "desc": "Una vista panorámica inigualable del contraste entre el desierto y el Océano Pacífico."}
             ],
-            "included": ["Transporte turístico con aire acondicionado", "Guía profesional certificado en español", "Traslado ida y vuelta desde tu hotel", "Seguro de viaje de pasajeros"],
+            "included": ["Transporte turístico con aire acondicionado", "Guía profesional certificado en español", "Traslado ida y vuelta desde tu hotel"],
             "excluded": ["Boleto de ingreso SERNANP (S/ 11 adultos; niños de 5 a 16 años, S/ 3)", "Almuerzo en caleta Lagunillas"],
             "schedule_label": "* Salida diaria a las 11:00 AM desde nuestra oficina o recojo en hotel. Duración: 3.5 horas aprox.",
             "faq_title": "Preguntas Frecuentes",
@@ -126,7 +126,7 @@ tours = {
                 {"icon": "restaurant", "title": "Lagunillas Beach", "desc": "A charming fishing cove where we stop for a fresh seafood lunch by the ocean."},
                 {"icon": "visibility", "title": "Desert Viewpoints", "desc": "Panoramas showing the stark contrast between dry yellow dunes and deep blue waters."}
             ],
-            "included": ["Comfortable air-conditioned tourist transport", "Professional certified bilingual guide", "Hotel pick-up and drop-off in Paracas", "Passenger insurance"],
+            "included": ["Comfortable air-conditioned tourist transport", "Professional certified bilingual guide", "Hotel pick-up and drop-off in Paracas"],
             "excluded": ["SERNANP park entrance fee (S/ 11 adults; children aged 5 to 16, S/ 3)", "Lunch at Lagunillas Beach"],
             "schedule_label": "* Daily departure at 11:00 AM from our office or hotel pick-up. Duration: approx. 3.5 hours.",
             "faq_title": "Frequently Asked Questions",
@@ -163,7 +163,7 @@ tours = {
                 {"icon": "directions_bus", "title": "10:45 AM - Tour Reserva", "desc": "Inicio del tour terrestre hacia Playa Roja, miradores de la Catedral, y desierto costero."},
                 {"icon": "restaurant", "title": "1:30 PM - Almuerzo y Retorno", "desc": "Tiempo libre para almorzar en Lagunillas antes de retornar a Paracas cerca de las 3:00 PM."}
             ],
-            "included": ["Tour en lancha a Islas Ballestas", "Tour terrestre a la Reserva Nacional", "Guías bilingües certificados", "Traslado ida y vuelta desde tu hotel o estación de bus", "Seguro de viaje y chalecos salvavidas"],
+            "included": ["Tour en lancha a Islas Ballestas", "Tour terrestre a la Reserva Nacional", "Guías bilingües certificados", "Traslado ida y vuelta desde tu hotel o estación de bus", "Chalecos salvavidas"],
             "excluded": ["Impuestos combinados de muelle y SERNANP (adultos S/ 22, niños S/ 11)", "Almuerzos y bebidas"],
             "schedule_label": "* Salida diaria a las 7:45 AM. Retorno aproximado a las 3:00 PM. Ideal si vienes desde Lima o vas hacia Ica.",
             "faq_title": "Preguntas Frecuentes",
@@ -192,7 +192,7 @@ tours = {
                 {"icon": "directions_bus", "title": "10:45 AM - Reserve Tour", "desc": "Start of the coastal land tour towards Red Beach, Cathedral viewpoint, and dunes."},
                 {"icon": "restaurant", "title": "1:30 PM - Lunch & Return", "desc": "Free time to lunch at Lagunillas fishermen cove, returning to Paracas town at around 3:00 PM."}
             ],
-            "included": ["Speedboat tour to the Ballestas Islands", "Land tour to the Paracas National Reserve", "Certified bilingual guides (English/Spanish)", "Pick-up and drop-off from hotel or bus station", "Passenger insurance and safety equipment"],
+            "included": ["Speedboat tour to the Ballestas Islands", "Land tour to the Paracas National Reserve", "Certified bilingual guides (English/Spanish)", "Pick-up and drop-off from hotel or bus station", "Life jackets"],
             "excluded": ["Combined park entrance & pier fee (adults S/ 22, children S/ 11)", "Lunch and drinks"],
             "schedule_label": "* Daily departures at 7:45 AM. Return around 3:00 PM. Perfect for travelers coming from Lima or heading to Ica.",
             "faq_title": "Frequently Asked Questions",
@@ -221,7 +221,7 @@ tours = {
             "subtitle": "Sube y baja las dunas de Ica en un buggy tubular, deslízate en tabla y termina viendo el atardecer sobre el desierto.",
             "intro": "El <strong>Oasis de Huacachina</strong>, a 5 minutos de Ica, es el único oasis natural de Sudamérica: una laguna rodeada de palmeras en medio de dunas gigantes de arena fina. El tour en buggies y sandboard es su experiencia imperdible.",
             "intro_p2": "Nuestros <strong>buggies tubulares con jaula antivuelco y arneses</strong> te llevan en una montaña rusa por el desierto, conducidos por choferes autorizados que conocen cada duna. En las cumbres más altas paramos para que practiques <strong>sandboard</strong> con tabla y cera incluidas.",
-            "intro_p3": "La jornada termina en un mirador natural del desierto, justo a tiempo para uno de los atardeceres más dorados del Perú. Importante: trabaja siempre con operadores formales y asegurados, como exige la autoridad regional. ¿Sales desde Paracas? Mira el tour de <a href='paracas-huacachina-full-day' class='link'>Paracas y Huacachina en un día</a>, con el traslado incluido.",
+            "intro_p3": "La jornada termina en un mirador natural del desierto, justo a tiempo para uno de los atardeceres más dorados del Perú. Importante: trabaja siempre con operadores formales, como exige la autoridad regional. ¿Sales desde Paracas? Mira el tour de <a href='paracas-huacachina-full-day' class='link'>Paracas y Huacachina en un día</a>, con el traslado incluido.",
             "why_title": "¿Cómo es el tour en buggies por Huacachina?",
             "why_items": [
                 {"icon": "toys", "title": "Buggies Tubulares", "desc": "Vehículos areneros diseñados para subir y bajar dunas empinadas a alta velocidad con total seguridad."},
@@ -235,7 +235,7 @@ tours = {
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
                 {"q": "¿Cuánto cuesta el tour en buggies y sandboard en Huacachina?", "a": "Nuestro tour cuesta S/ 70 por persona e incluye el recorrido en buggy tubular, tablas de sandboard con cera y chofer profesional. Aparte se paga el impuesto de dunas: S/ 8.10 extranjeros, S/ 4 peruanos y S/ 4 niños de cualquier nacionalidad. Te confirmamos el costo total antes de reservar, sin sorpresas."},
-                {"q": "¿Es seguro el tour en buggies en Huacachina?", "a": "Con un operador formal, sí. Todos nuestros vehículos cuentan con jaula antivuelco, asientos con arnés y choferes autorizados con experiencia en el desierto. Evita los tours informales ofrecidos en la calle sin seguro ni revisión técnica: las autoridades de Ica han advertido sobre ellos."},
+                {"q": "¿Es seguro el tour en buggies en Huacachina?", "a": "Con un operador formal, sí. Todos nuestros vehículos cuentan con jaula antivuelco, asientos con arnés y choferes autorizados con experiencia en el desierto. Evita los tours informales ofrecidos en la calle sin revisión técnica: las autoridades de Ica han advertido sobre ellos."},
                 {"q": "¿Necesito experiencia para hacer sandboard en Huacachina?", "a": "Ninguna. Si es tu primera vez, puedes deslizarte echado boca abajo (modo trineo), lo cual es sumamente fácil, seguro y divertido. Los más experimentados pueden intentarlo sentados o de pie."},
                 {"q": "¿Cuál es el mejor horario para el tour?", "a": "El turno de 4:00 PM es el favorito: la arena ya no quema, la luz es perfecta para fotos y terminas viendo la puesta de sol desde lo alto de las dunas. En verano también es agradable el primer turno de la mañana."},
                 {"q": "¿Cómo llego de Paracas a Huacachina?", "a": "Huacachina está a 1 hora y 20 minutos de Paracas. Ofrecemos traslados privados o puedes tomar un bus interprovincial a Ica y luego un taxi local de 10 minutos. También tenemos el tour combinado Paracas + Huacachina en un día."},
@@ -250,7 +250,7 @@ tours = {
             "subtitle": "Ride up and down the Ica dunes in a tubular buggy, slide down on a sandboard and finish with a desert sunset.",
             "intro": "The <strong>Huacachina Oasis</strong>, 5 minutes from Ica, is South America's only natural desert oasis: a palm-fringed lagoon surrounded by giant dunes of fine sand. The dune buggy and sandboarding tour is its must-do experience.",
             "intro_p2": "Our <strong>tubular buggies with roll cages and harnesses</strong> take you on a desert rollercoaster, driven by authorized drivers who know every dune. At the highest crests we stop so you can go <strong>sandboarding</strong>, with boards and wax included.",
-            "intro_p3": "The ride ends at a natural desert viewpoint just in time for one of Peru's most golden sunsets. Important: always ride with licensed, insured operators, as regional authorities require. Starting from Paracas? See <a href='paracas-huacachina-full-day' class='link'>Paracas and Huacachina in one day</a>, with the transfer included.",
+            "intro_p3": "The ride ends at a natural desert viewpoint just in time for one of Peru's most golden sunsets. Important: always ride with licensed operators, as regional authorities require. Starting from Paracas? See <a href='paracas-huacachina-full-day' class='link'>Paracas and Huacachina in one day</a>, with the transfer included.",
             "why_title": "What to expect on the Huacachina dune buggy tour",
             "why_items": [
                 {"icon": "toys", "title": "Tubular Buggy Ride", "desc": "Custom-built sand dunes vehicles with professional drivers for a safe and thrilling roller-coaster ride."},
@@ -264,7 +264,7 @@ tours = {
             "faq_title": "Frequently Asked Questions",
             "faqs": [
                 {"q": "How much does the Huacachina buggy and sandboarding tour cost?", "a": "Our tour costs S/ 70 per person and includes the tubular buggy ride, sandboards with wax, and a professional driver. The dune tax is paid separately: S/ 8.10 for foreigners, S/ 4 for Peruvians and S/ 4 for children of any nationality. We confirm the total cost before you book, with no surprises."},
-                {"q": "Is the Huacachina dune buggy tour safe?", "a": "With a licensed operator, yes. All our buggies have roll cages, harness seats, and authorized, experienced desert drivers. Avoid informal street-sold tours without insurance or technical inspection; regional authorities have issued warnings about them."},
+                {"q": "Is the Huacachina dune buggy tour safe?", "a": "With a licensed operator, yes. All our buggies have roll cages, harness seats, and authorized, experienced desert drivers. Avoid informal street-sold tours without technical inspection; regional authorities have issued warnings about them."},
                 {"q": "Do I need experience to go sandboarding in Huacachina?", "a": "Not at all. Beginners can slide down lying flat on their stomachs (sled style), which is extremely easy, safe, and fun. More adventurous riders can try sitting or standing."},
                 {"q": "What is the best time for the tour?", "a": "The 4:00 PM slot is the favorite: the sand is no longer scorching, the light is perfect for photos, and you finish watching the sunset from the top of the dunes. In summer, the early morning slot is also pleasant."},
                 {"q": "How do I get from Paracas to Huacachina?", "a": "Huacachina is about 1 hour and 20 minutes from Paracas. We can arrange a private transfer, or you can take an intercity bus to Ica plus a 10-minute taxi. We also offer the combined Paracas + Huacachina full-day tour."},
@@ -369,7 +369,7 @@ tours = {
                 {"icon": "landscape", "title": "Con Reserva Nacional", "desc": "Después de las islas, Reserva Nacional de Paracas hasta las 3:00 PM y traslado a Huacachina."},
                 {"icon": "toys", "title": "5:00 PM - Buggies y sandboard", "desc": "En las dos versiones terminas en las dunas de Huacachina, en buggy tubular y sandboard, a las 6:00 PM."}
             ],
-            "included": ["Navegación en lancha a Islas Ballestas", "Según la versión: CulturPisco y city tour, o Reserva Nacional de Paracas", "Traslado interprovincial Paracas-Ica (Huacachina), solo ida", "Tour en carros areneros tubulares en Huacachina", "Tablas y guía para la práctica de sandboarding", "Seguro de viaje y asistencia en los puntos"],
+            "included": ["Navegación en lancha a Islas Ballestas", "Según la versión: CulturPisco y city tour, o Reserva Nacional de Paracas", "Traslado interprovincial Paracas-Ica (Huacachina), solo ida", "Tour en carros areneros tubulares en Huacachina", "Tablas y guía para la práctica de sandboarding", "Asistencia en los puntos"],
             "excluded": ["Impuestos en Paracas, con CulturPisco y city tour: S/ 16 (niños S/ 8)", "Impuestos en Paracas, con Reserva Nacional: S/ 22 (niños S/ 11)", "Impuesto de dunas en Huacachina: extranjeros S/ 8.10, peruanos S/ 4, niños S/ 4", "Retorno a Paracas (opcional, S/ 30 por persona)", "Almuerzo y bebidas"],
             "schedule_label": "* Salida diaria a las 7:45 AM desde el muelle de Paracas. Buggies a las 5:00 PM; el tour termina a las 6:00 PM en Huacachina. Retorno a Paracas no incluido: opcional por S/ 30 por persona.",
             "faq_title": "Preguntas Frecuentes",
@@ -401,7 +401,7 @@ tours = {
                 {"icon": "landscape", "title": "With the National Reserve", "desc": "After the islands, the Paracas National Reserve until 3:00 PM, then the transfer to Huacachina."},
                 {"icon": "toys", "title": "5:00 PM - Buggies & Sandboarding", "desc": "Both versions finish on the Huacachina dunes with a tubular buggy ride and sandboarding, at 6:00 PM."}
             ],
-            "included": ["Speedboat tour to the Ballestas Islands", "Depending on the version: CulturPisco and city tour, or the Paracas National Reserve", "Direct one-way tourist transfer from Paracas to Huacachina (Ica)", "Tubular buggy tour in the Huacachina desert", "Sandboarding equipment and instruction", "Passenger insurance and travel coordinator assistance"],
+            "included": ["Speedboat tour to the Ballestas Islands", "Depending on the version: CulturPisco and city tour, or the Paracas National Reserve", "Direct one-way tourist transfer from Paracas to Huacachina (Ica)", "Tubular buggy tour in the Huacachina desert", "Sandboarding equipment and instruction", "Travel coordinator assistance"],
             "excluded": ["Paracas taxes, CulturPisco and city tour version: S/ 16 (children S/ 8)", "Paracas taxes, National Reserve version: S/ 22 (children S/ 11)", "Huacachina dune tax: foreigners S/ 8.10, Peruvians S/ 4, children S/ 4", "Return to Paracas (optional, S/ 30 per person)", "Lunch and drinks"],
             "schedule_label": "* Daily departures at 7:45 AM. Dune buggies at 5:00 PM; the tour ends at 6:00 PM in Huacachina. Return to Paracas not included: optional for S/ 30 per person.",
             "faq_title": "Frequently Asked Questions",
@@ -786,6 +786,14 @@ tours = {
         "price": "S/ 50",
         "price_val": "50",
         "price_cur": "PEN",
+        # Tarifas de yakupark.com (2026-12-23); 80, 60 y 150 son precios de oferta allí. kids_only: el adulto acompañante no se cobra.
+        "price_options": [
+            {"label_es": "Yakupark, 45 minutos", "label_en": "Yakupark, 45 minutes", "price_val": "50"},
+            {"label_es": "Yakupark, 90 minutos", "label_en": "Yakupark, 90 minutes", "price_val": "80"},
+            {"label_es": "Yakupark, día completo", "label_en": "Yakupark, full day", "price_val": "150"},
+            {"label_es": "Yakukids (3 a 6), 45 minutos", "label_en": "Yakukids (3 to 6), 45 minutes", "price_val": "35", "kids_only": True},
+            {"label_es": "Yakukids (3 a 6), 90 minutos", "label_en": "Yakukids (3 to 6), 90 minutes", "price_val": "60", "kids_only": True}
+        ],
         "category": "mar",
         "es": {
             "title": "Yakupark Paracas: entradas al parque acuático | SolyMar",
@@ -801,15 +809,16 @@ tours = {
                 {"icon": "pool", "title": "Circuito de Obstáculos", "desc": "Puentes inflables, rampas resbalosas y escaladoras para competir y reír con amigos y familia."},
                 {"icon": "water_slide", "title": "Toboganes al Mar", "desc": "Deslízate desde plataformas flotantes para darte un chapuzón en el océano pacífico."},
                 {"icon": "health_and_safety", "title": "Seguridad Total", "desc": "Todos los usuarios ingresan equipados con chalecos salvavidas profesionales y bajo la supervisión de salvavidas."},
-                {"icon": "access_time", "title": "Turnos de 45 Minutos", "desc": "Tiempo de juego continuo en las instalaciones inflables flotantes por boleto adquirido."}
+                {"icon": "access_time", "title": "45, 90 minutos o todo el día", "desc": "Elige cuánto tiempo quieres jugar. Los niños de 3 a 6 años tienen su propia zona, Yakukids."}
             ],
             "included": ["Entrada al circuito inflable flotante Yakupark", "Chaleco salvavidas de flotación obligatoria durante el juego", "Supervisión de salvavidas certificados en el agua"],
             "excluded": ["Traslados a la playa (el parque está ubicado frente al muelle de Paracas, de fácil acceso peatonal)"],
             "schedule_label": "* Abierto todos los días de 10:00 AM a 5:30 PM. Compra tus tickets por turnos vía WhatsApp.",
+            "overrides": {"form_kids": "Niños (3 a 13 años)", "form_kids_note": "Yakukids: 3 a 6 años. Yakupark: desde 7, y hasta los 13 con un adulto."},
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta la entrada al Yakupark?", "a": "La entrada cuesta S/ 50 por turno de 45 minutos de juego continuo e incluye el chaleco salvavidas y la supervisión de salvavidas certificados. Reserva tu turno por WhatsApp para asegurar tu cupo, especialmente en feriados y verano."},
-                {"q": "¿Cuál es la edad mínima para entrar al Yakupark?", "a": "La edad mínima permitida es de 5 años. Los niños menores de 10 años deben ingresar obligatoriamente acompañados de un adulto responsable en el agua."},
+                {"q": "¿Cuánto cuesta la entrada al Yakupark?", "a": "Yakupark, desde los 7 años: S/ 50 por 45 minutos, S/ 80 por 90 minutos o S/ 150 por el día completo. Yakukids, de 3 a 6 años: S/ 35 por 45 minutos o S/ 60 por 90 minutos. Todas las entradas incluyen el chaleco salvavidas y la supervisión de salvavidas certificados. Reserva tu turno por WhatsApp para asegurar tu cupo, especialmente en feriados y verano."},
+                {"q": "¿Cuál es la edad mínima para entrar al Yakupark?", "a": "Al Yakupark se ingresa desde los 7 años, y de los 7 a los 13 años siempre en compañía de un adulto. Para los más pequeños, de 3 a 6 años, está Yakukids, también acompañados de un adulto."},
                 {"q": "¿Es obligatorio saber nadar?", "a": "No es indispensable saber nadar perfectamente porque el uso de chaleco salvavidas de alta flotabilidad es obligatorio para todos. Además, hay salvavidas vigilando el circuito permanentemente."},
                 {"q": "¿Se puede ingresar con cámaras o celulares?", "a": "No se recomienda ingresar con celulares u objetos de valor sueltos debido al riesgo de pérdida. Si usas cámaras deportivas (GoPro), deben ir sujetas con arnés de pecho o cabeza."},
                 {"q": "¿Dónde queda el Yakupark y cómo llego?", "a": "El parque flota frente a la playa El Chaco, en plena bahía de Paracas, a pocos minutos a pie de cualquier hotel del pueblo. No necesitas traslado: llegas caminando por el malecón."}
@@ -829,15 +838,16 @@ tours = {
                 {"icon": "pool", "title": "Obstacle Courses", "desc": "Climb walls, balance beams, and slippery platforms to challenge your friends and family."},
                 {"icon": "water_slide", "title": "Ocean Slides", "desc": "Slide down floating towers straight into the ocean waters of the bay."},
                 {"icon": "health_and_safety", "title": "Certified Lifeguards", "desc": "A dedicated safety team monitors the area at all times. High-quality life vests are provided and mandatory."},
-                {"icon": "access_time", "title": "45-Minute Passes", "desc": "Continuous play time on the floating structures per ticket purchased."}
+                {"icon": "access_time", "title": "45, 90 Minutes or All Day", "desc": "Choose how long you want to play. Children aged 3 to 6 have their own area, Yakukids."}
             ],
             "included": ["General entry pass to Yakupark inflatable circuit", "Mandatory life jacket for the duration of the activity", "Continuous supervision by certified ocean lifeguards"],
             "excluded": ["Transfers (the park is located on El Chaco beach, easily accessible on foot from any hotel in Paracas)"],
             "schedule_label": "* Open daily from 10:00 AM to 5:30 PM. Pre-book your time slot easily via WhatsApp.",
+            "overrides": {"form_kids": "Children (3 to 13 years)", "form_kids_note": "Yakukids: ages 3 to 6. Yakupark: from 7, with an adult up to 13."},
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much are Yakupark tickets?", "a": "The ticket costs S/ 50 per 45-minute slot of continuous play and includes the life jacket and supervision by certified lifeguards. Book your slot via WhatsApp to secure your spot, especially on holidays and in summer."},
-                {"q": "What is the minimum age for Yakupark?", "a": "The minimum age is 5 years old. Children under 10 must be accompanied by a responsible adult on the circuit at all times."},
+                {"q": "How much are Yakupark tickets?", "a": "Yakupark, from age 7: S/ 50 for 45 minutes, S/ 80 for 90 minutes or S/ 150 for the full day. Yakukids, ages 3 to 6: S/ 35 for 45 minutes or S/ 60 for 90 minutes. Every ticket includes the life jacket and supervision by certified lifeguards. Book your slot via WhatsApp to secure your spot, especially on holidays and in summer."},
+                {"q": "What is the minimum age for Yakupark?", "a": "Yakupark admits visitors from age 7, and children aged 7 to 13 must be accompanied by an adult. For younger children, aged 3 to 6, there is Yakukids, also accompanied by an adult."},
                 {"q": "Do I need to know how to swim?", "a": "Not necessarily. All participants must wear high-buoyancy life vests, and lifeguards are stationed around the structures to assist anyone in the water."},
                 {"q": "Can I bring my phone or GoPro?", "a": "We advise against carrying phones or loose valuables as they sink easily. Action cameras (like GoPros) are allowed only if securely mounted on a chest or head harness."},
                 {"q": "Where is Yakupark and how do I get there?", "a": "The park floats right off El Chaco beach, in the middle of Paracas Bay, a few minutes' walk from any hotel in town. No transport needed: you arrive on foot along the boardwalk."}
@@ -1601,8 +1611,8 @@ QUICK_FACTS = {
         "en": {"sched": "Daily 9:00 AM", "sched_sub": "Hotel pick-up", "dur": "3.5 Hours", "dur_sub": "Pisco river valley", "type": "Inca Archaeology", "type_sub": "Painted adobe fortress", "diff": "Easy", "diff_sub": "Gentle walking tour", "guide": "History Guide", "guide_sub": "Certified local expert", "group": "Small Group", "group_sub": "Round-trip transfer"}
     },
     "yakupark-paracas": {
-        "es": {"sched": "10:00 AM - 5:30 PM", "sched_sub": "Turnos continuos", "dur": "45 min circuito", "dur_sub": "En la bahía El Chaco", "type": "Parque Acuático", "type_sub": "Obstáculos inflables en mar", "diff": "Divertido y Activo", "diff_sub": "Desde los 7 años", "guide": "Salvavidas en Agua", "guide_sub": "Staff de seguridad permanente", "group": "Circuito Abierto", "group_sub": "Chaleco obligatorio inc."},
-        "en": {"sched": "10:00 AM - 5:30 PM", "sched_sub": "Continuous sessions", "dur": "45 min circuit", "dur_sub": "El Chaco beachfront", "type": "Inflatable Water Park", "type_sub": "Floating sea obstacle course", "diff": "Fun & Active", "diff_sub": "Ages 7 and older", "guide": "Certified Lifeguards", "guide_sub": "Stationed on obstacles", "group": "Open Session", "group_sub": "Mandatory vest included"}
+        "es": {"sched": "10:00 AM - 5:30 PM", "sched_sub": "Turnos continuos", "dur": "45 o 90 min", "dur_sub": "O día completo", "type": "Parque Acuático", "type_sub": "Obstáculos inflables en mar", "diff": "Divertido y Activo", "diff_sub": "Desde 7 años; Yakukids, 3 a 6", "guide": "Salvavidas en Agua", "guide_sub": "Staff de seguridad permanente", "group": "Circuito Abierto", "group_sub": "Chaleco obligatorio inc."},
+        "en": {"sched": "10:00 AM - 5:30 PM", "sched_sub": "Continuous sessions", "dur": "45 or 90 min", "dur_sub": "Or full day", "type": "Inflatable Water Park", "type_sub": "Floating sea obstacle course", "diff": "Fun & Active", "diff_sub": "Ages 7+; Yakukids, ages 3-6", "guide": "Certified Lifeguards", "guide_sub": "Stationed on obstacles", "group": "Open Session", "group_sub": "Mandatory vest included"}
     },
     "trekking": {
         "es": {"sched": "Diario 3:30 PM", "sched_sub": "Recojo en hotel 3:15 PM", "dur": "3 Horas", "dur_sub": "Retorno 6:30-7:00 PM", "type": "Sombras Doradas", "type_sub": "5 km acantilados y dunas", "diff": "Fácil - Moderado", "diff_sub": "Paso relajado para fotos", "guide": "Guía en Inglés / Español", "guide_sub": "Certificado en senderismo", "group": "Grupo Reducido", "group_sub": "Max 8-10 senderistas"},
@@ -1677,7 +1687,7 @@ WHAT_TO_BRING = {
     },
     "aire": {
         "es": [
-            ("badge", "DNI o Pasaporte", "Documento de identidad para el registro y seguro del vuelo tándem."),
+            ("badge", "DNI o Pasaporte", "Documento de identidad para el registro del vuelo tándem."),
             ("hiking", "Zapatillas cómodas y cerradas", "Calzado seguro para la carrera de despegue y aterrizaje en tierra."),
             ("air", "Cortavientos o casaca ligera", "El viento en los acantilados de despegue (Cerro Maldito / Supay) es fresco."),
             ("wb_sunny", "Lentes de sol y bloqueador", "Alta radiación en el aire y la zona de vuelo en el desierto costero."),
@@ -1685,7 +1695,7 @@ WHAT_TO_BRING = {
             ("photo_camera", "Celular o cámara con correa", "El vuelo tándem incluye fotos y videos en alta definición.")
         ],
         "en": [
-            ("badge", "Passport or National ID", "Identification document required for tandem flight registration and insurance."),
+            ("badge", "Passport or National ID", "Identification document required for tandem flight registration."),
             ("hiking", "Comfortable closed sneakers", "Secure footwear essential for the takeoff run and smooth landing."),
             ("air", "Windbreaker or light jacket", "Coastal cliff launch sites (Cerro Maldito / Supay) are windy and fresh."),
             ("wb_sunny", "Sunglasses & sunscreen", "High solar radiation while gliding above the desert coastline."),
@@ -1800,7 +1810,7 @@ HERO_GALLERIES = {
 }
 
 # Bump when css/style.css or js/*.js change: the server caches them for a month.
-ASSET_VERSION = "2026122401"
+ASSET_VERSION = "2026122403"
 
 # Shared SVG snippet (WhatsApp mark from Simple Icons)
 WA_ICON = '<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
@@ -2132,7 +2142,7 @@ template = """<!DOCTYPE html>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_2_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_2_desc}</p></div>
                     </li>
                     <li class="flex gap-4 panel p-5 sm:flex-col sm:p-6">
-                        <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">workspace_premium</span>
+                        <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">location_on</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_3_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_3_desc}</p></div>
                     </li>
                     <li class="flex gap-4 panel p-5 sm:flex-col sm:p-6">
@@ -2245,11 +2255,11 @@ common = {
         "featured_review_date": "Reseña reciente",
         "why_choose_us_label": "Por qué elegir SolyMar Paracas",
         "val_prop_1_title": "Seguridad garantizada",
-        "val_prop_1_desc": "Equipos modernos, chalecos homologados y seguros de pasajeros para tu total tranquilidad.",
+        "val_prop_1_desc": "Equipos modernos y chalecos homologados para tu total tranquilidad.",
         "val_prop_2_title": "Guías locales expertos",
         "val_prop_2_desc": "Guías bilingües certificados apasionados por la fauna marina, el desierto y la historia.",
-        "val_prop_3_title": "Operador formal autorizado",
-        "val_prop_3_desc": "Agencia de viajes registrada ante MINCETUR y autoridades locales del Perú.",
+        "val_prop_3_title": "Oficina en El Chaco",
+        "val_prop_3_desc": "Te recibimos en el malecón de Paracas y te atendemos por WhatsApp antes y después del tour.",
         "val_prop_4_title": "Garantías flexibles",
         "val_prop_4_desc": "Cambia tu fecha gratis avisando 24h antes. Si el clima impide la salida, reprogramamos.",
         "cta_kicker": "Cupos limitados por turno",
@@ -2310,11 +2320,11 @@ common = {
         "featured_review_date": "Recent review",
         "why_choose_us_label": "Why book with SolyMar Paracas",
         "val_prop_1_title": "Safety first",
-        "val_prop_1_desc": "Modern equipment, certified guides, and complete passenger insurance for total peace of mind.",
+        "val_prop_1_desc": "Modern equipment and certified guides for total peace of mind.",
         "val_prop_2_title": "Expert local guides",
         "val_prop_2_desc": "Friendly bilingual guides sharing historical facts, desert geology, and spotting hidden wildlife.",
-        "val_prop_3_title": "Licensed operator",
-        "val_prop_3_desc": "We are a formal registered tour operator recognized by Peruvian tourism authorities (MINCETUR).",
+        "val_prop_3_title": "Office in El Chaco",
+        "val_prop_3_desc": "Visit us on the Paracas boardwalk or message us on WhatsApp before and after your tour.",
         "val_prop_4_title": "Flexible guarantees",
         "val_prop_4_desc": "Change your date for free with 24h notice. If weather prevents departure, we reschedule.",
         "cta_kicker": "Limited spots per departure",
@@ -2484,13 +2494,15 @@ def stepper(name, label, value, comm, note=""):
 
 def booking_form(tour_key, lang):
     """Formulario #reservar; js/booking.js lo muestra, calcula con data-booking y arma el mensaje de WhatsApp."""
-    tour, comm = tours_formatted[tour_key], common[lang]
+    tour = tours_formatted[tour_key]
+    overrides = tour[lang].get("overrides", {})
+    comm = common[lang] | overrides
     quote_only = tour.get("quote_only", False)
     tax = TAXES.get(tour_key)
     huacachina = bool(tax and tax["huacachina"])
     return_price = tour.get("return_price")
     options = [
-        {"label": o[f"label_{lang}"], "price": float(o["price_val"]), "tax": o.get("tax"), "usd": o.get("usd"), "minPax": o.get("min_pax", 1), "noKids": o.get("no_kids", False), "minCharge": o.get("min_charge_pax"), "minGroup": o.get("min_group")}
+        {"label": o[f"label_{lang}"], "price": float(o["price_val"]), "tax": o.get("tax"), "usd": o.get("usd"), "minPax": o.get("min_pax", 1), "noKids": o.get("no_kids", False), "minCharge": o.get("min_charge_pax"), "minGroup": o.get("min_group"), "kidsOnly": o.get("kids_only", False)}
         for o in tour.get("price_options", [])
     ]
     data = {
@@ -2504,6 +2516,7 @@ def booking_form(tour_key, lang):
         "minCharge": tour.get("min_charge_pax"),
         "group": tour.get("group_price"),
         "options": options,
+        "kidsLabel": overrides.get("form_kids"),
         "tax": tax and {"adult": tax["adult"], "child": tax["child"]},
         "dunes": HUACACHINA_TAX if huacachina else None,
         # En inglés los adultos cuentan como extranjeros; en español no se sabe y se muestran las dos tasas.

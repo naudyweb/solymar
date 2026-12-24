@@ -83,7 +83,35 @@
     "price": "S/ 50",
     "price_val": "50",
     "price_cur": "PEN",
-    "price_options": [],
+    "price_options": [
+      {
+        "label_es": "Yakupark, 45 minutos",
+        "label_en": "Yakupark, 45 minutes",
+        "price_val": "50"
+      },
+      {
+        "label_es": "Yakupark, 90 minutos",
+        "label_en": "Yakupark, 90 minutes",
+        "price_val": "80"
+      },
+      {
+        "label_es": "Yakupark, día completo",
+        "label_en": "Yakupark, full day",
+        "price_val": "150"
+      },
+      {
+        "label_es": "Yakukids (3 a 6), 45 minutos",
+        "label_en": "Yakukids (3 to 6), 45 minutes",
+        "price_val": "35",
+        "kids_only": true
+      },
+      {
+        "label_es": "Yakukids (3 a 6), 90 minutos",
+        "label_en": "Yakukids (3 to 6), 90 minutes",
+        "price_val": "60",
+        "kids_only": true
+      }
+    ],
     "min_charge_pax": null,
     "group_price": null,
     "quote_only": false,
