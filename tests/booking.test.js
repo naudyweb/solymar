@@ -224,3 +224,21 @@ test('las páginas legales solo existen y se enlazan con los datos de la empresa
   }
   assert.equal(read('islas-ballestas.html').includes('href="terminos"'), ready);
 });
+
+test('llms.txt lista todos los tours con el precio y las tarifas de su página', () => {
+  const text = fs.readFileSync(path.join(__dirname, '..', 'llms.txt'), 'utf8');
+  const menu = fs.readFileSync(path.join(__dirname, '..', 'js/header.js'), 'utf8')
+    .match(/const tourGroups = \[([\s\S]*?)\n    \];/)[1].match(/[a-z]+(-[a-z]+)*/g);
+  for (const lang of ['es', 'en']) {
+    for (const slug of menu) {
+      const b = tour(slug, lang);
+      const start = text.indexOf(`**[${b.title}](https://solymarparacas.com/${lang === 'en' ? 'en/' : ''}${slug})**`);
+      assert.ok(start > 0, `${lang}: ${slug}`);
+      const block = text.slice(start).split(/\n\n/)[0];
+      const prices = b.quoteOnly ? [] : [b.price, ...b.options.map((o) => o.price)];
+      for (const price of prices) assert.match(block, new RegExp(`S/ ${price}\\b`), `${lang}: ${slug} S/ ${price}`);
+      if (!b.quoteOnly) assert.ok(block.includes(`US$ ${b.usd})`), `${lang}: ${slug} US$ ${b.usd}`);
+      if (b.tax && b.tax.child) assert.match(block, new RegExp(`S/ ${b.tax.child}\\b`), `${lang}: ${slug} niños`);
+    }
+  }
+});
