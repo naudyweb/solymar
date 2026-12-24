@@ -51,6 +51,31 @@ function reservas_db(): PDO
 
     reservas_migrate($pdo);
 
+    // Libro de Reclamaciones (Ley 29571, DS 011-2011-PCM). El id es el numero correlativo de la hoja.
+    $pdo->exec(<<<SQL
+        CREATE TABLE IF NOT EXISTS reclamos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            lang TEXT NOT NULL,
+            nombre TEXT NOT NULL,
+            tipo_doc TEXT NOT NULL,
+            num_doc TEXT NOT NULL,
+            domicilio TEXT NOT NULL,
+            telefono TEXT NOT NULL,
+            email TEXT NOT NULL,
+            apoderado TEXT NOT NULL DEFAULT '',
+            bien TEXT NOT NULL,
+            descripcion TEXT NOT NULL,
+            monto TEXT NOT NULL DEFAULT '',
+            tipo TEXT NOT NULL,
+            detalle TEXT NOT NULL,
+            pedido TEXT NOT NULL,
+            ip_hash TEXT NOT NULL DEFAULT '',
+            respuesta TEXT NOT NULL DEFAULT '',
+            respondido_at TEXT NOT NULL DEFAULT ''
+        )
+    SQL);
+
     return $pdo;
 }
 

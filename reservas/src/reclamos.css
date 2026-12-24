@@ -1,0 +1,3 @@
+/* Libro de Reclamaciones: mismo diseño que la web pública. */
+@import "../../src/input.css";
+@source "../reclamaciones.php";

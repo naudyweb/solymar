@@ -29,6 +29,7 @@ function reservas_page_start(string $title, bool $showNav = true): void
             <nav class="flex items-center gap-4 text-sm font-medium">
                 <a href="index.php" class="hover:underline">Nueva reserva</a>
                 <a href="historial.php" class="hover:underline">Historial</a>
+                <a href="reclamos.php" class="hover:underline">Reclamos</a>
                 <a href="logout.php" class="hover:underline text-white/80">Salir</a>
             </nav>
         </div>
