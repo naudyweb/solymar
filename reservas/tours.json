@@ -144,10 +144,23 @@
     "category_label_en": "Desert",
     "title_es": "Cuatrimotos y mini buggies en Paracas",
     "title_en": "Paracas ATV & Mini Buggy Tour",
-    "price": "S/ 120",
-    "price_val": "120",
+    "price": "S/ 80",
+    "price_val": "80",
     "price_cur": "PEN",
-    "price_options": [],
+    "price_options": [
+      {
+        "label_es": "Mini buggy (2 plazas)",
+        "label_en": "Mini buggy (2 seats)",
+        "price_val": "80",
+        "min_pax": 2
+      },
+      {
+        "label_es": "Cuatrimoto (1 persona por moto)",
+        "label_en": "ATV (1 person per quad)",
+        "price_val": "120",
+        "no_kids": true
+      }
+    ],
     "quote_only": false,
     "schedule_es": "* Salidas diarias programadas a las 9:00 AM, 11:30 AM, 2:00 PM y 4:00 PM. Duración: 2 horas aprox.",
     "schedule_en": "* Daily departures at 9:00 AM, 11:30 AM, 2:00 PM, and 4:00 PM. Duration: approx. 2 hours.",
@@ -183,10 +196,29 @@
     "price": "S/ 190",
     "price_val": "190",
     "price_cur": "PEN",
-    "price_options": [],
+    "price_options": [
+      {
+        "label_es": "Con CulturPisco y city tour",
+        "label_en": "With CulturPisco and city tour",
+        "price_val": "190",
+        "tax": {
+          "adult": 16,
+          "child": 8
+        }
+      },
+      {
+        "label_es": "Con Reserva Nacional",
+        "label_en": "With the National Reserve",
+        "price_val": "190",
+        "tax": {
+          "adult": 22,
+          "child": 11
+        }
+      }
+    ],
     "quote_only": false,
-    "schedule_es": "* Salida diaria a las 7:45 AM desde el muelle de Paracas. Retorno opcional a Paracas o puedes quedarte en Ica (Huacachina) al finalizar el tour a las 6:30 PM.",
-    "schedule_en": "* Daily departures at 7:45 AM. You can return to Paracas at the end of the tour or stay in Huacachina/Ica after 6:30 PM.",
+    "schedule_es": "* Salida diaria a las 7:45 AM desde el muelle de Paracas. Buggies a las 5:00 PM; el tour termina a las 6:00 PM en Huacachina. Retorno a Paracas no incluido: opcional por S/ 30 por persona.",
+    "schedule_en": "* Daily departures at 7:45 AM. Dune buggies at 5:00 PM; the tour ends at 6:00 PM in Huacachina. Return to Paracas not included: optional for S/ 30 per person.",
     "url_es": "https://solymarparacas.com/paracas-huacachina-full-day",
     "url_en": "https://solymarparacas.com/en/paracas-huacachina-full-day"
   },
@@ -239,8 +271,8 @@
     "price_cur": "PEN",
     "price_options": [],
     "quote_only": false,
-    "schedule_es": "* El vuelo está sujeto a condiciones óptimas de viento. Típicamente se realiza entre la 1:00 PM y las 5:00 PM.",
-    "schedule_en": "* Paragliding is highly dependent on wind conditions. Flight windows are usually between 1:00 PM and 5:00 PM.",
+    "schedule_es": "* El vuelo está sujeto a condiciones óptimas de viento. Típicamente se realiza entre las 10:00 AM y las 4:00 PM.",
+    "schedule_en": "* Paragliding is highly dependent on wind conditions. Flight windows are usually between 10:00 AM and 4:00 PM.",
     "url_es": "https://solymarparacas.com/parapente",
     "url_en": "https://solymarparacas.com/en/parapente"
   },

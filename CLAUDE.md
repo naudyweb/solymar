@@ -98,6 +98,11 @@ Both scripts detect the current language and path depth to compute correct relat
 ### Page Generation
 `generate_pages.py` is the source of truth for all tour pages. It contains structured data (titles, descriptions, prices, FAQ, schema.org markup) for each tour in both languages and renders them into HTML files. **Edit tour content in `generate_pages.py`, then re-run it** — don't edit generated HTML files by hand for content changes.
 
+### Booking form (WhatsApp)
+- Every tour page has a `<form id="reservar">` in the booking card (`booking_form()` in `generate_pages.py`); it is hidden until `js/booking.js` runs, and without JS the plain WhatsApp button stays. Nothing is stored or sent anywhere except the WhatsApp link.
+- Taxes live in `TAXES` / `HUACACHINA_TAX` in `generate_pages.py` (per person in S/; `None` is shown as "a confirmar", a tour without an entry shows no taxes, `price_options[].tax` overrides per option) minimum passengers in `price_options[].min_pax` and the optional return fare in the tour's `return_price`. They reach the page through `data-booking`; the US$ rate comes from `PRICE_USD_MAP`.
+- `js/booking.js` holds the total/tax calculation and the ES/EN message text as pure functions. After changing it, prices or taxes, regenerate and run `node --test tests/` (reads the generated pages; `tests/` is never deployed).
+
 ### Deployment
 `upload.sh` publishes an **allowlist** (root `*.html`, `.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.ico`, and the `css/ js/ img/ en/ blog/` folders) to `/public_html` over **FTPS with certificate verification**, using `lftp --only-newer --delete` so removed files disappear from the server too. Anything not on the allowlist (scripts, credentials, docs, `src/`) never leaves the machine. Run `bash upload.sh --dry-run` to preview. The script contains FTP credentials and is gitignored; `.htaccess` additionally 403s hidden folders and dev file types as a second layer.
 

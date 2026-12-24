@@ -33,7 +33,7 @@ tours = {
             "schedule_label": "* Salidas diarias a las 8:00 AM y 10:00 AM desde el muelle El Chaco. Te recomendamos el primer turno (mar más calmado).",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el tour a las Islas Ballestas?", "a": "Nuestro tour cuesta S/ 80 por persona e incluye lancha moderna, guía certificado y seguro. Aparte, cada visitante paga en el muelle S/ 16 de impuestos (tasa SERNANP + embarque). A diferencia de los precios \"gancho\" que verás en internet, nosotros te informamos el costo total real antes de reservar: sin sorpresas ni cobros ocultos."},
+                {"q": "¿Cuánto cuesta el tour a las Islas Ballestas?", "a": "Nuestro tour cuesta S/ 80 por persona e incluye lancha moderna, guía certificado y seguro. Aparte se pagan en el muelle los impuestos (tasa SERNANP + embarque): S/ 16 los adultos y S/ 8 los niños de 5 a 16 años. A diferencia de los precios \"gancho\" que verás en internet, nosotros te informamos el costo total real antes de reservar: sin sorpresas ni cobros ocultos."},
                 {"q": "¿Cuál es el mejor horario para ir a las Islas Ballestas?", "a": "El primer turno de las 8:00 AM es el más recomendado: el mar está más calmado, hay mejor visibilidad y la fauna está más activa. El turno de las 10:00 AM también es bueno, aunque suele haber algo más de viento y oleaje."},
                 {"q": "¿Se puede bajar a las islas o nadar?", "a": "No, las Islas Ballestas son un área natural protegida. El recorrido es 100% en lancha y no se permite el desembarco ni nadar, para proteger a los lobos marinos y pingüinos."},
                 {"q": "¿Es apto para niños, adultos mayores o embarazadas?", "a": "Sí, es un paseo muy seguro que no requiere esfuerzo físico: todos los pasajeros viajan sentados y con chaleco salvavidas obligatorio. Niños desde los 2 años, adultos mayores y gestantes (con embarazo sin complicaciones) lo disfrutan sin problema."},
@@ -63,7 +63,7 @@ tours = {
             "schedule_label": "* Daily departures at 8:00 AM and 10:00 AM from El Chaco pier. The first departure is recommended for calmer seas.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Ballestas Islands tour cost?", "a": "Our tour costs S/ 80 per person and includes a modern speedboat, certified guide, and insurance. Separately, every visitor pays S/ 16 in pier taxes (SERNANP + boarding fee). Unlike the \"teaser\" prices you may see online, we tell you the real total cost before you book: no surprises, no hidden fees."},
+                {"q": "How much does the Ballestas Islands tour cost?", "a": "Our tour costs S/ 80 per person and includes a modern speedboat, certified guide, and insurance. Pier taxes (SERNANP + boarding fee) are paid separately: S/ 16 for adults and S/ 8 for children aged 5 to 16. Unlike the \"teaser\" prices you may see online, we tell you the real total cost before you book: no surprises, no hidden fees."},
                 {"q": "What is the best departure time for the Ballestas Islands?", "a": "The 8:00 AM departure is the best one: the sea is calmer, visibility is better, and wildlife is most active. The 10:00 AM departure is also good, though wind and swell tend to pick up later in the morning."},
                 {"q": "Can we walk on the islands or swim?", "a": "No, the Ballestas Islands are a protected reserve. The tour is 100% boat-based; stepping onto the islands or swimming is strictly prohibited to protect the sea lion and penguin colonies."},
                 {"q": "Is it suitable for children, seniors, or pregnant travelers?", "a": "Yes, it is a very safe, zero-effort ride. All passengers remain seated wearing mandatory life jackets. Children from age 2, seniors, and pregnant travelers (with uncomplicated pregnancies) enjoy it without any issue."},
@@ -97,14 +97,14 @@ tours = {
                 {"icon": "visibility", "title": "Mirador de la Península", "desc": "Una vista panorámica inigualable del contraste entre el desierto y el Océano Pacífico."}
             ],
             "included": ["Transporte turístico con aire acondicionado", "Guía profesional certificado en español", "Traslado ida y vuelta desde tu hotel", "Seguro de viaje de pasajeros"],
-            "excluded": ["Boleto de ingreso SERNANP (S/ 11 adultos, S/ 5 niños)", "Almuerzo en caleta Lagunillas"],
+            "excluded": ["Boleto de ingreso SERNANP (S/ 11 adultos; niños de 5 a 16 años, S/ 3)", "Almuerzo en caleta Lagunillas"],
             "schedule_label": "* Salida diaria a las 11:00 AM desde nuestra oficina o recojo en hotel. Duración: 3.5 horas aprox.",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el tour a la Reserva Nacional de Paracas?", "a": "Nuestro tour guiado cuesta S/ 50 por persona e incluye transporte, guía profesional y recojo en tu hotel de Paracas. Aparte se paga la entrada SERNANP: S/ 11 adultos y S/ 5 niños. Costo total real para un adulto: S/ 61, sin cobros adicionales."},
+                {"q": "¿Cuánto cuesta el tour a la Reserva Nacional de Paracas?", "a": "Nuestro tour guiado cuesta S/ 50 por persona e incluye transporte, guía profesional y recojo en tu hotel de Paracas. Aparte se paga la entrada SERNANP: S/ 11 adultos y S/ 3 niños de 5 a 16 años (desde los 17 pagan como adultos). Costo total real para un adulto: S/ 61, sin cobros adicionales."},
                 {"q": "¿Qué se ve en el tour por la Reserva Nacional de Paracas?", "a": "El circuito clásico incluye la Playa Roja (famosa por su arena granate), el mirador de La Catedral, los miradores del desierto costero y la caleta Lagunillas, donde puedes almorzar pescados y mariscos frente al mar."},
                 {"q": "¿Se puede nadar en las playas de la Reserva?", "a": "En la mayoría de las playas del circuito el baño está prohibido por fuertes corrientes o para proteger la fauna. No obstante, en Playa La Mina o Raspón sí está permitido en tours específicos de temporada."},
-                {"q": "¿Cuánto cuesta la entrada a la Reserva Nacional de Paracas?", "a": "La entrada general cuesta S/ 11 para adultos y S/ 5 para niños. Si también visitas las Islas Ballestas, te conviene el boleto combinado por S/ 22, válido por dos días."},
+                {"q": "¿Cuánto cuesta la entrada a la Reserva Nacional de Paracas?", "a": "La entrada general cuesta S/ 11 para adultos y S/ 3 para niños de 5 a 16 años (desde los 17 pagan como adultos). Si también visitas las Islas Ballestas, te conviene el boleto combinado por S/ 22 (niños S/ 11), válido por dos días."},
                 {"q": "¿Qué debo llevar a la Reserva?", "a": "Bloqueador solar, sombrero o gorra con ajuste, lentes de sol, casaca cortavientos, agua y algo de efectivo para la entrada, artesanías o el almuerzo en Lagunillas. El clima es soleado y ventoso casi todo el año."},
                 {"q": "¿Conviene ir en tour o por mi cuenta en bicicleta?", "a": "La bicicleta es una opción bonita pero exigente: son más de 30 km de recorrido con sol y viento fuerte. El tour guiado te lleva cómodo a todos los miradores, con explicación de la geología y la fauna, y con tiempo para fotos en cada parada."}
             ]
@@ -126,14 +126,14 @@ tours = {
                 {"icon": "visibility", "title": "Desert Viewpoints", "desc": "Panoramas showing the stark contrast between dry yellow dunes and deep blue waters."}
             ],
             "included": ["Comfortable air-conditioned tourist transport", "Professional certified bilingual guide", "Hotel pick-up and drop-off in Paracas", "Passenger insurance"],
-            "excluded": ["SERNANP park entrance fee (S/ 11 adults, S/ 5 children)", "Lunch at Lagunillas Beach"],
+            "excluded": ["SERNANP park entrance fee (S/ 11 adults; children aged 5 to 16, S/ 3)", "Lunch at Lagunillas Beach"],
             "schedule_label": "* Daily departure at 11:00 AM from our office or hotel pick-up. Duration: approx. 3.5 hours.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Paracas National Reserve tour cost?", "a": "Our guided tour costs S/ 50 per person and includes transport, a professional guide, and hotel pick-up in Paracas. The SERNANP entrance fee is paid separately: S/ 11 adults, S/ 5 children. Real total cost for an adult: S/ 61, with no extra charges."},
+                {"q": "How much does the Paracas National Reserve tour cost?", "a": "Our guided tour costs S/ 50 per person and includes transport, a professional guide, and hotel pick-up in Paracas. The SERNANP entrance fee is paid separately: S/ 11 adults and S/ 3 children aged 5 to 16 (from 17 they pay as adults). Real total cost for an adult: S/ 61, with no extra charges."},
                 {"q": "What will I see on the Paracas National Reserve tour?", "a": "The classic circuit includes Red Beach (famous for its garnet-colored sand), the La Catedral viewpoint, the coastal desert lookouts, and Lagunillas fishing cove, where you can have a fresh seafood lunch by the ocean."},
                 {"q": "Can you swim in the reserve beaches?", "a": "Swimming is prohibited at most stops due to strong currents and wildlife protection. However, swimming is allowed at specific spots like La Mina Beach on seasonal or private tours."},
-                {"q": "How much is the Paracas National Reserve entrance fee?", "a": "The general entrance fee is S/ 11 for adults and S/ 5 for children. If you also plan to visit the Ballestas Islands, buy the combined ticket for S/ 22, valid for 2 days."},
+                {"q": "How much is the Paracas National Reserve entrance fee?", "a": "The general entrance fee is S/ 11 for adults and S/ 3 for children aged 5 to 16 (from 17 they pay as adults). If you also plan to visit the Ballestas Islands, buy the combined ticket for S/ 22 (children S/ 11), valid for 2 days."},
                 {"q": "What should I bring?", "a": "Sunscreen, a hat that straps on, sunglasses, a windbreaker, water, and some cash for the entrance fee, crafts, or lunch at Lagunillas. The weather is sunny and windy almost all year round."},
                 {"q": "Is it better to visit by guided tour or by bicycle?", "a": "Cycling is scenic but demanding: the loop is over 30 km under strong sun and wind. The guided tour takes you comfortably to every viewpoint, explains the geology and wildlife, and leaves time for photos at each stop."}
             ]
@@ -163,11 +163,11 @@ tours = {
                 {"icon": "restaurant", "title": "1:30 PM - Almuerzo y Retorno", "desc": "Tiempo libre para almorzar en Lagunillas antes de retornar a Paracas cerca de las 3:00 PM."}
             ],
             "included": ["Tour en lancha a Islas Ballestas", "Tour terrestre a la Reserva Nacional", "Guías bilingües certificados", "Traslado ida y vuelta desde tu hotel o estación de bus", "Seguro de viaje y chalecos salvavidas"],
-            "excluded": ["Impuestos combinados de muelle y SERNANP (S/ 22 por persona)", "Almuerzos y bebidas"],
+            "excluded": ["Impuestos combinados de muelle y SERNANP (adultos S/ 22, niños S/ 11)", "Almuerzos y bebidas"],
             "schedule_label": "* Salida diaria a las 7:45 AM. Retorno aproximado a las 3:00 PM. Ideal si vienes desde Lima o vas hacia Ica.",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el Full Day Paracas completo?", "a": "El tour cuesta S/ 120 por persona e incluye la lancha a Ballestas, el tour terrestre a la Reserva y los traslados. Aparte se paga el boleto combinado SERNANP + muelle de S/ 22 por adulto. Costo total real: S/ 142, sin cobros ocultos."},
+                {"q": "¿Cuánto cuesta el Full Day Paracas completo?", "a": "El tour cuesta S/ 120 por persona e incluye la lancha a Ballestas, el tour terrestre a la Reserva y los traslados. Aparte se paga el boleto combinado SERNANP + muelle de S/ 22 por adulto (niños de 5 a 16 años, S/ 11). Costo total real por adulto: S/ 142, sin cobros ocultos."},
                 {"q": "¿Puedo hacer el full day Paracas si llego por la mañana en bus desde Lima?", "a": "Sí, es el caso más común. Si tu bus llega a Paracas antes de las 7:30 AM, te recogemos directamente en el terminal e iniciamos el tour de inmediato. Avísanos tu horario de llegada al reservar."},
                 {"q": "¿Cuánto dura y a qué hora termina el full day?", "a": "Empieza a las 7:45 AM y termina aproximadamente a las 3:00 PM en Paracas, a tiempo para tomar un bus de tarde hacia Lima, Ica o Huacachina."},
                 {"q": "¿El almuerzo está incluido?", "a": "No, pero el itinerario incluye una parada en la caleta Lagunillas, dentro de la Reserva, donde encontrarás restaurantes de pescados y mariscos frente al mar a buen precio."},
@@ -192,11 +192,11 @@ tours = {
                 {"icon": "restaurant", "title": "1:30 PM - Lunch & Return", "desc": "Free time to lunch at Lagunillas fishermen cove, returning to Paracas town at around 3:00 PM."}
             ],
             "included": ["Speedboat tour to the Ballestas Islands", "Land tour to the Paracas National Reserve", "Certified bilingual guides (English/Spanish)", "Pick-up and drop-off from hotel or bus station", "Passenger insurance and safety equipment"],
-            "excluded": ["Combined park entrance & pier fee (S/ 22 per person)", "Lunch and drinks"],
+            "excluded": ["Combined park entrance & pier fee (adults S/ 22, children S/ 11)", "Lunch and drinks"],
             "schedule_label": "* Daily departures at 7:45 AM. Return around 3:00 PM. Perfect for travelers coming from Lima or heading to Ica.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Paracas Full Day cost in total?", "a": "The tour costs S/ 120 per person and includes the Ballestas boat trip, the Reserve land tour, and transfers. The combined SERNANP + pier tax of S/ 22 per adult is paid separately. Real total cost: S/ 142, with no hidden charges."},
+                {"q": "How much does the Paracas Full Day cost in total?", "a": "The tour costs S/ 120 per person and includes the Ballestas boat trip, the Reserve land tour, and transfers. The combined SERNANP + pier tax of S/ 22 per adult (S/ 11 for children aged 5 to 16) is paid separately. Real total cost per adult: S/ 142, with no hidden charges."},
                 {"q": "Can I join the Paracas full day tour if I arrive by bus from Lima that morning?", "a": "Yes, this is the most common case. If your bus arrives in Paracas before 7:30 AM, we pick you up directly at the terminal and start the tour right away. Let us know your arrival time when booking."},
                 {"q": "How long is the tour and when does it end?", "a": "It starts at 7:45 AM and ends around 3:00 PM in Paracas, in time to catch an afternoon bus to Lima, Ica, or Huacachina."},
                 {"q": "Is lunch included?", "a": "No, but the itinerary includes a stop at Lagunillas cove, inside the Reserve, where you will find well-priced seafood restaurants right by the ocean."},
@@ -229,11 +229,11 @@ tours = {
                 {"icon": "landscape", "title": "El Oasis desde lo Alto", "desc": "Vistas increíbles de la laguna de Huacachina escondida en medio de las dunas gigantes."}
             ],
             "included": ["Recorrido en carro arenero tubular (buggy)", "Tablas de sandboard y cera especial", "Chofer profesional experimentado", "Punto de encuentro en Huacachina, Ica"],
-            "excluded": ["Tasa de ingreso municipal al desierto (S/ 4.00 aprox.)", "Traslado Paracas-Ica (disponible como adicional)"],
+            "excluded": ["Impuesto de dunas: extranjeros S/ 8.10, peruanos S/ 4, niños S/ 4", "Traslado Paracas-Ica (disponible como adicional)"],
             "schedule_label": "* Turnos recomendados a las 4:00 PM y 4:30 PM para disfrutar de la puesta del sol sin el calor sofocante del mediodía.",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el tour en buggies y sandboard en Huacachina?", "a": "Nuestro tour cuesta S/ 70 por persona e incluye el recorrido en buggy tubular, tablas de sandboard con cera y chofer profesional. Aparte se paga la tasa municipal de ingreso al desierto (S/ 4 aprox.). Te confirmamos el costo total antes de reservar, sin sorpresas."},
+                {"q": "¿Cuánto cuesta el tour en buggies y sandboard en Huacachina?", "a": "Nuestro tour cuesta S/ 70 por persona e incluye el recorrido en buggy tubular, tablas de sandboard con cera y chofer profesional. Aparte se paga el impuesto de dunas: S/ 8.10 extranjeros, S/ 4 peruanos y S/ 4 niños de cualquier nacionalidad. Te confirmamos el costo total antes de reservar, sin sorpresas."},
                 {"q": "¿Es seguro el tour en buggies en Huacachina?", "a": "Con un operador formal, sí. Todos nuestros vehículos cuentan con jaula antivuelco, asientos con arnés y choferes autorizados con experiencia en el desierto. Evita los tours informales ofrecidos en la calle sin seguro ni revisión técnica: las autoridades de Ica han advertido sobre ellos."},
                 {"q": "¿Necesito experiencia para hacer sandboard en Huacachina?", "a": "Ninguna. Si es tu primera vez, puedes deslizarte echado boca abajo (modo trineo), lo cual es sumamente fácil, seguro y divertido. Los más experimentados pueden intentarlo sentados o de pie."},
                 {"q": "¿Cuál es el mejor horario para el tour?", "a": "El turno de 4:00 PM es el favorito: la arena ya no quema, la luz es perfecta para fotos y terminas viendo la puesta de sol desde lo alto de las dunas. En verano también es agradable el primer turno de la mañana."},
@@ -258,11 +258,11 @@ tours = {
                 {"icon": "landscape", "title": "Oasis Panoramic View", "desc": "Get amazing birds-eye shots of the beautiful lagoon nestled in the middle of the dunes."}
             ],
             "included": ["Dune buggy ride with professional driver", "Sandboards and wax", "Full safety equipment (harness/roll-cage)", "Meeting point in Huacachina Oasis, Ica"],
-            "excluded": ["Municipal desert entry tax (approx. S/ 4.00)", "Transfer from Paracas to Ica (available as an extra)"],
+            "excluded": ["Dune tax: foreigners S/ 8.10, Peruvians S/ 4, children S/ 4", "Transfer from Paracas to Ica (available as an extra)"],
             "schedule_label": "* Best times are 4:00 PM and 4:30 PM to enjoy the sunset and avoid the intense midday heat.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Huacachina buggy and sandboarding tour cost?", "a": "Our tour costs S/ 70 per person and includes the tubular buggy ride, sandboards with wax, and a professional driver. The municipal desert entrance fee (approx. S/ 4) is paid separately. We confirm the total cost before you book, with no surprises."},
+                {"q": "How much does the Huacachina buggy and sandboarding tour cost?", "a": "Our tour costs S/ 70 per person and includes the tubular buggy ride, sandboards with wax, and a professional driver. The dune tax is paid separately: S/ 8.10 for foreigners, S/ 4 for Peruvians and S/ 4 for children of any nationality. We confirm the total cost before you book, with no surprises."},
                 {"q": "Is the Huacachina dune buggy tour safe?", "a": "With a licensed operator, yes. All our buggies have roll cages, harness seats, and authorized, experienced desert drivers. Avoid informal street-sold tours without insurance or technical inspection; regional authorities have issued warnings about them."},
                 {"q": "Do I need experience to go sandboarding in Huacachina?", "a": "Not at all. Beginners can slide down lying flat on their stomachs (sled style), which is extremely easy, safe, and fun. More adventurous riders can try sitting or standing."},
                 {"q": "What is the best time for the tour?", "a": "The 4:00 PM slot is the favorite: the sand is no longer scorching, the light is perfect for photos, and you finish watching the sunset from the top of the dunes. In summer, the early morning slot is also pleasant."},
@@ -343,62 +343,73 @@ tours = {
         "price": "S/ 190",
         "price_val": "190",
         "price_cur": "PEN",
+        "return_price": 30,  # retorno opcional a Paracas, S/ por persona
+        "price_options": [
+            {"label_es": "Con CulturPisco y city tour", "label_en": "With CulturPisco and city tour", "price_val": "190", "tax": {"adult": 16, "child": 8}},
+            {"label_es": "Con Reserva Nacional", "label_en": "With the National Reserve", "price_val": "190", "tax": {"adult": 22, "child": 11}},
+        ],
         "category": "desierto",
         "es": {
+            "trust_badge_bus": "Termina 6:00 PM en Huacachina",
+            "bus_connection_text": "El tour termina a las 6:00 PM en Huacachina (Ica) y no incluye el retorno a Paracas. Puedes seguir tu ruta desde Ica con tu equipaje. Si tu bus sale de Paracas, añade el retorno opcional (S/ 30 por persona) y consúltanos los tiempos al reservar.",
             "title": "Paracas y Huacachina en un día: mar y dunas | SolyMar",
-            "desc": "Islas Ballestas en lancha por la mañana y buggies con sandboard en Huacachina al atardecer. Incluye el traslado entre Paracas y Huacachina.",
+            "desc": "Islas Ballestas en lancha por la mañana y buggies con sandboard en Huacachina al atardecer. Incluye el traslado de Paracas a Huacachina.",
             "h1": "Paracas y Huacachina en un día",
             "keywords": "paracas y huacachina en un dia, tour paracas huacachina, ballestas y huacachina, full day ica paracas, paracas huacachina precio, ruta sur peru",
             "subtitle": "Navega junto a lobos marinos en Paracas por la mañana y vive la adrenalina de las dunas de Huacachina por la tarde.",
             "intro": "Este tour une <strong>Paracas y Huacachina en un día</strong>: por la mañana, el <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>tour a las Islas Ballestas</a> y su fauna marina; por la tarde, los <a href='buggies-sandboard-huacachina' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>buggies en Huacachina</a> y el sandboard en las dunas que rodean el oasis.",
-            "intro_p2": "Comienzas a las 8:00 AM a bordo de una lancha hacia las <strong>Islas Ballestas</strong>. Luego te trasladamos en transporte climatizado al <strong>Oasis de Huacachina</strong>, con tiempo para almorzar frente a la laguna, y a las 4:00 PM subes al buggy tubular para el circuito de dunas y sandboard al atardecer.",
-            "intro_p3": "Es una buena opción para seguir la ruta sur: puedes regresar a Paracas o quedarte en Huacachina y continuar hacia Nazca o Arequipa, con tu equipaje viajando seguro en nuestro transporte. Si vienes desde la capital, revisa <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>cómo llegar a Paracas desde Lima</a>.",
+            "intro_p2": "Hay <strong>dos versiones</strong>, ambas a S/ 190 y ambas con salida en lancha a las <strong>Islas Ballestas</strong> por la mañana. <strong>Con CulturPisco y city tour:</strong> Islas Ballestas, traslado a Huacachina, CulturPisco, city tour, buggy y sandboarding. <strong>Con Reserva Nacional:</strong> Islas Ballestas y Reserva Nacional de Paracas hasta las 3:00 PM, luego traslado a Huacachina, buggy y sandboarding. En las dos, los buggies salen a las <strong>5:00 PM</strong> y el tour termina a las <strong>6:00 PM en Huacachina</strong>.",
+            "intro_p3": "Es una buena opción para seguir la ruta sur: terminas en Huacachina y puedes continuar hacia Nazca o Arequipa, con tu equipaje viajando seguro en nuestro transporte. Si prefieres volver a Paracas, el retorno es opcional y cuesta S/ 30 por persona. Si vienes desde la capital, revisa <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>cómo llegar a Paracas desde Lima</a>.",
             "why_title": "Itinerario de Paracas a Huacachina",
             "why_items": [
                 {"icon": "directions_boat", "title": "8:00 AM - Islas Ballestas", "desc": "Navegación de 2 horas para conocer el Candelabro y la fauna de las islas."},
-                {"icon": "directions_bus", "title": "10:30 AM - Viaje Paracas a Ica", "desc": "Traslado en transporte turístico climatizado hacia la ciudad de Ica y el Oasis de Huacachina."},
-                {"icon": "restaurant", "title": "12:30 PM - Almuerzo y Paseo", "desc": "Tiempo libre en el Oasis de Huacachina para caminar, almorzar frente a la laguna o comprar souvenirs."},
-                {"icon": "toys", "title": "4:00 PM - Buggies e Ica Sunset", "desc": "Tour de adrenalina pura en tubulares areneros y sandboarding por las dunas al atardecer."}
+                {"icon": "directions_bus", "title": "Con CulturPisco y city tour", "desc": "Después de las islas, traslado a Huacachina, con CulturPisco y city tour."},
+                {"icon": "landscape", "title": "Con Reserva Nacional", "desc": "Después de las islas, Reserva Nacional de Paracas hasta las 3:00 PM y traslado a Huacachina."},
+                {"icon": "toys", "title": "5:00 PM - Buggies y sandboard", "desc": "En las dos versiones terminas en las dunas de Huacachina, en buggy tubular y sandboard, a las 6:00 PM."}
             ],
-            "included": ["Navegación en lancha a Islas Ballestas", "Traslado interprovincial Paracas-Ica (Huacachina)", "Tour en carros areneros tubulares en Huacachina", "Tablas y guía para la práctica de sandboarding", "Seguro de viaje y asistencia en los puntos"],
-            "excluded": ["Impuestos combinados de muelle y SERNANP (S/ 16.00 aprox.)", "Tasa municipal de desierto en Huacachina (S/ 4.00 aprox.)", "Almuerzo y bebidas"],
-            "schedule_label": "* Salida diaria a las 7:45 AM desde el muelle de Paracas. Retorno opcional a Paracas o puedes quedarte en Ica (Huacachina) al finalizar el tour a las 6:30 PM.",
+            "included": ["Navegación en lancha a Islas Ballestas", "Según la versión: CulturPisco y city tour, o Reserva Nacional de Paracas", "Traslado interprovincial Paracas-Ica (Huacachina), solo ida", "Tour en carros areneros tubulares en Huacachina", "Tablas y guía para la práctica de sandboarding", "Seguro de viaje y asistencia en los puntos"],
+            "excluded": ["Impuestos en Paracas, con CulturPisco y city tour: S/ 16 (niños S/ 8)", "Impuestos en Paracas, con Reserva Nacional: S/ 22 (niños S/ 11)", "Impuesto de dunas en Huacachina: extranjeros S/ 8.10, peruanos S/ 4, niños S/ 4", "Retorno a Paracas (opcional, S/ 30 por persona)", "Almuerzo y bebidas"],
+            "schedule_label": "* Salida diaria a las 7:45 AM desde el muelle de Paracas. Buggies a las 5:00 PM; el tour termina a las 6:00 PM en Huacachina. Retorno a Paracas no incluido: opcional por S/ 30 por persona.",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el tour Paracas + Huacachina en un día?", "a": "El tour cuesta S/ 190 por persona e incluye lancha a Ballestas, traslado Paracas-Huacachina, buggies tubulares y sandboard. Aparte se pagan los impuestos de muelle y SERNANP (S/ 16 aprox.) y la tasa municipal del desierto (S/ 4 aprox.). Total real aproximado: S/ 210, sin cobros ocultos."},
-                {"q": "¿Puedo quedarme en Huacachina al finalizar el tour?", "a": "¡Sí! Muchos viajeros continúan su ruta al sur hacia Nazca o Arequipa. Puedes finalizar el tour en Huacachina con tu equipaje a bordo de nuestro transporte sin costo extra. Avísanos al reservar."},
+                {"q": "¿Cuánto cuesta el tour Paracas + Huacachina en un día?", "a": "Las dos versiones cuestan S/ 190 por persona. Aparte se pagan los impuestos en Paracas: S/ 16 (niños S/ 8) con CulturPisco y city tour, o S/ 22 (niños S/ 11) con Reserva Nacional. En ambas se suma el impuesto de Huacachina: S/ 8.10 extranjeros, S/ 4 peruanos y S/ 4 niños. Los niños son de 5 a 16 años; desde los 17 pagan como adultos."},
+                {"q": "¿Qué diferencia hay entre las dos versiones?", "a": "Una incluye CulturPisco y city tour además de las Islas Ballestas y los buggies. La otra cambia esas visitas por la Reserva Nacional de Paracas hasta las 3:00 PM y después viaja a Huacachina. Elige tu versión al reservar."},
+                {"q": "¿El tour incluye el retorno a Paracas?", "a": "No. El tour termina a las 6:00 PM en Huacachina, en las dos versiones. El retorno a Paracas es opcional y cuesta S/ 30 por persona; márcalo al reservar. Muchos viajeros se quedan en Huacachina o continúan hacia Nazca o Arequipa, y llevamos su equipaje hasta allí sin costo extra."},
                 {"q": "¿Qué pasa con mis maletas durante el día?", "a": "Las maletas viajan seguras en la maletera del transporte climatizado que te lleva de Paracas a Huacachina, por lo que no tienes que preocuparte por dejarlas en ningún hotel."},
-                {"q": "¿El tour incluye comida?", "a": "No, pero el itinerario deja tiempo libre en el oasis, donde hay una amplia variedad de restaurantes para almorzar comida criolla, marina o internacional frente a la laguna."},
-                {"q": "¿Es muy agotador hacer Paracas y Huacachina en un día?", "a": "Es un día completo (de 7:45 AM a 6:30 PM aprox.) pero bien balanceado: navegación tranquila por la mañana, traslado con descanso al mediodía y la adrenalina de los buggies recién a las 4:00 PM. La mayoría lo termina con energía para la puesta de sol."},
+                {"q": "¿El tour incluye comida?", "a": "No, el almuerzo y las bebidas van por tu cuenta en las dos versiones."},
+                {"q": "¿Es muy agotador hacer Paracas y Huacachina en un día?", "a": "Es un día completo (de 7:45 AM a 6:00 PM aprox.) pero bien balanceado: navegación tranquila por la mañana, un traslado en el que puedes descansar y la adrenalina de los buggies por la tarde. La mayoría lo termina con energía para la puesta de sol."},
                 {"q": "¿Qué debo llevar?", "a": "Cortavientos para la lancha, bloqueador, lentes de sol, gorra, zapatillas cerradas para el sandboard y efectivo para impuestos y almuerzo. Todo lo demás (chalecos, tablas, cera) lo ponemos nosotros."}
             ]
         },
         "en": {
+            "trust_badge_bus": "Ends at 6:00 PM in Huacachina",
+            "bus_connection_text": "The tour ends at 6:00 PM in Huacachina (Ica) and does not include the return to Paracas. You can continue your trip from Ica with your luggage. If your bus leaves from Paracas, add the optional return (S/ 30 per person) and check timings with us when booking.",
             "title": "Paracas and Huacachina in One Day: Sea & Dunes | SolyMar",
-            "desc": "Ballestas Islands by boat in the morning, dune buggies and sandboarding in Huacachina at sunset. Transfer between Paracas and Huacachina included.",
+            "desc": "Ballestas Islands by boat in the morning, dune buggies and sandboarding in Huacachina at sunset. Transfer from Paracas to Huacachina included.",
             "h1": "Paracas & Huacachina One-Day Tour",
             "keywords": "paracas and huacachina one day, paracas huacachina tour, ballestas and huacachina, full day ica paracas, paracas huacachina price, peru south route",
             "subtitle": "Sail alongside sea lions in Paracas by morning and ride the giant dunes of Huacachina by afternoon.",
             "intro": "This tour brings together <strong>Paracas and Huacachina in one day</strong>: the <a href='islas-ballestas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Ballestas Islands tour</a> and its marine wildlife in the morning, then a <a href='buggies-sandboard-huacachina' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>Huacachina dune buggy</a> ride and sandboarding on the dunes around the oasis in the afternoon.",
-            "intro_p2": "You start at 8:00 AM sailing to the <strong>Ballestas Islands</strong>. Then we drive you in air-conditioned transport to the <strong>Huacachina Oasis</strong>, with time for lunch by the lagoon, and at 4:00 PM you board the tubular buggy for the dune circuit and sunset sandboarding.",
-            "intro_p3": "It works well if you are heading south: return to Paracas or stay in Huacachina and continue to Nazca or Arequipa, with your luggage traveling safely in our vehicle. Coming from Lima? Read <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>how to get from Lima to Paracas</a>.",
+            "intro_p2": "There are <strong>two versions</strong>, both S/ 190 and both starting with a morning boat trip to the <strong>Ballestas Islands</strong>. <strong>With CulturPisco and city tour:</strong> Ballestas Islands, transfer to Huacachina, CulturPisco, city tour, dune buggy and sandboarding. <strong>With the National Reserve:</strong> Ballestas Islands and the Paracas National Reserve until 3:00 PM, then transfer to Huacachina, dune buggy and sandboarding. In both, the buggies leave at <strong>5:00 PM</strong> and the tour ends at <strong>6:00 PM in Huacachina</strong>.",
+            "intro_p3": "It works well if you are heading south: you finish in Huacachina and can continue to Nazca or Arequipa, with your luggage traveling safely in our vehicle. If you would rather go back to Paracas, the return is optional and costs S/ 30 per person. Coming from Lima? Read <a href='blog/lima-a-paracas' class='text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary'>how to get from Lima to Paracas</a>.",
             "why_title": "Paracas to Huacachina Itinerary",
             "why_items": [
                 {"icon": "directions_boat", "title": "8:00 AM - Ballestas Islands", "desc": "2-hour speedboat tour to see the Candelabra geoglyph and island marine fauna."},
-                {"icon": "directions_bus", "title": "10:30 AM - Drive Paracas to Ica", "desc": "Travel in an air-conditioned tourist minivan to the city of Ica and the Huacachina Oasis."},
-                {"icon": "restaurant", "title": "12:30 PM - Lunch & Oasis Walk", "desc": "Free time to enjoy lunch overlooking the lagoon, walk around the oasis, or buy souvenirs."},
-                {"icon": "toys", "title": "4:00 PM - Buggies & Sandboarding", "desc": "Exciting dune buggy ride and sandboarding adventure on the giant dunes at sunset."}
+                {"icon": "directions_bus", "title": "With CulturPisco and city tour", "desc": "After the islands, transfer to Huacachina, with CulturPisco and a city tour."},
+                {"icon": "landscape", "title": "With the National Reserve", "desc": "After the islands, the Paracas National Reserve until 3:00 PM, then the transfer to Huacachina."},
+                {"icon": "toys", "title": "5:00 PM - Buggies & Sandboarding", "desc": "Both versions finish on the Huacachina dunes with a tubular buggy ride and sandboarding, at 6:00 PM."}
             ],
-            "included": ["Speedboat tour to the Ballestas Islands", "Direct tourist transfer from Paracas to Huacachina (Ica)", "Tubular buggy tour in the Huacachina desert", "Sandboarding equipment and instruction", "Passenger insurance and travel coordinator assistance"],
-            "excluded": ["Combined Ballestas/SERNANP tax (approx. S/ 16.00)", "Huacachina desert entrance tax (approx. S/ 4.00)", "Lunch and drinks"],
-            "schedule_label": "* Daily departures at 7:45 AM. You can return to Paracas at the end of the tour or stay in Huacachina/Ica after 6:30 PM.",
+            "included": ["Speedboat tour to the Ballestas Islands", "Depending on the version: CulturPisco and city tour, or the Paracas National Reserve", "Direct one-way tourist transfer from Paracas to Huacachina (Ica)", "Tubular buggy tour in the Huacachina desert", "Sandboarding equipment and instruction", "Passenger insurance and travel coordinator assistance"],
+            "excluded": ["Paracas taxes, CulturPisco and city tour version: S/ 16 (children S/ 8)", "Paracas taxes, National Reserve version: S/ 22 (children S/ 11)", "Huacachina dune tax: foreigners S/ 8.10, Peruvians S/ 4, children S/ 4", "Return to Paracas (optional, S/ 30 per person)", "Lunch and drinks"],
+            "schedule_label": "* Daily departures at 7:45 AM. Dune buggies at 5:00 PM; the tour ends at 6:00 PM in Huacachina. Return to Paracas not included: optional for S/ 30 per person.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Paracas + Huacachina one-day tour cost?", "a": "The tour costs S/ 190 per person and includes the Ballestas boat trip, the Paracas-Huacachina transfer, tubular buggies, and sandboarding. Pier/SERNANP taxes (approx. S/ 16) and the municipal desert fee (approx. S/ 4) are paid separately. Approximate real total: S/ 210, no hidden charges."},
-                {"q": "Can I finish the tour in Huacachina instead of returning to Paracas?", "a": "Yes! Many travelers continue south to Nazca or Arequipa. You can end your day in Huacachina with your luggage on board at no extra cost. Just let us know when booking."},
+                {"q": "How much does the Paracas + Huacachina one-day tour cost?", "a": "Both versions cost S/ 190 per person. Paracas taxes are paid separately: S/ 16 (children S/ 8) with CulturPisco and city tour, or S/ 22 (children S/ 11) with the National Reserve. Both add the Huacachina tax: S/ 8.10 for foreigners, S/ 4 for Peruvians and S/ 4 for children. Children means ages 5 to 16; from 17 they pay as adults."},
+                {"q": "What is the difference between the two versions?", "a": "One adds CulturPisco and a city tour to the Ballestas Islands and the dune buggies. The other replaces them with the Paracas National Reserve until 3:00 PM and then drives to Huacachina. Choose your version when booking."},
+                {"q": "Does the tour include the return to Paracas?", "a": "No. The tour ends at 6:00 PM in Huacachina in both versions. The return to Paracas is optional and costs S/ 30 per person; select it when booking. Many travelers stay in Huacachina or continue to Nazca or Arequipa, and we carry their luggage there at no extra cost."},
                 {"q": "Where is my luggage kept during the tour?", "a": "Your bags travel securely in the trunk of the air-conditioned vehicle that takes you from Paracas to Huacachina, so you never have to leave them at a hotel."},
-                {"q": "Is food included in the tour?", "a": "No, but the itinerary leaves free time at the oasis, where you will find plenty of restaurants serving Peruvian, seafood, and international dishes by the lagoon."},
-                {"q": "Is doing Paracas and Huacachina in one day exhausting?", "a": "It is a full day (approx. 7:45 AM to 6:30 PM) but well balanced: a calm boat ride in the morning, a restful transfer at noon, and the buggy adrenaline only at 4:00 PM. Most travelers finish with energy to spare for the sunset."},
+                {"q": "Is food included in the tour?", "a": "No, lunch and drinks are on your own in both versions."},
+                {"q": "Is doing Paracas and Huacachina in one day exhausting?", "a": "It is a full day (approx. 7:45 AM to 6:00 PM) but well balanced: a calm boat ride in the morning, a transfer where you can rest, and the buggy adrenaline in the afternoon. Most travelers finish with energy to spare for the sunset."},
                 {"q": "What should I bring?", "a": "A windbreaker for the boat, sunscreen, sunglasses, a cap, closed shoes for sandboarding, and cash for taxes and lunch. Everything else (life jackets, boards, wax) is on us."}
             ]
         }
@@ -634,11 +645,17 @@ tours = {
     "mini-buggies-paracas": {
         "filename": "mini-buggies-paracas.html",
         "image": "img/atv-gokart.jpg",
-        "price": "S/ 120",
-        "price_val": "120",
+        "price": "S/ 80",
+        "price_val": "80",
         "price_cur": "PEN",
+        "price_options": [
+            {"label_es": "Mini buggy (2 plazas)", "label_en": "Mini buggy (2 seats)", "price_val": "80", "min_pax": 2},
+            {"label_es": "Cuatrimoto (1 persona por moto)", "label_en": "ATV (1 person per quad)", "price_val": "120", "no_kids": True},
+        ],
         "category": "desierto",
         "es": {
+            "price_sub_label": "Por persona en mini buggy (mín. 2); cuatrimoto, S/ 120",
+            "per_person_no_fees_label": "Mini buggy, por persona (mínimo 2). Cuatrimoto, 1 persona por moto: S/ 120 (≈ US$ 33)",
             "title": "Cuatrimotos en Paracas: maneja tu ATV o mini buggy | SolyMar",
             "desc": "Maneja tu propia cuatrimoto o un mini buggy de dos plazas por rutas autorizadas de la Reserva de Paracas, con guía en caravana y vistas al mar.",
             "h1": "Cuatrimotos y mini buggies en Paracas",
@@ -659,7 +676,7 @@ tours = {
             "schedule_label": "* Salidas diarias programadas a las 9:00 AM, 11:30 AM, 2:00 PM y 4:00 PM. Duración: 2 horas aprox.",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el tour en cuatrimoto o mini buggy en Paracas?", "a": "El tour cuesta S/ 120 e incluye el vehículo (cuatrimoto individual o mini buggy de 2 plazas), guía instructor en ruta, casco, lentes antipolvo y la práctica de manejo previa. Solo se paga aparte la entrada a la Reserva (S/ 11)."},
+                {"q": "¿Cuánto cuesta el tour en cuatrimoto o mini buggy en Paracas?", "a": "El mini buggy de 2 plazas cuesta S/ 80 por persona (≈ US$ 22), con un mínimo de 2 pasajeros. La cuatrimoto cuesta S/ 120 (≈ US$ 33) y va 1 sola persona por moto. El precio incluye el vehículo, guía instructor en ruta, casco, lentes antipolvo y la práctica de manejo previa. Solo se paga aparte la entrada a la Reserva (S/ 11; niños de 5 a 16 años, S/ 3)."},
                 {"q": "¿Se necesita experiencia para conducir?", "a": "No, todos nuestros vehículos son completamente automáticos y muy fáciles de operar. Realizamos una práctica previa antes de salir al desierto para tu seguridad."},
                 {"q": "¿Es obligatorio tener licencia para manejar una cuatrimoto?", "a": "Sí, para quien vaya a conducir es obligatorio ser mayor de edad y presentar una licencia de conducir física vigente (peruana o internacional). Los menores de edad pueden viajar como acompañantes en los buggies."},
                 {"q": "¿Cuál es la diferencia entre Cuatrimoto y Buggy?", "a": "La cuatrimoto (ATV) se conduce de manera individual y con manubrio (estilo motocicleta). El mini buggy es biplaza, con volante y pedales tradicionales (estilo kart), ideal para ir con copiloto."},
@@ -667,6 +684,8 @@ tours = {
             ]
         },
         "en": {
+            "price_sub_label": "Per person in a mini buggy (min. 2); ATV, S/ 120",
+            "per_person_no_fees_label": "Mini buggy, per person (minimum 2). ATV, 1 person per quad: S/ 120 (≈ US$ 33)",
             "title": "Paracas ATV Tour: Quad Bikes & Mini Buggies | SolyMar",
             "desc": "Drive your own quad bike or a two-seater mini buggy along authorized trails in the Paracas Reserve, following a guide, with ocean views along the way.",
             "h1": "Paracas ATV & Mini Buggy Tour",
@@ -687,7 +706,7 @@ tours = {
             "schedule_label": "* Daily departures at 9:00 AM, 11:30 AM, 2:00 PM, and 4:00 PM. Duration: approx. 2 hours.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Paracas ATV or mini buggy tour cost?", "a": "The tour costs S/ 120 and includes the vehicle (single ATV or 2-seater mini buggy), a route instructor, helmet, dust goggles, and a pre-tour driving practice. Only the Reserve entrance fee (S/ 11) is paid separately."},
+                {"q": "How much does the Paracas ATV or mini buggy tour cost?", "a": "The 2-seater mini buggy costs S/ 80 per person (≈ US$ 22), with a minimum of 2 passengers. The ATV costs S/ 120 (≈ US$ 33), with only 1 person per quad. The price includes the vehicle, a route instructor, helmet, dust goggles, and a pre-tour driving practice. Only the Reserve entrance fee (S/ 11; children aged 5 to 16, S/ 3) is paid separately."},
                 {"q": "Do I need experience to drive?", "a": "Not at all. All our ATVs and buggies are fully automatic and user-friendly. We run a brief practice test before departure to make sure you are comfortable."},
                 {"q": "Do I need a driver's license to ride an ATV in Paracas?", "a": "Yes, drivers must be of legal age and show a valid physical driver's license (local or international). Minors are welcome to ride as passengers in the two-seater buggies."},
                 {"q": "What is the difference between an ATV and a Buggy?", "a": "The ATV (quad bike) is a single-rider vehicle with handlebars (motorcycle style). The mini buggy is a two-seater with a steering wheel and pedals (kart style), perfect for riding with a co-pilot."},
@@ -1068,13 +1087,28 @@ PRICE_USD_MAP = {
     "parapente": "≈ US$ 87",
     "buceo": "≈ US$ 131",
     "kayak-paddle-paracas": "≈ US$ 16",
-    "mini-buggies-paracas": "≈ US$ 33",
+    "mini-buggies-paracas": "≈ US$ 22",
     "tambo-colorado": "≈ US$ 22",
     "yakupark-paracas": "≈ US$ 14",
     "trekking": "≈ US$ 33",
     "adrenarena": "≈ US$ 40",
     "transporte-personalizado": "Custom Quote",
 }
+
+# Impuestos/entradas por persona en S/ (niño: 5 a 16 años). None = no aplica o se confirma por WhatsApp.
+TAXES = {
+    "islas-ballestas": {"adult": 16, "child": 8, "huacachina": False},
+    "reserva-nacional-paracas": {"adult": 11, "child": 3, "huacachina": False},
+    "ballestas-y-reserva-full-day": {"adult": 22, "child": 11, "huacachina": False},
+    "parapente": {"adult": 11, "child": 3, "huacachina": False},
+    "trekking": {"adult": 11, "child": 3, "huacachina": False},
+    "mini-buggies-paracas": {"adult": 11, "child": 3, "huacachina": False},
+    "buggies-sandboard-huacachina": {"adult": 0, "child": 0, "huacachina": True},
+    "paracas-huacachina-full-day": {"adult": None, "child": None, "huacachina": True},  # Paracas: price_options[].tax
+    "buceo": {"adult": 16, "child": None, "huacachina": False},
+    "tambo-colorado": {"adult": None, "child": None, "huacachina": False},  # dato contradictorio
+}
+HUACACHINA_TAX = {"peru": 4, "foreign": 8.10, "child": 4}
 
 QUICK_FACTS = {
     "islas-ballestas": {
@@ -1098,8 +1132,8 @@ QUICK_FACTS = {
         "en": {"sched": "Daily 10:00 AM", "sched_sub": "Hotel pick-up", "dur": "4 Hours", "dur_sub": "Winery & vineyard trail", "type": "Tasting & Heritage", "type_sub": "Artisanal & historic cellars", "diff": "Easy", "diff_sub": "Culture & tasting", "guide": "Sommelier Guide", "guide_sub": "Pisco expert", "group": "Small Group", "group_sub": "Tastings included"}
     },
     "paracas-huacachina-full-day": {
-        "es": {"sched": "Diario 8:00 AM", "sched_sub": "Salida temprano", "dur": "10 Horas", "dur_sub": "Ballestas + Huacachina", "type": "Combo Todo en Uno", "type_sub": "Mar, Reserva y Dunas", "diff": "Fácil - Moderado", "diff_sub": "Aventura completa", "guide": "Guía Bilingüe", "guide_sub": "Coordinación continua", "group": "Grupo Reducido", "group_sub": "Todos los traslados inc."},
-        "en": {"sched": "Daily 8:00 AM", "sched_sub": "Early morning start", "dur": "10 Hours", "dur_sub": "Ballestas + Huacachina", "type": "All-in-One Combo", "type_sub": "Sea, Reserve & Dunes", "diff": "Easy - Moderate", "diff_sub": "Complete day trip", "guide": "Bilingual Guide", "guide_sub": "Full-day assistance", "group": "Small Group", "group_sub": "All transfers included"}
+        "es": {"sched": "Diario 8:00 AM", "sched_sub": "Salida temprano", "dur": "10 Horas", "dur_sub": "Ballestas + Huacachina", "type": "Combo Todo en Uno", "type_sub": "City tour o Reserva", "diff": "Fácil - Moderado", "diff_sub": "Aventura completa", "guide": "Guía Bilingüe", "guide_sub": "Coordinación continua", "group": "Grupo Reducido", "group_sub": "Traslado a Huacachina inc."},
+        "en": {"sched": "Daily 8:00 AM", "sched_sub": "Early morning start", "dur": "10 Hours", "dur_sub": "Ballestas + Huacachina", "type": "All-in-One Combo", "type_sub": "City tour or Reserve", "diff": "Easy - Moderate", "diff_sub": "Complete day trip", "guide": "Bilingual Guide", "guide_sub": "Full-day assistance", "group": "Small Group", "group_sub": "Transfer to Huacachina inc."}
     },
     "parapente": {
         "es": {"sched": "10:00 AM - 4:00 PM", "sched_sub": "Ventana de viento óptima", "dur": "5-7 min vuelo", "dur_sub": "1 h o más en total", "type": "Vuelo Tándem", "type_sub": "Cerro Maldito / Supay", "diff": "Fácil", "diff_sub": "Sin experiencia previa", "guide": "Piloto Instructor", "guide_sub": "Licencia oficial APVL", "group": "Vuelo 1 a 1", "group_sub": "Equipos homologados"},
@@ -1114,8 +1148,8 @@ QUICK_FACTS = {
         "en": {"sched": "6:30 AM - 9:00 AM", "sched_sub": "Calm morning waters", "dur": "1.5 - 2 Hours", "dur_sub": "Bay exploration", "type": "Paddling Tour", "type_sub": "Paracas Bay wildlife", "diff": "Easy", "diff_sub": "Beginner friendly", "guide": "Safety Instructor", "guide_sub": "Briefing & support", "group": "Single or Double", "group_sub": "Life vests included"}
     },
     "mini-buggies-paracas": {
-        "es": {"sched": "Salidas programadas", "sched_sub": "Mañanas y tardes", "dur": "2 Horas", "dur_sub": "Circuito por dunas", "type": "Manejo Propio 4x4", "type_sub": "Dunas y senderos desérticos", "diff": "Fácil - Moderado", "diff_sub": "Breve instrucción previa", "guide": "Guía Líder 4x4", "guide_sub": "Vehículo guía y auxilio", "group": "2 por Buggy", "group_sub": "Casco y antiparras inc."},
-        "en": {"sched": "Scheduled departures", "sched_sub": "Mornings & afternoons", "dur": "2 Hours", "dur_sub": "Dune trail driving", "type": "Self-Drive Buggies", "type_sub": "Dunes & desert trails", "diff": "Easy - Moderate", "diff_sub": "Briefing & practice", "guide": "Lead Guide & Support", "guide_sub": "Pace leader & assistance", "group": "2 per Buggy", "group_sub": "Helmet & goggles inc."}
+        "es": {"sched": "Salidas programadas", "sched_sub": "Mañanas y tardes", "dur": "2 Horas", "dur_sub": "Circuito por dunas", "type": "Manejo Propio 4x4", "type_sub": "Dunas y senderos desérticos", "diff": "Fácil - Moderado", "diff_sub": "Breve instrucción previa", "guide": "Guía Líder 4x4", "guide_sub": "Vehículo guía y auxilio", "group": "2 por Buggy, 1 por Cuatrimoto", "group_sub": "Casco y antiparras inc."},
+        "en": {"sched": "Scheduled departures", "sched_sub": "Mornings & afternoons", "dur": "2 Hours", "dur_sub": "Dune trail driving", "type": "Self-Drive Buggies", "type_sub": "Dunes & desert trails", "diff": "Easy - Moderate", "diff_sub": "Briefing & practice", "guide": "Lead Guide & Support", "guide_sub": "Pace leader & assistance", "group": "2 per Buggy, 1 per ATV", "group_sub": "Helmet & goggles inc."}
     },
     "tambo-colorado": {
         "es": {"sched": "Diario 9:00 AM", "sched_sub": "Recojo en hotel", "dur": "3 Horas", "dur_sub": "Valle de Pisco", "type": "Arqueología Inca", "type_sub": "Palacio de adobe rojo", "diff": "Fácil", "diff_sub": "Paseo peatonal suave", "guide": "Guía de Historia", "guide_sub": "Certificado especializado", "group": "Grupo Reducido", "group_sub": "Transporte ida y vuelta"},
@@ -1301,7 +1335,7 @@ HERO_GALLERIES = {
 }
 
 # Bump when css/style.css or js/*.js change: the server caches them for a month.
-ASSET_VERSION = "2026122301"
+ASSET_VERSION = "2026122302"
 
 # Shared SVG snippet (WhatsApp mark from Simple Icons)
 WA_ICON = '<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
@@ -1414,7 +1448,7 @@ template = """<!DOCTYPE html>
                     </nav>
                     <h1 class="rise-in [--i:1] font-display text-display lg:text-[3.25rem] text-primary mb-6 text-balance">{h1}</h1>
                     <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch] mb-8">{subtitle}</p>
-                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-3.5 px-7 rounded-full whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-3.5 px-7 rounded-full whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
                         {wa_icon}
                         <span>{sidebar_whatsapp_btn}</span>
                     </a>
@@ -1542,7 +1576,7 @@ template = """<!DOCTYPE html>
 
                 <!-- Reserva -->
                 <aside>
-                    <div class="lg:sticky lg:top-24 bg-surface-container rounded-card p-5 sm:p-9 flex flex-col gap-7">
+                    <div class="bg-surface-container rounded-card p-5 sm:p-9 flex flex-col gap-7">
 
                         <div>
                             <p class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.04em]">
@@ -1567,7 +1601,8 @@ template = """<!DOCTYPE html>
                         </ul>
 
                         <div>
-                            <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+{booking_form}
+                            <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
                                 {wa_icon}
                                 <span>{sidebar_whatsapp_btn}</span>
                             </a>
@@ -1640,7 +1675,7 @@ template = """<!DOCTYPE html>
                     <h2 class="font-display text-heading sm:text-heading-lg md:text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">{cta_desc}</p>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                        <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-on-tertiary text-white py-3.5 px-7 rounded-full whitespace-nowrap transition-opacity hover:opacity-85 active:scale-[0.98]">
+                        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-on-tertiary text-white py-3.5 px-7 rounded-full whitespace-nowrap transition-opacity hover:opacity-85 active:scale-[0.98]">
                             {wa_icon}
                             <span>{cta_button_label}</span>
                         </a>
@@ -1661,7 +1696,7 @@ template = """<!DOCTYPE html>
             <p class="text-xs text-on-surface-variant truncate">{price_sub_label}</p>
             <p class="font-display text-lg text-on-surface leading-tight whitespace-nowrap tabular-nums">{bar_price}</p>
         </div>
-        <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-tertiary text-on-tertiary py-3 px-5 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+        <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-tertiary text-on-tertiary py-3 px-5 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-tertiary-container active:scale-[0.98]">
             {wa_icon}
             <span>{sidebar_whatsapp_btn}</span>
         </a>
@@ -1671,6 +1706,7 @@ template = """<!DOCTYPE html>
 
     <script src="{root_prefix}js/header.js?v={asset_version}" defer></script>
     <script src="{root_prefix}js/footer.js?v={asset_version}" defer></script>
+    <script src="{root_prefix}js/booking.js?v={asset_version}" defer></script>
     {hero_slider_js}
 </body>
 
@@ -1697,6 +1733,17 @@ common = {
         "sidebar_guarantee_badge": "Salida diaria garantizada",
         "sidebar_small_group_badge": "Grupo reducido",
         "sidebar_whatsapp_btn": "Reservar por WhatsApp",
+        "form_first": "Nombre",
+        "form_last": "Apellido",
+        "form_date": "Fecha del tour",
+        "form_option": "Opción",
+        "form_pax": "Pasajeros",
+        "form_has_kids": "Viajan niños",
+        "form_kids": "Niños (5 a 16 años)",
+        "form_kids_note": "Desde los 17 pagan como adultos. Menores de 5: consultar.",
+        "form_return": "Retorno a Paracas (+S/ {price} por persona)",
+        "form_less": "Quitar uno",
+        "form_more": "Añadir uno",
         "instant_reply_subtext": "Respuesta inmediata y confirmación de fecha",
         "alt_contacts_label": "¿No usas WhatsApp? Escríbenos aquí",
         "email_btn_label": "Enviar email",
@@ -1750,6 +1797,17 @@ common = {
         "sidebar_guarantee_badge": "Guaranteed daily departure",
         "sidebar_small_group_badge": "Small group",
         "sidebar_whatsapp_btn": "Book on WhatsApp",
+        "form_first": "First name",
+        "form_last": "Last name",
+        "form_date": "Tour date",
+        "form_option": "Option",
+        "form_pax": "Passengers",
+        "form_has_kids": "Travelling with children",
+        "form_kids": "Children (5 to 16 years)",
+        "form_kids_note": "From age 17 they pay as adults. Under 5: please ask us.",
+        "form_return": "Return to Paracas (+S/ {price} per person)",
+        "form_less": "Remove one",
+        "form_more": "Add one",
         "instant_reply_subtext": "Instant reply & date confirmation in English",
         "alt_contacts_label": "Don't use WhatsApp? Reach out here",
         "email_btn_label": "Send email",
@@ -1794,6 +1852,7 @@ common = {
 # GENERATE INDIVIDUAL TOUR PAGES
 # ==========================================
 
+import html
 import urllib.parse
 import json
 import os
@@ -1888,6 +1947,86 @@ tours_index_texts = {
         "whatsapp_text": "Hi!%20I'd%20like%20help%20planning%20my%20tours%20itinerary%20in%20Paracas"
     }
 }
+
+FIELD_CLASS = "block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface"
+STEP_CLASS = "size-12 shrink-0 rounded-full border border-on-surface/50 text-xl leading-none text-on-surface transition-colors hover:bg-surface-container-low aria-disabled:opacity-40"
+
+
+def stepper(name, label, value, comm, note=""):
+    note_id = f' aria-describedby="book-{name}-note"' if note else ""
+    note_html = f'\n                                    <p id="book-{name}-note" class="mt-2 text-sm text-on-surface-variant">{note}</p>' if note else ""
+    return f"""<div>
+                                    <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{label}</label>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" data-step="{name}" value="-1" aria-label="{label}: {comm['form_less']}" class="{STEP_CLASS}">−</button>
+                                        <input id="book-{name}" name="{name}" type="number" inputmode="numeric" required value="{value}"{note_id} class="{FIELD_CLASS} [appearance:textfield] text-center tabular-nums" />
+                                        <button type="button" data-step="{name}" value="1" aria-label="{label}: {comm['form_more']}" class="{STEP_CLASS}">+</button>
+                                    </div>{note_html}
+                                </div>"""
+
+
+def booking_form(tour_key, lang):
+    """Formulario #reservar; js/booking.js lo muestra, calcula con data-booking y arma el mensaje de WhatsApp."""
+    tour, comm = tours_formatted[tour_key], common[lang]
+    quote_only = tour.get("quote_only", False)
+    tax = TAXES.get(tour_key)
+    huacachina = bool(tax and tax["huacachina"])
+    return_price = tour.get("return_price")
+    options = [
+        {"label": o[f"label_{lang}"], "price": float(o["price_val"]), "tax": o.get("tax"), "minPax": o.get("min_pax", 1), "noKids": o.get("no_kids", False)}
+        for o in tour.get("price_options", [])
+    ]
+    data = {
+        "lang": lang,
+        "title": tour[lang]["h1"],
+        "category": tour["category"],
+        "quoteOnly": quote_only,
+        "price": float(tour["price_val"]),
+        "usd": 0 if quote_only else int(PRICE_USD_MAP[tour_key].split()[-1]),
+        "returnPrice": return_price,
+        "options": options,
+        "tax": tax and {"adult": tax["adult"], "child": tax["child"]},
+        "dunes": HUACACHINA_TAX if huacachina else None,
+        # En inglés los adultos cuentan como extranjeros; en español no se sabe y se muestran las dos tasas.
+        "adultDunes": HUACACHINA_TAX["foreign"] if huacachina and lang == "en" else None,
+    }
+    data_attr = html.escape(json.dumps(data, ensure_ascii=False))
+
+    def checkbox(name, label):
+        return f"""<label class="flex min-h-11 cursor-pointer items-center gap-3 text-on-surface">
+                                    <input name="{name}" type="checkbox" class="size-5 shrink-0 accent-primary" />
+                                    {label}
+                                </label>"""
+
+    def field(name, control):
+        return f"""<div>
+                                    <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{comm[f'form_{name}']}</label>
+                                    {control}
+                                </div>"""
+
+    fields = [
+        field("first", f'<input id="book-first" name="first" type="text" autocomplete="given-name" required pattern=".*\\S.*" class="{FIELD_CLASS}" />'),
+        field("last", f'<input id="book-last" name="last" type="text" autocomplete="family-name" required pattern=".*\\S.*" class="{FIELD_CLASS}" />'),
+        field("date", f'<input id="book-date" name="date" type="date" required class="{FIELD_CLASS}" />'),
+    ]
+    if options:
+        items = "".join(f'<option value="{i}">{html.escape(o["label"])}</option>' for i, o in enumerate(options))
+        fields.append(field("option", f'<select id="book-option" name="option" class="{FIELD_CLASS}">{items}</select>'))
+    fields.append(stepper("pax", comm["form_pax"], 1, comm))
+    fields.append(checkbox("hasKids", comm["form_has_kids"]))
+    fields.append('<div data-kids hidden>' + stepper("kids", comm["form_kids"], 0, comm, comm["form_kids_note"]) + "</div>")
+    if return_price:
+        fields.append(checkbox("back", comm["form_return"].format(price=return_price)))
+    fields_html = "\n                                ".join(fields)
+    return f"""                            <form id="reservar" hidden data-booking="{data_attr}" class="flex flex-col gap-4">
+                                {fields_html}
+                                <div data-summary aria-live="polite" class="border-t border-on-surface/10 pt-4 text-[0.9375rem] tabular-nums"></div>
+                                <button type="submit" class="flex w-full cursor-pointer items-center justify-center gap-2.5 bg-tertiary text-on-tertiary py-4 px-6 rounded-full text-lg transition-colors hover:bg-tertiary-container active:scale-[0.98]">
+                                    {WA_ICON}
+                                    <span>{comm['sidebar_whatsapp_btn']}</span>
+                                </button>
+                            </form>"""
+
 
 for tour_key, tour_info in tours_formatted.items():
     cat = tour_info["category"]
@@ -2102,14 +2241,14 @@ for tour_key, tour_info in tours_formatted.items():
             intro_p3=content["intro_p3"],
             trust_badge_guide=comm["trust_badge_guide"],
             trust_badge_cancel=comm["trust_badge_cancel"],
-            trust_badge_bus=comm["trust_badge_bus"],
+            trust_badge_bus=content.get("trust_badge_bus", comm["trust_badge_bus"]),
             why_title=content["why_title"],
             why_items_html=why_items_html,
             meeting_card_title=comm["meeting_card_title"],
             meeting_hotel_text=comm["meeting_hotel_text"],
             meeting_office_text=comm["meeting_office_text"],
             bus_connection_title=comm["bus_connection_title"],
-            bus_connection_text=comm["bus_connection_text"],
+            bus_connection_text=content.get("bus_connection_text", comm["bus_connection_text"]),
             what_to_bring_title=comm["what_to_bring_title"],
             what_to_bring_html=what_to_bring_html,
             reviews_title=comm["reviews_title"],
@@ -2122,7 +2261,7 @@ for tour_key, tour_info in tours_formatted.items():
             sidebar_guarantee_badge=comm["sidebar_guarantee_badge"],
             sidebar_small_group_badge=comm["sidebar_small_group_badge"],
             sidebar_price_block=sidebar_price_block,
-            per_person_no_fees_label=comm["per_person_no_fees_label"],
+            per_person_no_fees_label=content.get("per_person_no_fees_label", comm["per_person_no_fees_label"]),
             whats_included_label=comm["whats_included_label"],
             price_sub_label=price_sub,
             included_html=included_html,
@@ -2131,6 +2270,7 @@ for tour_key, tour_info in tours_formatted.items():
             weather_guarantee_text=comm["weather_guarantee_text"],
             payment_methods_text=comm["payment_methods_text"],
             whatsapp_text=whatsapp_text_encoded,
+            booking_form=booking_form(tour_key, lang),
             sidebar_whatsapp_btn=comm["sidebar_whatsapp_btn"],
             instant_reply_subtext=comm["instant_reply_subtext"],
             alt_contacts_label=comm["alt_contacts_label"],

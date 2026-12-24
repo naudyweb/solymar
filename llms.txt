@@ -50,7 +50,7 @@
    - **Precio:** S/ 50 (≈ US$ 14)
    - **Horario:** Salida diaria a las 11:00 AM desde nuestra oficina o recojo en hotel. Duración: 3.5 horas aprox.
    - **Incluye:** Transporte turístico con aire acondicionado; Guía profesional certificado en español; Traslado ida y vuelta desde tu hotel; Seguro de viaje de pasajeros
-   - **No incluye:** Boleto de ingreso SERNANP (S/ 11 adultos, S/ 5 niños); Almuerzo en caleta Lagunillas
+   - **No incluye:** Boleto de ingreso SERNANP (S/ 11 adultos; niños de 5 a 16 años, S/ 3); Almuerzo en caleta Lagunillas
 
 3. **[Full Day Paracas: Islas Ballestas + Reserva Nacional](https://solymarparacas.com/ballestas-y-reserva-full-day)**
    - Islas Ballestas en lancha por la mañana y Reserva Nacional con Playa Roja después, todo en un día. Te recogemos en tu hotel o en el terminal de bus.
@@ -58,7 +58,7 @@
    - **Horario:** Salida diaria a las 7:45 AM. Retorno aproximado a las 3:00 PM. Ideal si vienes desde Lima o vas hacia Ica.
    - **Duración:** 6.5 Horas
    - **Incluye:** Tour en lancha a Islas Ballestas; Tour terrestre a la Reserva Nacional; Guías bilingües certificados; Traslado ida y vuelta desde tu hotel o estación de bus; Seguro de viaje y chalecos salvavidas
-   - **No incluye:** Impuestos combinados de muelle y SERNANP (S/ 22 por persona); Almuerzos y bebidas
+   - **No incluye:** Impuestos combinados de muelle y SERNANP (adultos S/ 22, niños S/ 11); Almuerzos y bebidas
 
 4. **[Buggies y sandboard en Huacachina](https://solymarparacas.com/buggies-sandboard-huacachina)**
    - Recorre las dunas de Huacachina, en Ica, en buggy tubular con chofer profesional y practica sandboard hasta la puesta de sol. Tabla y cera incluidas.
@@ -66,7 +66,7 @@
    - **Horario:** Turnos recomendados a las 4:00 PM y 4:30 PM para disfrutar de la puesta del sol sin el calor sofocante del mediodía.
    - **Duración:** 2 Horas
    - **Incluye:** Recorrido en carro arenero tubular (buggy); Tablas de sandboard y cera especial; Chofer profesional experimentado; Punto de encuentro en Huacachina, Ica
-   - **No incluye:** Tasa de ingreso municipal al desierto (S/ 4.00 aprox.); Traslado Paracas-Ica (disponible como adicional)
+   - **No incluye:** Impuesto de dunas (extranjeros S/ 8.10, peruanos S/ 4, niños S/ 4); Traslado Paracas-Ica (disponible como adicional)
 
 5. **[Ruta del Pisco en Ica: bodegas y viñedos](https://solymarparacas.com/ruta-del-pisco-bodegas-ica)**
    - Tour de bodegas en Ica con degustación de piscos y vinos en cada parada. Conoce productores artesanales e industriales, con transporte desde Paracas o Ica.
@@ -76,12 +76,13 @@
    - **No incluye:** Entradas a las bodegas (corren por cuenta del cliente); Almuerzo en bodega (disponible a la carta); Botellas de Pisco compradas como souvenir
 
 6. **[Paracas y Huacachina en un día](https://solymarparacas.com/paracas-huacachina-full-day)**
-   - Islas Ballestas en lancha por la mañana y buggies con sandboard en Huacachina al atardecer. Incluye el traslado entre Paracas y Huacachina.
+   - Islas Ballestas en lancha por la mañana y buggies con sandboard en Huacachina al atardecer. Incluye el traslado de Paracas a Huacachina.
+   - **Dos versiones (ambas S/ 190):** (1) Con CulturPisco y city tour: Islas Ballestas, traslado a Huacachina, CulturPisco, city tour, buggy y sandboarding. (2) Con Reserva Nacional: Islas Ballestas, Reserva Nacional hasta las 3:00 PM, traslado a Huacachina, buggy y sandboarding.
    - **Precio:** S/ 190 (≈ US$ 52)
-   - **Horario:** Salida diaria a las 7:45 AM desde el muelle de Paracas. Retorno opcional a Paracas o puedes quedarte en Ica (Huacachina) al finalizar el tour a las 6:30 PM.
+   - **Horario:** Salida diaria a las 7:45 AM desde el muelle de Paracas. Buggies a las 5:00 PM; el tour termina a las 6:00 PM en Huacachina. Retorno a Paracas no incluido: opcional por S/ 30 por persona.
    - **Duración:** 10 Horas
-   - **Incluye:** Navegación en lancha a Islas Ballestas; Traslado interprovincial Paracas-Ica (Huacachina); Tour en carros areneros tubulares en Huacachina; Tablas y guía para la práctica de sandboarding; Seguro de viaje y asistencia en los puntos
-   - **No incluye:** Impuestos combinados de muelle y SERNANP (S/ 16.00 aprox.); Tasa municipal de desierto en Huacachina (S/ 4.00 aprox.); Almuerzo y bebidas
+   - **Incluye:** Navegación en lancha a Islas Ballestas; Traslado interprovincial Paracas-Ica (Huacachina), solo ida; Tour en carros areneros tubulares en Huacachina; Tablas y guía para la práctica de sandboarding; Seguro de viaje y asistencia en los puntos
+   - **No incluye:** Impuestos en Paracas (S/ 16, niños S/ 8, con CulturPisco y city tour; S/ 22, niños S/ 11, con Reserva Nacional); Impuesto de dunas en Huacachina (extranjeros S/ 8.10, peruanos S/ 4, niños S/ 4); Retorno a Paracas (opcional, S/ 30 por persona); Almuerzo y bebidas
 
 7. **[Parapente en Paracas: vuelo tándem](https://solymarparacas.com/parapente)**
    - Vuela en parapente tándem sobre los acantilados de la Reserva Nacional de Paracas junto a un piloto certificado. No necesitas experiencia previa.
@@ -109,7 +110,7 @@
 
 10. **[Cuatrimotos y mini buggies en Paracas](https://solymarparacas.com/mini-buggies-paracas)**
    - Maneja tu propia cuatrimoto o un mini buggy de dos plazas por rutas autorizadas de la Reserva de Paracas, con guía en caravana y vistas al mar.
-   - **Precio:** S/ 120 (≈ US$ 33)
+   - **Precio:** Mini buggy (2 plazas): S/ 80 (≈ US$ 22) por persona, mínimo 2 pasajeros. Cuatrimoto (1 persona por moto): S/ 120 (≈ US$ 33)
    - **Horario:** Salidas diarias programadas a las 9:00 AM, 11:30 AM, 2:00 PM y 4:00 PM. Duración: 2 horas aprox.
    - **Incluye:** Alquiler de Cuatrimoto (ATV) o Mini Buggy de 2 plazas; Guía instructor en ruta liderando el grupo; Casco de seguridad y lentes de protección antipolvo; Charla técnica previa de inducción y prueba de manejo
    - **No incluye:** Boleto de ingreso a la Reserva Nacional de Paracas (S/ 11.00)
@@ -176,7 +177,7 @@
    - **Price:** S/ 50 (≈ US$ 14)
    - **Schedule:** Daily departure at 11:00 AM from our office or hotel pick-up. Duration: approx. 3.5 hours.
    - **Includes:** Comfortable air-conditioned tourist transport; Professional certified bilingual guide; Hotel pick-up and drop-off in Paracas; Passenger insurance
-   - **Not included:** SERNANP park entrance fee (S/ 11 adults, S/ 5 children); Lunch at Lagunillas Beach
+   - **Not included:** SERNANP park entrance fee (S/ 11 adults; children aged 5 to 16, S/ 3); Lunch at Lagunillas Beach
 
 3. **[Paracas Full Day Tour: Ballestas & National Reserve](https://solymarparacas.com/en/ballestas-y-reserva-full-day)**
    - Ballestas Islands by boat in the morning, then Red Beach and the National Reserve, all in one day. Pick-up at your hotel or the bus terminal in Paracas.
@@ -184,7 +185,7 @@
    - **Schedule:** Daily departures at 7:45 AM. Return around 3:00 PM. Perfect for travelers coming from Lima or heading to Ica.
    - **Duration:** 6.5 Hours
    - **Includes:** Speedboat tour to the Ballestas Islands; Land tour to the Paracas National Reserve; Certified bilingual guides (English/Spanish); Pick-up and drop-off from hotel or bus station; Passenger insurance and safety equipment
-   - **Not included:** Combined park entrance & pier fee (S/ 22 per person); Lunch and drinks
+   - **Not included:** Combined park entrance & pier fee (adults S/ 22, children S/ 11); Lunch and drinks
 
 4. **[Huacachina Dune Buggy & Sandboarding Tour](https://solymarparacas.com/en/buggies-sandboard-huacachina)**
    - Ride the Huacachina dunes near Ica in a tubular buggy with a professional driver, then go sandboarding until sunset. Boards and wax are included.
@@ -192,7 +193,7 @@
    - **Schedule:** Best times are 4:00 PM and 4:30 PM to enjoy the sunset and avoid the intense midday heat.
    - **Duration:** 2 Hours
    - **Includes:** Dune buggy ride with professional driver; Sandboards and wax; Full safety equipment (harness/roll-cage); Meeting point in Huacachina Oasis, Ica
-   - **Not included:** Municipal desert entry tax (approx. S/ 4.00); Transfer from Paracas to Ica (available as an extra)
+   - **Not included:** Dune tax (foreigners S/ 8.10, Peruvians S/ 4, children S/ 4); Transfer from Paracas to Ica (available as an extra)
 
 5. **[Pisco Route in Ica: Winery Tour & Tastings](https://solymarparacas.com/en/ruta-del-pisco-bodegas-ica)**
    - Ica winery tour with pisco and wine tastings at every stop. Meet artisanal and industrial producers, with round-trip transport from Paracas or Ica.
@@ -202,12 +203,13 @@
    - **Not included:** Winery entrance tickets (paid directly by the customer); Lunch at the winery (available à la carte); Bottled wines or spirits purchased as souvenirs
 
 6. **[Paracas & Huacachina One-Day Tour](https://solymarparacas.com/en/paracas-huacachina-full-day)**
-   - Ballestas Islands by boat in the morning, dune buggies and sandboarding in Huacachina at sunset. Transfer between Paracas and Huacachina included.
+   - Ballestas Islands by boat in the morning, dune buggies and sandboarding in Huacachina at sunset. Transfer from Paracas to Huacachina included.
+   - **Two versions (both S/ 190):** (1) With CulturPisco and city tour: Ballestas Islands, transfer to Huacachina, CulturPisco, city tour, dune buggy and sandboarding. (2) With the National Reserve: Ballestas Islands, National Reserve until 3:00 PM, transfer to Huacachina, dune buggy and sandboarding.
    - **Price:** S/ 190 (≈ US$ 52)
-   - **Schedule:** Daily departures at 7:45 AM. You can return to Paracas at the end of the tour or stay in Huacachina/Ica after 6:30 PM.
+   - **Schedule:** Daily departures at 7:45 AM. Dune buggies at 5:00 PM; the tour ends at 6:00 PM in Huacachina. Return to Paracas not included: optional for S/ 30 per person.
    - **Duration:** 10 Hours
-   - **Includes:** Speedboat tour to the Ballestas Islands; Direct tourist transfer from Paracas to Huacachina (Ica); Tubular buggy tour in the Huacachina desert; Sandboarding equipment and instruction; Passenger insurance and travel coordinator assistance
-   - **Not included:** Combined Ballestas/SERNANP tax (approx. S/ 16.00); Huacachina desert entrance tax (approx. S/ 4.00); Lunch and drinks
+   - **Includes:** Speedboat tour to the Ballestas Islands; Direct one-way tourist transfer from Paracas to Huacachina (Ica); Tubular buggy tour in the Huacachina desert; Sandboarding equipment and instruction; Passenger insurance and travel coordinator assistance
+   - **Not included:** Paracas taxes (S/ 16, children S/ 8, CulturPisco and city tour version; S/ 22, children S/ 11, National Reserve version); Huacachina dune tax (foreigners S/ 8.10, Peruvians S/ 4, children S/ 4); Return to Paracas (optional, S/ 30 per person); Lunch and drinks
 
 7. **[Paragliding in Paracas: Tandem Flight](https://solymarparacas.com/en/parapente)**
    - Fly a tandem paraglider over the cliffs of the Paracas National Reserve with a certified pilot by your side. No previous experience needed.
@@ -236,7 +238,7 @@
 
 10. **[Paracas ATV & Mini Buggy Tour](https://solymarparacas.com/en/mini-buggies-paracas)**
    - Drive your own quad bike or a two-seater mini buggy along authorized trails in the Paracas Reserve, following a guide, with ocean views along the way.
-   - **Price:** S/ 120 (≈ US$ 33)
+   - **Price:** Mini buggy (2 seats): S/ 80 (≈ US$ 22) per person, minimum 2 passengers. ATV (1 person per quad): S/ 120 (≈ US$ 33)
    - **Schedule:** Daily departures at 9:00 AM, 11:30 AM, 2:00 PM, and 4:00 PM. Duration: approx. 2 hours.
    - **Includes:** Rental of automatic Quad Bike (ATV) or 2-seater Mini Buggy; Professional route instructor leading the convoy; Safety helmet and dust protection goggles; Pre-tour safety briefing and driving practice
    - **Not included:** Paracas National Reserve entrance tax (S/ 11.00)
@@ -287,4 +289,4 @@
 ---
 
 ## 🚌 Bus Connections & Night Departures / Conexión de Buses
-All morning and afternoon tours conclude with ample time to check out, dine in El Chaco, and board the evening long-distance buses (Cruz del Sur, Peru Hop) to Lima (3.5h), Huacachina/Ica (1h), or Arequipa (12h). Free luggage storage is available all day at the SolyMar Paracas boardwalk office.
+All morning and afternoon tours conclude with ample time to check out, dine in El Chaco, and board the evening long-distance buses (Cruz del Sur, Peru Hop) to Lima (3.5h), Huacachina/Ica (1h), or Arequipa (12h). Exception: the Paracas & Huacachina one-day tour ends at 6:00 PM in Huacachina. Free luggage storage is available all day at the SolyMar Paracas boardwalk office.

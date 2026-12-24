@@ -10,9 +10,9 @@
 2. **Buceo**: 8:30 AM y 3.5 h (texto) vs 9:00 AM y 3 h (ficha, llms). S/ 480 = US$ 145 (texto) vs ≈ US$ 131 (ficha, `/tours`, llms). S/ 850 = US$ 255 usa otro tipo de cambio que el resto del sitio. llms omite Islas Blanca y la entrada de S/ 16. Instructor "uno a uno" (portada, ficha EN) vs máx. 2 por instructor (ficha). "PADI" en ficha, portada y llms; el texto solo dice "instructor certificado".
 3. **Tambo Colorado**: entrada incluida (texto, meta) vs S/ 5 aparte (llms). 3.5 h (texto) vs 3 h (ficha, llms).
 4. **Yakupark**: 10:00 AM-5:30 PM y desde 5 años (texto) vs 9:00 AM-5:00 PM y desde 7 años (ficha, llms).
-5. **Paracas + Huacachina**: la ficha ("Mar, Reserva y Dunas") y llms incluyen la Reserva Nacional; el itinerario y los incluidos no. Salida 7:45 vs 8:00 AM. 10 h (ficha) vs 7:45 AM-6:30 PM (10 h 45).
+5. **Paracas + Huacachina**: RESUELTO. Dos versiones; buggies 5 PM a 6 PM, sin retorno a Paracas; retorno opcional S/ 30 por persona en ambas.
 6. **Ballestas + Reserva**: embarque 7:45 AM (texto) vs salida 8:00 AM con recojo 7:45 (ficha). Fin 3:00 PM (texto) vs 2:30 PM (llms); 6.5 h (ficha) vs unas 7 h 15 del texto.
-7. **Cuatrimotos / mini buggies**: S/ 120 "por persona" (etiqueta de precio) vs por vehículo (FAQ; llms: por buggy de 2 personas). llms omite las cuatrimotos y la entrada de S/ 11.
+7. **Cuatrimotos / mini buggies**: RESUELTO. Mini buggies S/ 80 por persona, mínimo 2; cuatrimoto S/ 120, una persona por moto.
 8. **Kayak**: hasta 12:00 PM (texto) vs 9:00 AM (ficha, llms). S/ 60 es alquiler sin guía, con guía a tarifa adicional (texto) vs tour o travesía de 1.5-2 h (ficha, llms). Dice "alquiler por horas" sin decir qué tiempo cubren los S/ 60.
 9. **Ruta del Pisco**: 10:30 AM y 4.5 h (texto) vs 10:00 AM y 4 h (ficha, llms). Entradas a bodegas aparte (texto); llms no lo avisa y nombra El Catador / Tacama, mientras el texto dice que las bodegas varían.
 10. **Trekking**: edad mínima 10 años y caminata de casi 2.5 h (texto) vs 8 años y unas 2 h (portada).

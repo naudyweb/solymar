@@ -1,0 +1,149 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { minPax, buildMessage, whatsappUrl } = require('../js/booking.js');
+
+// Lee los datos reales de las páginas generadas: así también se prueba el data-booking.
+function tour(slug, lang = 'es') {
+  const html = fs.readFileSync(path.join(__dirname, '..', lang === 'en' ? 'en' : '', `${slug}.html`), 'utf8');
+  const json = html.match(/data-booking="([^"]*)"/)[1]
+    .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  return JSON.parse(json);
+}
+const ana = { first: 'Ana', last: 'Pérez', date: '2027-01-15', option: 0, pax: 1, kids: 0 };
+const message = (slug, state, lang) => buildMessage(tour(slug, lang), { ...ana, ...state });
+
+test('mensaje exacto en español', () => {
+  assert.equal(message('islas-ballestas', { pax: 3, kids: 1 }), `👋 ¡Hola SolyMar! Quiero hacer una reserva.
+
+🌊 *Tour a las Islas Ballestas desde Paracas*
+
+👤 *Nombre:* Ana Pérez
+📅 *Fecha:* viernes 15/01/2027
+👥 *Pasajeros:* 3
+   • Adultos: 2
+   • Niños (5 a 16): 1
+
+💰 *Total del tour:* S/ 240 (≈ US$ 66)
+
+🧾 *Impuestos (se pagan aparte)*
+   • Adultos: 2 × S/ 16 = S/ 32
+   • Niños: 1 × S/ 8 = S/ 8
+   • *Total impuestos:* S/ 40
+
+_¿Me confirman la disponibilidad? ¡Gracias!_ 🙌`);
+});
+
+test('mensaje exacto en inglés', () => {
+  assert.equal(message('islas-ballestas', { pax: 3, kids: 1 }, 'en'), `👋 Hi SolyMar! I would like to make a booking.
+
+🌊 *Ballestas Islands Tour from Paracas*
+
+👤 *Name:* Ana Pérez
+📅 *Date:* Friday 15/01/2027
+👥 *Passengers:* 3
+   • Adults: 2
+   • Children (5 to 16): 1
+
+💰 *Tour total:* S/ 240 (≈ US$ 66)
+
+🧾 *Taxes (paid separately)*
+   • Adults: 2 × S/ 16 = S/ 32
+   • Children: 1 × S/ 8 = S/ 8
+   • *Total taxes:* S/ 40
+
+_Could you confirm availability? Thank you!_ 🙌`);
+});
+
+test('Huacachina: no etiqueta nacionalidad y deja las dos tasas de dunas del adulto', () => {
+  const m = message('buggies-sandboard-huacachina', { pax: 5, kids: 1 });
+  assert.ok(m.includes(`   • Adultos: 4 × (S/ 4 o S/ 8.10 dunas)
+   • Niños: 1 × S/ 4 (dunas) = S/ 4
+   • *Total impuestos:* S/ 4 + dunas de adultos
+`), m);
+  assert.ok(!/peruan|extranjer/i.test(m), m);
+  assert.ok(message('buggies-sandboard-huacachina', { pax: 2 }).includes('*Total impuestos:* dunas de adultos\n'));
+});
+
+test('las dos versiones de Paracas y Huacachina usan su propio impuesto', () => {
+  const state = { pax: 3, kids: 1 };
+  const pisco = message('paracas-huacachina-full-day', state);
+  assert.ok(pisco.includes('*\n🔀 *Opción:* Con CulturPisco y city tour\n\n'), pisco);
+  assert.ok(pisco.includes(`   • Adultos: 2 × (S/ 16 Paracas + S/ 4 o S/ 8.10 dunas)
+   • Niños: 1 × (S/ 8 Paracas + S/ 4 dunas) = S/ 12
+   • *Total impuestos:* S/ 44 + dunas de adultos
+`), pisco);
+  const reserva = message('paracas-huacachina-full-day', { ...state, option: 1 });
+  assert.ok(reserva.includes(`(S/ 22 Paracas + S/ 4 o S/ 8.10 dunas)
+   • Niños: 1 × (S/ 11 Paracas + S/ 4 dunas) = S/ 15
+   • *Total impuestos:* S/ 59 + dunas de adultos
+`), reserva);
+});
+
+test('retorno a Paracas: opcional, suma S/ 30 por persona al total', () => {
+  const m = message('paracas-huacachina-full-day', { pax: 3, back: true });
+  assert.ok(m.includes('\n\n🚌 *Retorno a Paracas:* 3 × S/ 30 = S/ 90\n💰 *Total del tour:* S/ 660 (≈ US$ 181)\n\n'), m);
+  assert.ok(message('paracas-huacachina-full-day', { pax: 3, back: true }, 'en').includes('🚌 *Return to Paracas:* 3 × S/ 30 = S/ 90\n💰 *Tour total:* S/ 660'));
+  const without = message('paracas-huacachina-full-day', { pax: 3 });
+  assert.ok(!without.includes('🚌') && without.includes('S/ 570 (≈ US$ 156)'), without);
+});
+
+test('mini buggy: mínimo 2; cuatrimoto y demás tours: 1', () => {
+  for (const lang of ['es', 'en']) {
+    assert.equal(minPax(tour('mini-buggies-paracas', lang), 0), 2);
+    assert.equal(minPax(tour('mini-buggies-paracas', lang), 1), 1);
+  }
+  assert.equal(minPax(tour('islas-ballestas'), 0), 1);
+  assert.equal(minPax(tour('buceo'), 1), 1);
+  const buggy = message('mini-buggies-paracas', { pax: 2 });
+  assert.ok(buggy.includes('🔀 *Opción:* Mini buggy (2 plazas)\n'), buggy);
+  assert.ok(buggy.includes('👥 *Pasajeros:* 2\n\n💰 *Total del tour:* S/ 160 (≈ US$ 44)\n'), buggy);
+  const quad = message('mini-buggies-paracas', { option: 1 });
+  assert.ok(quad.includes('💰 *Total del tour:* S/ 120 (≈ US$ 33)\n'), quad);
+});
+
+test('tarifa desconocida: buceo con niños no inventa ni suma parciales', () => {
+  const m = message('buceo', { pax: 2, kids: 1, option: 1 });
+  assert.ok(m.includes('💰 *Total del tour:* S/ 1700 (≈ US$ 464)\n'), m);
+  assert.ok(m.includes(`   • Adultos: 1 × S/ 16 = S/ 16
+   • Niños: a confirmar
+   • *Total impuestos:* a confirmar
+`), m);
+});
+
+test('transporte sin total ni impuestos; tour sin tarifas publicadas, sin impuestos', () => {
+  assert.equal(message('transporte-personalizado', { pax: 4 }), `👋 ¡Hola SolyMar! Quiero hacer una reserva.
+
+🚐 *Transporte privado Lima - Paracas, Ica y Nazca*
+
+👤 *Nombre:* Ana Pérez
+📅 *Fecha:* viernes 15/01/2027
+👥 *Pasajeros:* 4
+
+_¿Me confirman la disponibilidad? ¡Gracias!_ 🙌`);
+  const kayak = message('kayak-paddle-paracas', {});
+  assert.ok(kayak.includes('💰') && !kayak.includes('🧾'), kayak);
+});
+
+test('el enlace codifica el mensaje completo', () => {
+  const url = new URL(whatsappUrl('Ana & Luis #1\n*50%* 🌊'));
+  assert.equal(url.searchParams.get('phone'), '51961542547');
+  assert.equal(url.searchParams.get('text'), 'Ana & Luis #1\n*50%* 🌊');
+  assert.equal(url.hash, '');
+});
+
+test('en inglés los adultos pagan las dunas de extranjero y se suman', () => {
+  const m = message('buggies-sandboard-huacachina', { pax: 3, kids: 1 }, 'en');
+  assert.ok(m.includes(`   • Adults: 2 × S/ 8.10 (dunes) = S/ 16.20
+   • Children: 1 × S/ 4 (dunes) = S/ 4
+   • *Total taxes:* S/ 20.20
+`), m);
+  assert.ok(message('paracas-huacachina-full-day', { pax: 2 }, 'en').includes('Adults: 2 × (S/ 16 Paracas + S/ 8.10 dunes) = S/ 48.20'));
+});
+
+test('cuatrimoto no admite niños', () => {
+  const m = message('mini-buggies-paracas', { option: 1, pax: 2, kids: 1 });
+  assert.ok(!/Niños/.test(m), m);
+  assert.ok(m.includes('• Adultos: 2 × S/ 11 = S/ 22'), m);
+});
