@@ -105,7 +105,7 @@ test('mini buggy: mínimo 2; cuatrimoto y demás tours: 1', () => {
 
 test('tarifa desconocida: buceo con niños no inventa ni suma parciales', () => {
   const m = message('buceo', { pax: 2, kids: 1, option: 1 });
-  assert.ok(m.includes('💰 *Total del tour:* S/ 1700 (≈ US$ 464)\n'), m);
+  assert.ok(m.includes('💰 *Total del tour:* S/ 1700 (≈ US$ 510)\n'), m);
   assert.ok(m.includes(`   • Adultos: 1 × S/ 16 = S/ 16
    • Niños: a confirmar
    • *Total impuestos:* a confirmar
@@ -146,4 +146,11 @@ test('cuatrimoto no admite niños', () => {
   const m = message('mini-buggies-paracas', { option: 1, pax: 2, kids: 1 });
   assert.ok(!/Niños/.test(m), m);
   assert.ok(m.includes('• Adultos: 2 × S/ 11 = S/ 22'), m);
+});
+
+test('Ruta del Pisco cobra mínimo 3 pasajeros y el buceo usa sus dólares publicados', () => {
+  const state = { first: 'Ana', last: 'Pérez', date: '2027-01-15', option: 0, back: false, pax: 2, kids: 0 };
+  assert.ok(message('ruta-del-pisco-bodegas-ica', state).includes('S/ 300 (≈ US$ 81)'));
+  assert.ok(message('ruta-del-pisco-bodegas-ica', { ...state, pax: 4 }).includes('S/ 400 (≈ US$ 108)'));
+  assert.ok(message('buceo', { ...state, option: 1 }).includes('S/ 1700 (≈ US$ 510)'));
 });

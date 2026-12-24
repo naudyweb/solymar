@@ -14,12 +14,14 @@
       {
         "label_es": "Bahía de Paracas",
         "label_en": "Paracas Bay",
-        "price_val": "480"
+        "price_val": "480",
+        "usd": 145
       },
       {
         "label_es": "Islas Blanca",
         "label_en": "Islas Blanca",
-        "price_val": "850"
+        "price_val": "850",
+        "usd": 255
       }
     ],
     "quote_only": false,
@@ -284,13 +286,13 @@
     "category_label_en": "Culture & History",
     "title_es": "Ruta del Pisco en Ica: bodegas y viñedos",
     "title_en": "Pisco Route in Ica: Winery Tour & Tastings",
-    "price": "S/ 80",
-    "price_val": "80",
+    "price": "S/ 100",
+    "price_val": "100",
     "price_cur": "PEN",
     "price_options": [],
     "quote_only": false,
-    "schedule_es": "* Salidas diarias a las 10:30 AM desde Ica o Paracas. Duración: 4.5 horas aprox.",
-    "schedule_en": "* Daily departures at 10:30 AM from Ica or Paracas. Duration: approx. 4.5 hours.",
+    "schedule_es": "* Salidas diarias a las 10:30 AM desde Ica o Paracas. Duración: 4.5 horas aprox. Mínimo 3 pasajeros: si son menos, se paga la diferencia.",
+    "schedule_en": "* Daily departures at 10:30 AM from Ica or Paracas. Duration: approx. 4.5 hours. 3-passenger minimum: smaller groups pay the difference.",
     "url_es": "https://solymarparacas.com/ruta-del-pisco-bodegas-ica",
     "url_en": "https://solymarparacas.com/en/ruta-del-pisco-bodegas-ica"
   },

@@ -274,8 +274,9 @@ tours = {
     "ruta-del-pisco-bodegas-ica": {
         "filename": "ruta-del-pisco-bodegas-ica.html",
         "image": "img/ruta-del-pisco.jpg",
-        "price": "S/ 80",
-        "price_val": "80",
+        "price": "S/ 100",
+        "price_val": "100",
+        "min_charge_pax": 3,
         "price_cur": "PEN",
         "category": "cultura",
         "es": {
@@ -296,10 +297,10 @@ tours = {
             ],
             "included": ["Transporte privado/compartido ida y vuelta", "Guía local conocedor de la historia del Pisco", "Degustaciones de piscos y vinos en cada parada"],
             "excluded": ["Entradas a las bodegas (corren por cuenta del cliente)", "Almuerzo en bodega (disponible a la carta)", "Botellas de Pisco compradas como souvenir"],
-            "schedule_label": "* Salidas diarias a las 10:30 AM desde Ica o Paracas. Duración: 4.5 horas aprox.",
+            "schedule_label": "* Salidas diarias a las 10:30 AM desde Ica o Paracas. Duración: 4.5 horas aprox. Mínimo 3 pasajeros: si son menos, se paga la diferencia.",
             "faq_title": "Preguntas Frecuentes",
             "faqs": [
-                {"q": "¿Cuánto cuesta el tour de la Ruta del Pisco?", "a": "El tour cuesta S/ 80 por persona e incluye transporte ida y vuelta desde Paracas o Ica, guía local y degustaciones en cada parada. No incluye las entradas a las bodegas (corren por cuenta del cliente), almuerzo ni botellas compradas."},
+                {"q": "¿Cuánto cuesta el tour de la Ruta del Pisco?", "a": "El tour cuesta S/ 100 por persona, con un mínimo de 3 pasajeros (si son menos, se paga la diferencia: S/ 300 en total), e incluye transporte ida y vuelta desde Paracas o Ica, guía local y degustaciones en cada parada. No incluye las entradas a las bodegas (corren por cuenta del cliente), almuerzo ni botellas compradas."},
                 {"q": "¿Qué bodegas se visitan en la Ruta del Pisco?", "a": "El circuito combina bodegas industriales reconocidas del valle de Ica con bodegas artesanales familiares que conservan lagares y alambiques coloniales. La selección puede variar según el día y la temporada de vendimia."},
                 {"q": "¿Pueden realizar el tour personas menores de edad?", "a": "Sí, los niños y adolescentes son bienvenidos para conocer la historia y los viñedos, pero la degustación de bebidas alcohólicas está estrictamente reservada para mayores de 18 años."},
                 {"q": "¿Incluye almuerzo el tour?", "a": "El tour hace una parada de almuerzo en una de las bodegas campestres, donde puedes probar platos iqueños como la carapulcra con sopa seca. El almuerzo se paga directamente según consumo."},
@@ -325,10 +326,10 @@ tours = {
             ],
             "included": ["Round-trip transport from Paracas or Ica", "Local tour guide specializing in wine & spirits", "Guided tastings at all locations"],
             "excluded": ["Winery entrance tickets (paid directly by the customer)", "Lunch at the winery (available à la carte)", "Bottled wines or spirits purchased as souvenirs"],
-            "schedule_label": "* Daily departures at 10:30 AM from Ica or Paracas. Duration: approx. 4.5 hours.",
+            "schedule_label": "* Daily departures at 10:30 AM from Ica or Paracas. Duration: approx. 4.5 hours. 3-passenger minimum: smaller groups pay the difference.",
             "faq_title": "Frequently Asked Questions",
             "faqs": [
-                {"q": "How much does the Pisco Route tour cost?", "a": "The tour costs S/ 80 per person and includes round-trip transport from Paracas or Ica, a local guide, and tastings at every stop. Winery entrance tickets are not included (at customer's expense), nor is lunch or purchased bottles."},
+                {"q": "How much does the Pisco Route tour cost?", "a": "The tour costs S/ 100 per person, with a 3-passenger minimum (smaller groups pay the difference: S/ 300 in total), and includes round-trip transport from Paracas or Ica, a local guide, and tastings at every stop. Winery entrance tickets are not included (at customer's expense), nor is lunch or purchased bottles."},
                 {"q": "Which wineries do we visit on the Pisco Route?", "a": "The circuit combines renowned industrial wineries of the Ica valley with family-run artisanal bodegas that preserve colonial presses and stills. The selection may vary by day and by harvest season."},
                 {"q": "Can minors join the tour?", "a": "Yes, children and teenagers are welcome to learn about the history and explore the vineyards. However, the alcohol tastings are strictly for adults aged 18 and older."},
                 {"q": "Is lunch included in the price?", "a": "No, the tour stops at a countryside winery restaurant where you can try Ica specialties like carapulcra with sopa seca. Meals are paid directly at the restaurant."},
@@ -489,8 +490,8 @@ tours = {
         "price_val": "480",
         "price_cur": "PEN",
         "price_options": [
-            {"label_es": "Bahía de Paracas", "label_en": "Paracas Bay", "price_val": "480"},
-            {"label_es": "Islas Blanca", "label_en": "Islas Blanca", "price_val": "850"},
+            {"label_es": "Bahía de Paracas", "label_en": "Paracas Bay", "price_val": "480", "usd": 145},
+            {"label_es": "Islas Blanca", "label_en": "Islas Blanca", "price_val": "850", "usd": 255},
         ],
         "category": "mar",
         "es": {
@@ -1082,10 +1083,10 @@ PRICE_USD_MAP = {
     "reserva-nacional-paracas": "≈ US$ 14",
     "ballestas-y-reserva-full-day": "≈ US$ 33",
     "buggies-sandboard-huacachina": "≈ US$ 19",
-    "ruta-del-pisco-bodegas-ica": "≈ US$ 22",
+    "ruta-del-pisco-bodegas-ica": "≈ US$ 27",
     "paracas-huacachina-full-day": "≈ US$ 52",
     "parapente": "≈ US$ 87",
-    "buceo": "≈ US$ 131",
+    "buceo": "≈ US$ 145",
     "kayak-paddle-paracas": "≈ US$ 16",
     "mini-buggies-paracas": "≈ US$ 22",
     "tambo-colorado": "≈ US$ 22",
@@ -1106,7 +1107,6 @@ TAXES = {
     "buggies-sandboard-huacachina": {"adult": 0, "child": 0, "huacachina": True},
     "paracas-huacachina-full-day": {"adult": None, "child": None, "huacachina": True},  # Paracas: price_options[].tax
     "buceo": {"adult": 16, "child": None, "huacachina": False},
-    "tambo-colorado": {"adult": None, "child": None, "huacachina": False},  # dato contradictorio
 }
 HUACACHINA_TAX = {"peru": 4, "foreign": 8.10, "child": 4}
 
@@ -1335,7 +1335,7 @@ HERO_GALLERIES = {
 }
 
 # Bump when css/style.css or js/*.js change: the server caches them for a month.
-ASSET_VERSION = "2026122303"
+ASSET_VERSION = "2026122304"
 
 # Shared SVG snippet (WhatsApp mark from Simple Icons)
 WA_ICON = '<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
@@ -1986,7 +1986,7 @@ def booking_form(tour_key, lang):
     huacachina = bool(tax and tax["huacachina"])
     return_price = tour.get("return_price")
     options = [
-        {"label": o[f"label_{lang}"], "price": float(o["price_val"]), "tax": o.get("tax"), "minPax": o.get("min_pax", 1), "noKids": o.get("no_kids", False)}
+        {"label": o[f"label_{lang}"], "price": float(o["price_val"]), "tax": o.get("tax"), "usd": o.get("usd"), "minPax": o.get("min_pax", 1), "noKids": o.get("no_kids", False)}
         for o in tour.get("price_options", [])
     ]
     data = {
@@ -1997,6 +1997,7 @@ def booking_form(tour_key, lang):
         "price": float(tour["price_val"]),
         "usd": 0 if quote_only else int(PRICE_USD_MAP[tour_key].split()[-1]),
         "returnPrice": return_price,
+        "minCharge": tour.get("min_charge_pax"),
         "options": options,
         "tax": tax and {"adult": tax["adult"], "child": tax["child"]},
         "dunes": HUACACHINA_TAX if huacachina else None,

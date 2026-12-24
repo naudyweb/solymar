@@ -10,14 +10,14 @@
     es: {
       hi: '¡Hola SolyMar! Quiero hacer una reserva.', option: 'Opción', name: 'Nombre', date: 'Fecha', pax: 'Pasajeros',
       adults: 'Adultos', kids: 'Niños', kidsAge: 'Niños (5 a 16)',
-      back: 'Retorno a Paracas', total: 'Total del tour', taxes: 'Impuestos (se pagan aparte)', taxTotal: 'Total impuestos', dunes: 'dunas', or: 'o', plusDunes: 'dunas de adultos',
+      minimum: (n) => `se cobra el mínimo de ${n} pasajeros`, back: 'Retorno a Paracas', total: 'Total del tour', taxes: 'Impuestos (se pagan aparte)', taxTotal: 'Total impuestos', dunes: 'dunas', or: 'o', plusDunes: 'dunas de adultos',
       tbc: 'a confirmar', bye: '¿Me confirman la disponibilidad? ¡Gracias!',
       days: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
     },
     en: {
       hi: 'Hi SolyMar! I would like to make a booking.', option: 'Option', name: 'Name', date: 'Date', pax: 'Passengers',
       adults: 'Adults', kids: 'Children', kidsAge: 'Children (5 to 16)',
-      back: 'Return to Paracas', total: 'Tour total', taxes: 'Taxes (paid separately)', taxTotal: 'Total taxes', dunes: 'dunes', or: 'or', plusDunes: 'adult dune fee',
+      minimum: (n) => `${n}-passenger minimum charged`, back: 'Return to Paracas', total: 'Tour total', taxes: 'Taxes (paid separately)', taxTotal: 'Total taxes', dunes: 'dunes', or: 'or', plusDunes: 'adult dune fee',
       tbc: 'to be confirmed', bye: 'Could you confirm availability? Thank you!',
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
     }
@@ -42,10 +42,13 @@
       { label: t.kids, count: kids, tax: 'child', dunes: dunes && dunes.child, kids: true }
     ].filter((g) => g.count > 0);
     const back = s.back && b.returnPrice ? b.returnPrice * s.pax : 0;
+    // Con menos pasajeros que el mínimo cobrable, el grupo paga la diferencia.
+    const billed = Math.max(s.pax, b.minCharge || 1);
+    const minimum = billed > s.pax ? t.minimum(billed) : null;
     let total = null;
     if (!b.quoteOnly) {
-      const soles = (option ? option.price : b.price) * s.pax + back;
-      total = `${money(cents(soles))} (≈ US$ ${Math.round(soles * b.usd / b.price)})`;
+      const soles = (option ? option.price : b.price) * billed + back;
+      total = `${money(cents(soles))} (≈ US$ ${option && option.usd ? option.usd * billed : Math.round(soles * b.usd / b.price)})`;
     }
 
     const tax = (option && option.tax) || b.tax;
@@ -78,7 +81,7 @@
       taxes = { lines, total: text };
     }
     const backText = back ? `${s.pax} × ${money(cents(b.returnPrice))} = ${money(cents(back))}` : null;
-    return { kids, groups, option, back: backText, total, taxes };
+    return { kids, groups, option, back: backText, minimum, total, taxes };
   }
 
   /** Mensaje completo; s añade { first, last, date: 'AAAA-MM-DD' }. */
@@ -96,6 +99,7 @@
     if (q.total) out.push('');
     if (q.back) out.push(`🚌 *${t.back}:* ${q.back}`);
     if (q.total) out.push(`💰 *${t.total}:* ${q.total}`);
+    if (q.minimum) out.push(`   • ${q.minimum}`);
     if (q.taxes) {
       out.push('', `🧾 *${t.taxes}*`);
       q.taxes.lines.forEach((l) => out.push(bullet(l.text)));
@@ -166,6 +170,7 @@
     if (q.total) {
       const [soles, dollars] = q.total.split(' (');
       blocks.push([['text-on-surface', t.total], ['font-display text-display text-on-surface', soles], ['text-on-surface-variant', `(${dollars}`]]);
+      if (q.minimum) blocks[0].push(['text-on-surface-variant', q.minimum]);
       if (q.back) blocks[0].push(['text-on-surface-variant', `${t.back}: ${q.back}`]);
     }
     if (q.taxes) {
