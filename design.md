@@ -15,9 +15,9 @@ A coastal travel journal printed on warm paper. The canvas is Paper from header 
 |------|-------|------|
 | Paper | `#F7F0E1` | Dominant canvas on every page, header and footer included |
 | Charcoal | `#23212C` | Ink, action button fill, pill outlines |
-| Pine | `#006434` | Hero `h1`, inline links, icons. Never a button fill |
+| Pine | `#006434` | Inline links, icons and card meta labels. Never a button fill |
 | Marigold | `#FCBD1C` | Booking surfaces and accent tags. Never text |
-| Morning Sky | `#A6DFFF` | Accent panels: "about us" and "why choose us" |
+| Morning Sky | `#A6DFFF` | Accent surfaces such as the notice strip |
 | Ember | `#DD5000` | Promotional links only. No promotions today, so it has no CSS token yet |
 | Snow | `#FFFFFF` | Containers over Paper, form fields |
 
@@ -37,7 +37,9 @@ tokens:                        # light      dark
   on-action:                   ["#FFFFFF", "#23212C"]   # button text
 ```
 
-The `marigold` utility paints a booking block and redefines the tokens inside it, so its text is Charcoal, its fields Snow and its buttons Charcoal in both themes.
+The `on-photo` utility does the same for text over a photo: light ink and a Snow button in both themes. It always goes with a `photo-scrim` layer behind the text, and the text block starts at `pt-28` or more so it clears the 7rem fade. The scrim keeps white text at AA over any photo.
+
+The `marigold` utility paints a booking block and redefines the tokens inside it, so its text and buttons are Charcoal in both themes.
 
 All text meets WCAG AA (4.5:1) in both themes.
 
@@ -56,22 +58,23 @@ Inter (self-hosted, `css/fonts/`). Titles use `font-display` (weight 300) plus a
 | `text-base` | 16px; `leading-relaxed` is 1.5 | same | Body copy |
 | `text-sm` / `text-xs` | 14px / 12px | same | Secondary text / meta |
 
-The first three are responsive on their own: do not add `md:` size variants. Meta labels are `text-xs uppercase tracking-meta` (0.44px) and exist only where the content already has a category.
+The first three are responsive on their own: do not add `md:` size variants. Meta labels are `text-xs uppercase tracking-meta` (0.44px): hero badges, booking field labels and the Pine "Experiencia NN · Category" line of the tour cards.
 
 ## Layout
 
-- Content container: 1280px. Bands are separated by 80px on mobile and 96–112px on desktop.
-- Titles are left-aligned. No divider lines and no alternating dark bands.
+- Content container: 1280px. Bands are separated by 80px on mobile and 96px on desktop.
+- Titles are left-aligned. No divider lines between sections and no alternating dark bands. Only the booking bar has rules: field underlines and thin column separators.
+- Card grids are 1, 2 and 3 columns and never leave a hole: see `fill-row` and `fill-card` below.
 - Depth comes from layers: Snow over Paper, Marigold over Paper, 1px Charcoal outlines.
 
 ## Shapes
 
 | Radius | Use |
 |--------|-----|
-| 12px `rounded-chip` | Fields, chips, photo captions |
+| 12px `rounded-chip` | Chips, photo captions |
 | 20px `rounded-card` | Photos, cards, action buttons, small panels |
-| 40px `rounded-hero` | Hero photos, booking bar and full-width panels on desktop (20px on mobile) |
-| 99px `rounded-full` | Outlined pills, steppers, floating button |
+| 40px `rounded-hero` | Hero photos and booking bar; other full-width panels only on desktop (20px on mobile) |
+| 99px `rounded-full` | Pills, badges, steppers, floating button |
 
 Never use 0–8px corners on visible elements.
 
@@ -79,9 +82,15 @@ Never use 0–8px corners on visible elements.
 
 - **Action button:** `bg-action text-on-action rounded-card hover:bg-action/85`. Every booking button has the same label ("Reservar por WhatsApp" / "Book on WhatsApp").
 - **Pill:** `rounded-full border border-on-surface`; hover swaps Paper and Charcoal.
-- **Booking bar (`#reservar`):** `marigold` block right after the tour hero. Desktop: name, surname, date and option in one row, passengers, children and return below, then total, taxes and button. Mobile: one column with the summary and button last. Without JS it shows the direct WhatsApp button.
-- **Card:** photo in an `overflow-hidden` frame, text on the canvas below it, no card chrome.
-- **FAQ item:** Snow `rounded-card` panel with a 12px gap to the next.
+- **Photo hero:** homepage, tours index and tour pages. One photo card across the 1280px container (40px radius) with the page's `.hero-slider`. Bottom left, over the scrim: two badge pills (Marigold, then Snow) with facts already on the page, `h1`, subtitle and buttons. On the homepage a translucent Charcoal panel on the right holds three figures, "Explorar aventuras" is Marigold and the booking button Snow. On inner pages the breadcrumb sits on the canvas above the card.
+- **Booking bar (`#reservar`):** `marigold` block that overlaps the bottom edge of the tour hero (24px, 64px on desktop). Fields are transparent with a Charcoal underline and uppercase meta labels. Desktop: name, surname, date and option in one row, passengers, children and return below, then total, taxes and button. Mobile: one column with the summary and button last. Without JS it shows the direct WhatsApp button.
+- **Homepage search bar (`#buscar-tour`):** same Marigold surface and underlined fields, one row on desktop: experience, date, travellers and button. It opens the tour page with the form prefilled.
+- **Price ticker:** homepage only, a Charcoal strip under the hero with the prices of the catalog (`ticker` utility). It has a pause button and stays still with reduced motion.
+- **Tour card:** photo with a Snow price pill at the top left, after a Marigold "Más reservado" badge on the two most booked tours (Islas Ballestas and Reserva Nacional); below, on the canvas, the Pine meta line, title, text and a Pine "Reservar por WhatsApp" link. The title link covers the whole card (`after:absolute after:inset-0`) and the WhatsApp link sits above it, so links are never nested. On desktop the first card of a catalog is wider and the last one is a full-row Snow panel with the photo on the left (`wide-panel` on the tours index; the homepage has its own grid utility, `catalog`).
+- **Gapless grids:** `fill-row` stretches a card left alone in a two-column grid; `fill-card` also turns it into a `wide-panel`. Both ignore filtered-out cards.
+- **Filter pills:** Todos (N) and one per category (`data-filter`, `js/home.js`). The active one is filled. Without JS they are not shown.
+- **Snow card:** icon, title and text in a `bg-surface-container rounded-card` grid (highlights, what to bring, why choose us).
+- **FAQ:** title on the left (sticky on desktop), Snow `rounded-card` panels on the right with a 12px gap.
 
 ## Motion
 
@@ -93,6 +102,7 @@ Only `transform`, `opacity` and colors move, and everything sits behind `prefers
 | Photo zoom | 500ms `cubic-bezier(0.16, 1, 0.3, 1)`, `ease-out-soft` |
 | Hero text (`rise-in`) | 650ms, same curve, staggered with `--i` |
 | Cards and panels (`reveal`) | Same movement tied to scroll with `animation-timeline: view()` |
+| Price ticker | 60s linear loop, paused on hover or with its button |
 | Hero photo | Slow parallax tied to scroll, on `.hero-slider` |
 
 Browsers without scroll-driven animations show the content in place.

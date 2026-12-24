@@ -109,10 +109,24 @@
     return out.join('\n');
   }
 
+  const isoDay = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+
+  /** Fecha y pasajeros que llegan de la portada (?fecha=AAAA-MM-DD&pax=N); lo que no sirve se ignora. */
+  function prefill(search, today) {
+    const query = new URLSearchParams(search);
+    const date = query.get('fecha') || '';
+    const pax = query.get('pax') || '';
+    // Un día imposible (30 de febrero) lo descarta el propio <input type="date">.
+    return {
+      date: /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= today ? date : null,
+      pax: /^[1-9]\d?$/.test(pax) ? pax : null
+    };
+  }
+
   const whatsappUrl = (message) => `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(message)}`;
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { minPax, buildMessage, whatsappUrl };
+    module.exports = { minPax, buildMessage, whatsappUrl, prefill };
     return;
   }
 
@@ -143,8 +157,7 @@
   }
 
   function update(event) {
-    const now = new Date();
-    f.date.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+    f.date.min = isoDay(new Date());
     const noKids = Boolean(b.options[option()] && b.options[option()].noKids);
     if (noKids) f.hasKids.checked = false;
     f.hasKids.closest('label').hidden = noKids;
@@ -169,13 +182,13 @@
     const blocks = [];
     if (q.total) {
       const [soles, dollars] = q.total.split(' (');
-      blocks.push([['text-on-surface', t.total], ['font-display text-display text-on-surface', soles], ['text-on-surface-variant', `(${dollars}`]]);
+      blocks.push([['text-xs uppercase tracking-meta text-on-surface', t.total], ['font-display text-display text-on-surface', soles], ['text-on-surface-variant', `(${dollars}`]]);
       if (q.minimum) blocks[0].push(['text-on-surface-variant', q.minimum]);
       if (q.back) blocks[0].push(['text-on-surface-variant', `${t.back}: ${q.back}`]);
     }
     if (q.taxes) {
       blocks.push([
-        ['text-on-surface', t.taxes],
+        ['text-xs uppercase tracking-meta text-on-surface', t.taxes],
         ...q.taxes.lines.map((l) => ['text-on-surface-variant', l.text]),
         ['text-on-surface', `${t.taxTotal}: ${q.taxes.total}`]
       ]);
@@ -207,6 +220,9 @@
     window.open(whatsappUrl(buildMessage(b, state())), '_blank', 'noopener');
   });
 
+  const sent = prefill(window.location.search, isoDay(new Date()));
+  if (sent.date) f.date.value = sent.date;
+  if (sent.pax) f.pax.value = sent.pax;
   update();
   form.hidden = false;
   // La barra fija de móvil taparía el formulario: se aparta mientras está en pantalla.

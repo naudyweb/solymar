@@ -34,8 +34,8 @@
     <meta name="twitter:image" content="https://solymarparacas.com/img/og-solymar-paracas.jpg">
     <!-- ===== FIN SEO ===== -->
 
-    <link rel="stylesheet" href="css/style.css?v=2026122304" />
-    <link rel="preload" as="image" imagesrcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" imagesizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" fetchpriority="high" />
+    <link rel="stylesheet" href="css/style.css?v=2026122307" />
+    <link rel="preload" as="image" imagesrcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" imagesizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" fetchpriority="high" />
 
     <!-- ===== ESTRUCTURA DE DATOS (JSON-LD) PARA GOOGLE ===== -->
     <script type="application/ld+json">
@@ -203,215 +203,342 @@
     </script>
 </head>
 
-<body class="font-sans bg-surface text-on-surface leading-relaxed antialiased overflow-x-hidden pt-16">
-    <nav id="header-placeholder"></nav>
+<body class="font-sans bg-surface text-on-surface leading-relaxed antialiased overflow-x-hidden">
+    <!-- Aviso: va antes del header para quedar encima; js/home.js lo cierra durante la sesión -->
+    <div id="aviso" class="relative bg-secondary-container text-on-surface">
+        <p class="max-w-[1280px] mx-auto pl-4 pr-12 sm:px-12 py-2 text-center text-xs sm:text-sm">Custodia gratuita de equipaje en nuestra oficina de Paracas. <a href="#experiencias" class="inline-flex items-center gap-1 whitespace-nowrap pl-1.5 py-0.5 underline decoration-on-surface/40 underline-offset-4 transition-colors hover:decoration-on-surface">Ver experiencias<span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a></p>
+        <button type="button" id="aviso-cerrar" aria-label="Cerrar aviso" class="noscript:hidden absolute inset-y-0 right-0 w-11 cursor-pointer sm:right-3"><span class="material-symbols-outlined text-lg rotate-45" aria-hidden="true">add</span></button>
+    </div>
+    <script>try{if(sessionStorage.getItem("aviso"))document.getElementById("aviso").hidden=true}catch(e){}</script>
+    <nav id="header-placeholder" class="sticky top-0 z-[1000] h-16"></nav>
 
     <main>
         <!-- Hero -->
-        <section class="px-4 sm:px-8 pt-8 md:pt-14">
+        <section class="px-4 sm:px-8 pt-1">
             <div class="max-w-[1280px] mx-auto">
-                <div class="max-w-[720px]">
-                    <h1 class="rise-in font-display text-display-lg text-primary mb-6 text-balance">Tours en Paracas, del desierto al mar</h1>
-                    <p class="rise-in [--i:1] text-subheading font-light text-on-surface-variant mb-8 max-w-[46ch]">Agencia de turismo local en Paracas: Islas Ballestas, Reserva Nacional, buceo y parapente con guías certificados. Reserva directa por WhatsApp.</p>
-                    <div class="rise-in [--i:2] flex flex-col sm:flex-row sm:items-center gap-4">
-                        <a href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%2C+quiero+contactar+con+su+agencia+para+un+Tour" id="hero-whatsapp-btn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Reservar por WhatsApp</a>
-                        <a href="#experiencias" id="hero-explore-btn" class="group inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full border border-on-surface text-on-surface transition-colors hover:bg-on-surface hover:text-surface">
-                            <span>Ver tours</span>
-                            <span class="material-symbols-outlined text-xl transition-transform group-hover:translate-y-0.5" aria-hidden="true">arrow_downward</span>
-                        </a>
+                <div class="on-photo relative flex flex-col justify-end min-h-[560px] sm:min-h-[600px] lg:min-h-[max(520px,min(80dvh,760px))] overflow-hidden rounded-hero">
+                    <div class="hero-slider absolute inset-0 w-full h-full overflow-hidden" aria-label="Galería de fotos">
+                        <img class="hero-slide is-active" src="img/w/reserva-nacional-paracas-1264.webp" srcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Acantilados de la Reserva Nacional de Paracas frente al mar" fetchpriority="high" decoding="async" />
+                        <img class="hero-slide" src="img/w/huacachina-1376.webp" srcset="img/w/huacachina-480.webp 480w, img/w/huacachina-680.webp 680w, img/w/huacachina-960.webp 960w, img/w/huacachina-1264.webp 1264w, img/w/huacachina-1376.webp 1376w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Buggy en las dunas del oasis de Huacachina al atardecer" loading="lazy" decoding="async" />
+                        <img class="hero-slide" src="img/w/trekking-1600.webp" srcset="img/w/trekking-480.webp 480w, img/w/trekking-680.webp 680w, img/w/trekking-960.webp 960w, img/w/trekking-1264.webp 1264w, img/w/trekking-1600.webp 1600w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Viajera frente a los acantilados dorados de Paracas" loading="lazy" decoding="async" />
+                        <img class="hero-slide" src="img/w/parapente-1264.webp" srcset="img/w/parapente-480.webp 480w, img/w/parapente-680.webp 680w, img/w/parapente-960.webp 960w, img/w/parapente-1264.webp 1264w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Vuelo en parapente sobre la costa de Paracas" loading="lazy" decoding="async" />
+                        <img class="hero-slide" src="img/w/islas-ballestas-1264.webp" srcset="img/w/islas-ballestas-480.webp 480w, img/w/islas-ballestas-680.webp 680w, img/w/islas-ballestas-960.webp 960w, img/w/islas-ballestas-1264.webp 1264w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Lobos marinos descansando en las Islas Ballestas" loading="lazy" decoding="async" />
+                        <img class="hero-slide" src="img/w/buceo-1264.webp" srcset="img/w/buceo-480.webp 480w, img/w/buceo-680.webp 680w, img/w/buceo-960.webp 960w, img/w/buceo-1264.webp 1264w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Buceo con lobos marinos en Paracas" loading="lazy" decoding="async" />
+                        <img class="hero-slide" src="img/w/kayak-paddle-1376.webp" srcset="img/w/kayak-paddle-480.webp 480w, img/w/kayak-paddle-680.webp 680w, img/w/kayak-paddle-960.webp 960w, img/w/kayak-paddle-1264.webp 1264w, img/w/kayak-paddle-1376.webp 1376w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Kayak y paddle en la bahía de Paracas" loading="lazy" decoding="async" />
+                        <img class="hero-slide" src="img/w/yakupark-1376.webp" srcset="img/w/yakupark-480.webp 480w, img/w/yakupark-680.webp 680w, img/w/yakupark-960.webp 960w, img/w/yakupark-1264.webp 1264w, img/w/yakupark-1376.webp 1376w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Parque acuático Yakupark en la bahía de Paracas" loading="lazy" decoding="async" />
                     </div>
-                </div>
-                <div class="mt-8 md:mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end">
-                    <div class="relative lg:col-span-7 h-[340px] sm:h-[520px] lg:h-[min(82dvh,780px)] overflow-hidden rounded-card lg:rounded-hero bg-surface-container">
-                        <div class="hero-slider absolute inset-0 w-full h-full overflow-hidden" aria-label="Galería de fotos">
-                            <img class="hero-slide is-active" src="img/w/reserva-nacional-paracas-1264.webp" srcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" sizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" width="1264" height="848" alt="Acantilados de la Reserva Nacional de Paracas frente al mar" fetchpriority="high" decoding="async" />
-                            <img class="hero-slide" src="img/w/huacachina-1376.webp" srcset="img/w/huacachina-480.webp 480w, img/w/huacachina-680.webp 680w, img/w/huacachina-960.webp 960w, img/w/huacachina-1264.webp 1264w, img/w/huacachina-1376.webp 1376w" sizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" width="1264" height="848" alt="Buggy en las dunas del oasis de Huacachina al atardecer" loading="lazy" decoding="async" />
-                            <img class="hero-slide" src="img/w/trekking-1600.webp" srcset="img/w/trekking-480.webp 480w, img/w/trekking-680.webp 680w, img/w/trekking-960.webp 960w, img/w/trekking-1264.webp 1264w, img/w/trekking-1600.webp 1600w" sizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" width="1264" height="848" alt="Viajera frente a los acantilados dorados de Paracas" loading="lazy" decoding="async" />
-                            <img class="hero-slide" src="img/w/parapente-1264.webp" srcset="img/w/parapente-480.webp 480w, img/w/parapente-680.webp 680w, img/w/parapente-960.webp 960w, img/w/parapente-1264.webp 1264w" sizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" width="1264" height="848" alt="Vuelo en parapente sobre la costa de Paracas" loading="lazy" decoding="async" />
+                    <div class="relative px-6 pt-28 pb-12 sm:px-10 lg:px-12 lg:pt-32 lg:pb-20">
+                        <div class="photo-scrim absolute inset-0" aria-hidden="true"></div>
+                        <div class="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+                            <div class="max-w-[720px]">
+                                <p class="rise-in flex flex-wrap gap-2 mb-4 text-xs uppercase tracking-meta">
+                                    <span class="rounded-full bg-tertiary text-on-action px-4 py-1">Salidas diarias · El Chaco, Paracas</span>
+                                    <span class="rounded-full bg-action text-on-action px-4 py-1">Guías autorizados SERNANP</span>
+                                </p>
+                                <h1 class="rise-in font-display text-display-lg text-on-surface mb-4 text-balance">Tours en Paracas, del desierto al mar</h1>
+                                <p class="rise-in [--i:1] text-subheading font-light text-on-surface mb-6 max-w-[54ch]">Agencia de turismo local en Paracas: Islas Ballestas, Reserva Nacional, buceo y parapente con guías certificados. Reserva directa por WhatsApp.</p>
+                                <div class="rise-in [--i:2] flex flex-col sm:flex-row gap-3 sm:gap-4">
+                                    <a href="#experiencias" id="hero-explore-btn" class="inline-flex items-center justify-center gap-2 rounded-card bg-tertiary px-8 py-3 text-on-action whitespace-nowrap transition-colors hover:bg-tertiary/85 active:scale-[0.98]">Explorar aventuras<span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_downward</span></a>
+                                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%2C+quiero+contactar+con+su+agencia+para+un+Tour" id="hero-whatsapp-btn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-card bg-action px-7 py-3 text-on-action whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">Reservar cupo hoy<span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span></a>
+                                </div>
+                            </div>
+                            <ul class="rise-in [--i:3] grid grid-cols-[1fr_1.15fr_1.1fr] divide-x divide-on-surface/20 rounded-card border border-on-surface/15 bg-surface/85 p-4 sm:p-5 lg:block lg:w-[264px] lg:shrink-0 lg:divide-x-0 lg:divide-y lg:p-6">
+                                <li class="px-3 first:pl-0 last:pr-0 lg:px-0 lg:py-4 lg:first:pt-0 lg:last:pb-0">
+                                    <p class="font-display text-subheading sm:text-heading text-tertiary tabular-nums whitespace-nowrap">12+</p>
+                                    <p class="mt-1 text-xs text-on-surface">Rutas de mar, desierto y aire</p>
+                                </li>
+                                <li class="px-3 first:pl-0 last:pr-0 lg:px-0 lg:py-4 lg:first:pt-0 lg:last:pb-0">
+                                    <p class="font-display text-subheading sm:text-heading text-on-surface tabular-nums whitespace-nowrap">08:00 AM</p>
+                                    <p class="mt-1 text-xs text-on-surface">Primer zarpe a Ballestas</p>
+                                </li>
+                                <li class="px-3 first:pl-0 last:pr-0 lg:px-0 lg:py-4 lg:first:pt-0 lg:last:pb-0">
+                                    <p class="font-display text-subheading sm:text-heading text-secondary-container tabular-nums whitespace-nowrap">100%</p>
+                                    <p class="mt-1 text-xs text-on-surface">Reprogramación por clima</p>
+                                </li>
+                            </ul>
                         </div>
                     </div>
-                    <div class="relative hidden lg:block lg:col-span-5 h-[min(64dvh,600px)] overflow-hidden rounded-hero bg-surface-container">
-                        <div class="hero-slider absolute inset-0 w-full h-full overflow-hidden" aria-label="Galería de fotos">
-                            <img class="hero-slide is-active" src="img/w/islas-ballestas-1264.webp" srcset="img/w/islas-ballestas-480.webp 480w, img/w/islas-ballestas-680.webp 680w, img/w/islas-ballestas-960.webp 960w, img/w/islas-ballestas-1264.webp 1264w" sizes="40vw" width="1264" height="848" alt="Lobos marinos descansando en las Islas Ballestas" loading="lazy" decoding="async" />
-                            <img class="hero-slide" src="img/w/buceo-1264.webp" srcset="img/w/buceo-480.webp 480w, img/w/buceo-680.webp 680w, img/w/buceo-960.webp 960w, img/w/buceo-1264.webp 1264w" sizes="40vw" width="1264" height="848" alt="Buceo con lobos marinos en Paracas" loading="lazy" decoding="async" />
-                            <img class="hero-slide" src="img/w/kayak-paddle-1376.webp" srcset="img/w/kayak-paddle-480.webp 480w, img/w/kayak-paddle-680.webp 680w, img/w/kayak-paddle-960.webp 960w, img/w/kayak-paddle-1264.webp 1264w, img/w/kayak-paddle-1376.webp 1376w" sizes="40vw" width="1264" height="848" alt="Kayak y paddle en la bahía de Paracas" loading="lazy" decoding="async" />
-                            <img class="hero-slide" src="img/w/yakupark-1376.webp" srcset="img/w/yakupark-480.webp 480w, img/w/yakupark-680.webp 680w, img/w/yakupark-960.webp 960w, img/w/yakupark-1264.webp 1264w, img/w/yakupark-1376.webp 1376w" sizes="40vw" width="1264" height="848" alt="Parque acuático Yakupark en la bahía de Paracas" loading="lazy" decoding="async" />
+                </div>
+
+                <!-- Barra de búsqueda: js/home.js la lleva a la página del tour con fecha y pasajeros -->
+                <form id="buscar-tour" action="tours" aria-label="Reserva tu tour" class="marigold noscript:hidden relative z-10 -mt-6 lg:-mt-10 sm:mx-6 lg:mx-8 rounded-hero px-6 py-5 sm:px-8 grid grid-cols-[1.4fr_1fr] items-end gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.1fr_0.8fr_auto]">
+                    <div class="max-sm:col-span-2">
+                        <label for="buscar-experiencia" class="block text-xs uppercase tracking-meta text-on-surface">Experiencia</label>
+                        <div class="relative">
+                            <select id="buscar-experiencia" required class="block w-full min-w-0 h-11 border-b border-on-surface/60 bg-transparent text-base text-on-surface appearance-none pr-8 cursor-pointer">
+                                <option value="">Elige tu tour</option>
+                                <optgroup label="Mar">
+                                    <option value="islas-ballestas">Islas Ballestas</option>
+                                    <option value="buceo">Buceo</option>
+                                    <option value="kayak-paddle-paracas">Kayak y paddle</option>
+                                    <option value="yakupark-paracas">Yakupark</option>
+                                </optgroup>
+                                <optgroup label="Desierto">
+                                    <option value="reserva-nacional-paracas">Reserva Nacional</option>
+                                    <option value="ballestas-y-reserva-full-day">Ballestas + Reserva</option>
+                                    <option value="paracas-huacachina-full-day">Paracas + Huacachina</option>
+                                    <option value="buggies-sandboard-huacachina">Buggies Huacachina</option>
+                                    <option value="adrenarena">Adrenarena</option>
+                                    <option value="mini-buggies-paracas">Cuatrimotos y mini buggies</option>
+                                    <option value="trekking">Trekking Sombras Doradas</option>
+                                </optgroup>
+                                <optgroup label="Aire, cultura y traslados">
+                                    <option value="parapente">Parapente</option>
+                                    <option value="ruta-del-pisco-bodegas-ica">Ruta del Pisco</option>
+                                    <option value="tambo-colorado">Tambo Colorado</option>
+                                    <option value="transporte-personalizado">Traslados privados</option>
+                                </optgroup>
+                            </select>
+                            <span class="pointer-events-none absolute right-0 top-2.5 flex"><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></span>
                         </div>
                     </div>
-                </div>
+                    <div class="lg:border-l lg:border-on-surface/25 lg:pl-6">
+                        <label for="buscar-fecha" class="block text-xs uppercase tracking-meta text-on-surface">Fecha del tour</label>
+                        <input id="buscar-fecha" name="fecha" type="date" required class="block w-full min-w-0 h-11 border-b border-on-surface/60 bg-transparent text-base text-on-surface" />
+                    </div>
+                    <div class="lg:border-l lg:border-on-surface/25 lg:pl-6">
+                        <label for="buscar-pax" class="block text-xs uppercase tracking-meta text-on-surface">Viajeros</label>
+                        <input id="buscar-pax" name="pax" type="number" inputmode="numeric" min="1" max="99" value="1" required class="block w-full min-w-0 h-11 border-b border-on-surface/60 bg-transparent text-base text-on-surface tabular-nums" />
+                    </div>
+                    <button type="submit" class="max-sm:col-span-2 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-card bg-action px-7 py-3 text-on-action whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">Ver precio y reservar<span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span></button>
+                </form>
             </div>
+        </section>
+
+        <!-- Cinta de precios: los mismos de las tarjetas de abajo -->
+        <section data-ticker aria-label="Precios de tours" class="ticker on-photo dark:bg-surface-container relative mt-5 flex overflow-hidden text-xs uppercase tracking-meta whitespace-nowrap motion-reduce:overflow-x-auto scrollbar-none">
+            <div class="ticker-track flex w-max py-3.5">
+                <ul class="flex shrink-0 gap-16 pr-16">
+                    <li class="text-tertiary">Islas Ballestas · desde S/ 80</li>
+                    <li class="text-on-surface">Reserva Nacional · desde S/ 50</li>
+                    <li class="text-secondary-container">Parapente · desde S/ 320</li>
+                    <li class="text-tertiary">Buceo PADI · desde S/ 480</li>
+                    <li class="text-on-surface">Buggies Huacachina · desde S/ 70</li>
+                    <li class="text-secondary-container">Full Day Paracas · desde S/ 120</li>
+                    <li class="text-tertiary">Trekking · desde S/ 120</li>
+                    <li class="text-on-surface">Kayak y paddle · desde S/ 60</li>
+                    <li class="text-secondary-container">Yakupark · desde S/ 50</li>
+                    <li class="text-tertiary">Ruta del Pisco · desde S/ 100</li>
+                </ul>
+                <ul class="flex shrink-0 gap-16 pr-16 motion-reduce:hidden" aria-hidden="true">
+                    <li class="text-tertiary">Islas Ballestas · desde S/ 80</li>
+                    <li class="text-on-surface">Reserva Nacional · desde S/ 50</li>
+                    <li class="text-secondary-container">Parapente · desde S/ 320</li>
+                    <li class="text-tertiary">Buceo PADI · desde S/ 480</li>
+                    <li class="text-on-surface">Buggies Huacachina · desde S/ 70</li>
+                    <li class="text-secondary-container">Full Day Paracas · desde S/ 120</li>
+                    <li class="text-tertiary">Trekking · desde S/ 120</li>
+                    <li class="text-on-surface">Kayak y paddle · desde S/ 60</li>
+                    <li class="text-secondary-container">Yakupark · desde S/ 50</li>
+                    <li class="text-tertiary">Ruta del Pisco · desde S/ 100</li>
+                </ul>
+            </div>
+            <button type="button" data-ticker-pause aria-pressed="false" aria-label="Pausar precios" class="group/pausa noscript:hidden motion-reduce:hidden absolute inset-y-0 left-0 w-12 flex cursor-pointer items-center justify-center bg-surface dark:bg-surface-container -outline-offset-4">
+                <svg class="w-4 h-4 fill-current group-aria-pressed/pausa:hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                <svg class="w-4 h-4 fill-current hidden group-aria-pressed/pausa:block" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
         </section>
 
         <!-- Experiencias -->
-        <section class="pt-20 md:pt-28 px-4 sm:px-8 max-w-[1344px] mx-auto" id="experiencias">
-            <div class="max-w-[720px] mb-8 md:mb-16">
-                <h2 class="font-display text-display text-on-surface mb-5 text-balance">Excursiones y actividades de aventura en Paracas</h2>
-                <p class="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-[60ch]">Paseos en lancha, desierto, caminatas y vuelos en parapente. Compara precios y elige tu tour con una <strong>agencia local</strong> y guías certificados.</p>
-            </div>
-            <div class="-mx-4 px-4 scroll-px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 sm:-mx-8 sm:px-8 sm:scroll-px-8 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-8 md:gap-y-14 md:overflow-visible">
-                <a href="islas-ballestas" id="activity-ballestas-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto lg:col-span-2">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/islas-ballestas-1264.webp" srcset="img/w/islas-ballestas-480.webp 480w, img/w/islas-ballestas-680.webp 680w, img/w/islas-ballestas-960.webp 960w, img/w/islas-ballestas-1264.webp 1264w" sizes="(min-width: 1024px) 66vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Tour Islas Ballestas en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+        <section class="pt-16 md:pt-20 px-4 sm:px-8" id="experiencias">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="mb-8 md:mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                    <div class="max-w-[640px]">
+                        <p class="text-xs uppercase tracking-meta text-primary mb-3">Catálogo curado</p>
+                        <h2 class="font-display text-display text-on-surface mb-3 text-balance">Excursiones y actividades de aventura en Paracas</h2>
+                        <p class="text-base text-on-surface-variant leading-relaxed max-w-[60ch]">Paseos en lancha, desierto, caminatas y vuelos en parapente. Compara precios y elige tu tour con una <strong>agencia local</strong> y guías certificados.</p>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm lg:text-heading text-on-surface group-hover:underline decoration-1 underline-offset-4">Tour Islas Ballestas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 80</strong></span>
-                        </div>
+                    <div role="group" aria-label="Filtrar experiencias por categoría" class="noscript:hidden flex shrink-0 flex-wrap gap-2">
+                    <button type="button" data-filter="" aria-pressed="true" class="min-h-10 cursor-pointer rounded-full border border-on-surface px-5 text-sm text-on-surface transition-colors hover:bg-on-surface/10 aria-pressed:bg-on-surface aria-pressed:text-surface">Todos (10)</button>
+                    <button type="button" data-filter="mar" aria-pressed="false" class="min-h-10 cursor-pointer rounded-full border border-on-surface px-5 text-sm text-on-surface transition-colors hover:bg-on-surface/10 aria-pressed:bg-on-surface aria-pressed:text-surface">Mar</button>
+                    <button type="button" data-filter="desierto" aria-pressed="false" class="min-h-10 cursor-pointer rounded-full border border-on-surface px-5 text-sm text-on-surface transition-colors hover:bg-on-surface/10 aria-pressed:bg-on-surface aria-pressed:text-surface">Desierto</button>
+                    <button type="button" data-filter="aire" aria-pressed="false" class="min-h-10 cursor-pointer rounded-full border border-on-surface px-5 text-sm text-on-surface transition-colors hover:bg-on-surface/10 aria-pressed:bg-on-surface aria-pressed:text-surface">Aire</button>
+                    <button type="button" data-filter="cultura" aria-pressed="false" class="min-h-10 cursor-pointer rounded-full border border-on-surface px-5 text-sm text-on-surface transition-colors hover:bg-on-surface/10 aria-pressed:bg-on-surface aria-pressed:text-surface">Cultura</button>
+                        <p role="status" data-filter-status data-one="experiencia" data-many="experiencias" class="sr-only"></p>
+                    </div>
+                </div>
+                <div data-filter-grid class="catalog grid gap-x-6 gap-y-10 lg:gap-x-8">
+                <article data-category="mar" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 sm:aspect-video overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/islas-ballestas-1264.webp" srcset="img/w/islas-ballestas-480.webp 480w, img/w/islas-ballestas-680.webp 680w, img/w/islas-ballestas-960.webp 960w, img/w/islas-ballestas-1264.webp 1264w" sizes="(min-width: 1024px) 66vw, calc(100vw - 2rem)" alt="Tour Islas Ballestas en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                        <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2"><span class="marigold rounded-full px-3.5 py-1.5 text-xs uppercase tracking-meta">Más reservado</span><span class="rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 80</span></div>
+                    </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 01 · Mar</p>
+                        <h3 class="font-display text-heading-sm lg:text-heading text-on-surface text-balance"><a href="islas-ballestas" id="activity-ballestas-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Tour Islas Ballestas</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Navega por las "Galápagos peruanas" y observa lobos marinos, pingüinos de Humboldt y aves silvestres.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Tour+Islas+Ballestas" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Tour Islas Ballestas</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
-                <a href="reserva-nacional-paracas" id="activity-reserva-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/reserva-nacional-paracas-1264.webp" srcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Reserva Nacional de Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                </article>
+                <article data-category="desierto" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/reserva-nacional-paracas-1264.webp" srcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Reserva Nacional de Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                        <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2"><span class="marigold rounded-full px-3.5 py-1.5 text-xs uppercase tracking-meta">Más reservado</span><span class="rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 50</span></div>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Reserva Nacional de Paracas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 50</strong></span>
-                        </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 02 · Desierto</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="reserva-nacional-paracas" id="activity-reserva-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Reserva Nacional de Paracas</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Explora acantilados de colores, dunas y playas únicas como Playa Roja donde el desierto se une con el mar.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Reserva+Nacional+de+Paracas" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Reserva Nacional de Paracas</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
-                <a href="ballestas-y-reserva-full-day" id="activity-fullday-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/ballestas-y-reserva-full-day-1264.webp" srcset="img/w/ballestas-y-reserva-full-day-480.webp 480w, img/w/ballestas-y-reserva-full-day-680.webp 680w, img/w/ballestas-y-reserva-full-day-960.webp 960w, img/w/ballestas-y-reserva-full-day-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Full Day Islas Ballestas y Reserva Nacional" width="1264" height="848" loading="lazy" decoding="async" />
+                </article>
+                <article data-category="aire" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/parapente-1264.webp" srcset="img/w/parapente-480.webp 480w, img/w/parapente-680.webp 680w, img/w/parapente-960.webp 960w, img/w/parapente-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Parapente en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="absolute right-4 top-4 rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 320</span>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Full Day Paracas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 120</strong></span>
-                        </div>
-                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">El tour clásico definitivo: visita las Islas Ballestas por la mañana y la Reserva Nacional de Paracas al mediodía.</p>
-                    </div>
-                </a>
-                <a href="parapente" id="activity-parapente-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/parapente-1264.webp" srcset="img/w/parapente-480.webp 480w, img/w/parapente-680.webp 680w, img/w/parapente-960.webp 960w, img/w/parapente-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Parapente en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
-                    </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Parapente en Paracas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 320</strong></span>
-                        </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 03 · Aire</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="parapente" id="activity-parapente-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Parapente en Paracas</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Sobrevuela la majestuosa costa de Paracas y siente la libertad de volar en tándem con un piloto profesional.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Parapente+en+Paracas" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Parapente en Paracas</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
-                <a href="buceo" id="activity-buceo-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/buceo-1264.webp" srcset="img/w/buceo-480.webp 480w, img/w/buceo-680.webp 680w, img/w/buceo-960.webp 960w, img/w/buceo-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Buceo en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                </article>
+                <article data-category="mar" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/buceo-1264.webp" srcset="img/w/buceo-480.webp 480w, img/w/buceo-680.webp 680w, img/w/buceo-960.webp 960w, img/w/buceo-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Buceo en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="absolute left-4 top-4 rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 480</span>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Buceo en Paracas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 480</strong></span>
-                        </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 04 · Mar</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="buceo" id="activity-buceo-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Buceo en Paracas</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Iníciate en el mundo submarino con instructores PADI certificados en la biodiversa costa de Paracas.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Buceo+en+Paracas" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Buceo en Paracas</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
-                <a href="trekking" id="activity-trekking-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/trekking-1264.webp" srcset="img/w/trekking-480.webp 480w, img/w/trekking-680.webp 680w, img/w/trekking-960.webp 960w, img/w/trekking-1264.webp 1264w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Trekking en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                </article>
+                <article data-category="desierto" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/huacachina-1376.webp" srcset="img/w/huacachina-480.webp 480w, img/w/huacachina-680.webp 680w, img/w/huacachina-960.webp 960w, img/w/huacachina-1264.webp 1264w, img/w/huacachina-1376.webp 1376w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Carros areneros y sandboard en Huacachina" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="absolute left-4 top-4 rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 70</span>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Trekking en Paracas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 120</strong></span>
-                        </div>
-                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Golden Shadows Trek: camina entre acantilados milenarios del desierto de Paracas y disfruta del atardecer más dorado frente al océano.</p>
-                    </div>
-                </a>
-                <a href="buggies-sandboard-huacachina" id="activity-buggies-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto lg:col-span-2">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/huacachina-1376.webp" srcset="img/w/huacachina-480.webp 480w, img/w/huacachina-680.webp 680w, img/w/huacachina-960.webp 960w, img/w/huacachina-1264.webp 1264w, img/w/huacachina-1376.webp 1376w" sizes="(min-width: 1024px) 66vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Carros areneros y sandboard en Huacachina" width="1264" height="848" loading="lazy" decoding="async" />
-                    </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm lg:text-heading text-on-surface group-hover:underline decoration-1 underline-offset-4">Buggies y Sandboard en Huacachina</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 70</strong></span>
-                        </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 05 · Desierto</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="buggies-sandboard-huacachina" id="activity-buggies-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Buggies y Sandboard en Huacachina</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Siente la adrenalina pura recorriendo dunas gigantes de arena en carros tubulares y deslizándote en tablas al atardecer.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Buggies+y+Sandboard+en+Huacachina" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Buggies y Sandboard en Huacachina</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
-                <a href="kayak-paddle-paracas" id="activity-kayak-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/kayak-paddle-1376.webp" srcset="img/w/kayak-paddle-480.webp 480w, img/w/kayak-paddle-680.webp 680w, img/w/kayak-paddle-960.webp 960w, img/w/kayak-paddle-1264.webp 1264w, img/w/kayak-paddle-1376.webp 1376w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Kayak y Paddle en la Bahía de Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                </article>
+                <article data-category="mar desierto" data-combo class="reveal group relative grid grid-cols-1 gap-6 rounded-card bg-surface-container p-4 pb-6 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+                    <div class="lg:col-span-7 relative aspect-4/3 sm:max-lg:aspect-video lg:aspect-auto lg:h-[380px] overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/ballestas-y-reserva-full-day-1264.webp" srcset="img/w/ballestas-y-reserva-full-day-480.webp 480w, img/w/ballestas-y-reserva-full-day-680.webp 680w, img/w/ballestas-y-reserva-full-day-960.webp 960w, img/w/ballestas-y-reserva-full-day-1264.webp 1264w" sizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)" alt="Full Day Islas Ballestas y Reserva Nacional" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="marigold absolute left-4 top-4 rounded-full px-3.5 py-1 text-xs text-on-surface"><span class="uppercase tracking-meta">Combo full day</span> · desde S/ 120</span>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Kayak y Paddle en Paracas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 60</strong></span>
-                        </div>
+                    <div class="lg:col-span-5 flex flex-col gap-3">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 06 · Ruta completa</p>
+                        <h3 class="font-display text-heading-sm lg:text-heading text-on-surface text-balance"><a href="ballestas-y-reserva-full-day" id="activity-fullday-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Full Day Ballestas + Reserva Nacional</a></h3>
+                        <p class="text-base text-on-surface-variant leading-relaxed max-w-[60ch]">El tour clásico definitivo: visita las Islas Ballestas por la mañana y la Reserva Nacional de Paracas al mediodía.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Full+Day+Ballestas+%2B+Reserva+Nacional" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-2 inline-flex w-full sm:w-fit items-center justify-center gap-2 rounded-card bg-action px-6 py-3 text-on-action transition-colors hover:bg-action/85 active:scale-[0.98]">Reservar combo ahora<span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                </article>
+                <article data-category="desierto" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/trekking-1264.webp" srcset="img/w/trekking-480.webp 480w, img/w/trekking-680.webp 680w, img/w/trekking-960.webp 960w, img/w/trekking-1264.webp 1264w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Trekking en Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="absolute left-4 top-4 rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 120</span>
+                    </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 07 · Desierto</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="trekking" id="activity-trekking-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Trekking en Paracas</a></h3>
+                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Golden Shadows Trek: camina entre acantilados milenarios del desierto de Paracas y disfruta del atardecer más dorado frente al océano.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Trekking+en+Paracas" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Trekking en Paracas</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                </article>
+                <article data-category="mar" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/kayak-paddle-1376.webp" srcset="img/w/kayak-paddle-480.webp 480w, img/w/kayak-paddle-680.webp 680w, img/w/kayak-paddle-960.webp 960w, img/w/kayak-paddle-1264.webp 1264w, img/w/kayak-paddle-1376.webp 1376w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Kayak y Paddle en la Bahía de Paracas" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="absolute left-4 top-4 rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 60</span>
+                    </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 08 · Mar</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="kayak-paddle-paracas" id="activity-kayak-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Kayak y Paddle en Paracas</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Rema en aguas mansas al amanecer, con avistamiento cercano de aves marinas y lobos en su hábitat.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Kayak+y+Paddle+en+Paracas" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Kayak y Paddle en Paracas</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
-                <a href="yakupark-paracas" id="activity-yakupark-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/yakupark-1376.webp" srcset="img/w/yakupark-480.webp 480w, img/w/yakupark-680.webp 680w, img/w/yakupark-960.webp 960w, img/w/yakupark-1264.webp 1264w, img/w/yakupark-1376.webp 1376w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Parque acuático inflable Yakupark" width="1264" height="848" loading="lazy" decoding="async" />
+                </article>
+                <article data-category="mar" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/yakupark-1376.webp" srcset="img/w/yakupark-480.webp 480w, img/w/yakupark-680.webp 680w, img/w/yakupark-960.webp 960w, img/w/yakupark-1264.webp 1264w, img/w/yakupark-1376.webp 1376w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Parque acuático inflable Yakupark" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="absolute left-4 top-4 rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 50</span>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Yakupark Paracas</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 50</strong></span>
-                        </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 09 · Mar</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="yakupark-paracas" id="activity-yakupark-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Yakupark Paracas</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Diviértete en grande deslizándote en el parque acuático inflable más grande de Sudamérica en plena bahía.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Yakupark+Paracas" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Yakupark Paracas</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
-                <a href="ruta-del-pisco-bodegas-ica" id="activity-piscoroute-card" class="reveal group flex flex-col gap-4 w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                    <div class="h-56 md:h-72 overflow-hidden rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/ruta-del-pisco-1376.webp" srcset="img/w/ruta-del-pisco-480.webp 480w, img/w/ruta-del-pisco-680.webp 680w, img/w/ruta-del-pisco-960.webp 960w, img/w/ruta-del-pisco-1264.webp 1264w, img/w/ruta-del-pisco-1376.webp 1376w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 60vw, 82vw" alt="Bodegas y viñedos de la Ruta del Pisco" width="1264" height="848" loading="lazy" decoding="async" />
+                </article>
+                <article data-category="cultura" class="reveal group relative flex flex-col gap-4">
+                    <div class="relative aspect-4/3 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/ruta-del-pisco-1376.webp" srcset="img/w/ruta-del-pisco-480.webp 480w, img/w/ruta-del-pisco-680.webp 680w, img/w/ruta-del-pisco-960.webp 960w, img/w/ruta-del-pisco-1264.webp 1264w, img/w/ruta-del-pisco-1376.webp 1376w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, calc(100vw - 2rem)" alt="Bodegas y viñedos de la Ruta del Pisco" width="1264" height="848" loading="lazy" decoding="async" />
+                        <span class="absolute left-4 top-4 rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">desde S/ 100</span>
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                            <h3 class="font-display text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Ruta del Pisco en Ica</h3>
-                            <span class="text-sm text-on-surface-variant sm:shrink-0">desde <strong class="text-base font-medium text-on-surface tabular-nums">S/ 100</strong></span>
-                        </div>
+                    <div class="flex grow flex-col items-start gap-1.5">
+                        <p class="text-xs uppercase tracking-meta text-primary">Experiencia 10 · Cultura</p>
+                        <h3 class="font-display text-heading-sm text-on-surface text-balance"><a href="ruta-del-pisco-bodegas-ica" id="activity-piscoroute-card" class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card">Ruta del Pisco en Ica</a></h3>
                         <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed max-w-[60ch]">Visita viñedos tradicionales y artesanales en el valle del pisco, con catas guiadas y la mejor gastronomía criolla.</p>
+                        <a href="https://api.whatsapp.com/send?phone=51961542547&text=Hola%2C+quiero+reservar%3A+Ruta+del+Pisco+en+Ica" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-auto inline-flex items-center gap-1 pt-3 pb-1 text-sm text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary">Reservar por WhatsApp<span class="sr-only">: Ruta del Pisco en Ica</span><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
+                </article>
+                </div>
+                <a href="tours" class="group inline-flex items-center gap-2 mt-10 py-2.5 px-5 rounded-full border border-on-surface text-sm text-on-surface transition-colors hover:bg-on-surface hover:text-surface">
+                    <span>Ver todos los tours y precios</span>
+                    <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
                 </a>
             </div>
-            <a href="tours" class="group inline-flex items-center gap-2 mt-8 md:mt-14 py-2.5 px-5 rounded-full border border-on-surface text-sm text-on-surface transition-colors hover:bg-on-surface hover:text-surface">
-                <span>Ver todos los tours y precios</span>
-                <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
-            </a>
+        </section>
+
+        <!-- Banner -->
+        <section class="pt-20 md:pt-24 px-4 sm:px-8">
+            <div class="on-photo relative max-w-[1280px] mx-auto flex flex-col justify-end min-h-[380px] sm:min-h-[440px] overflow-hidden rounded-hero">
+                <img class="absolute inset-0 w-full h-full object-cover object-[70%_50%]" src="img/w/adrenarena-1264.webp" srcset="img/w/adrenarena-480.webp 480w, img/w/adrenarena-680.webp 680w, img/w/adrenarena-960.webp 960w, img/w/adrenarena-1264.webp 1264w" sizes="(min-width: 1344px) 1280px, calc(100vw - 2rem)" width="1264" height="848" alt="Buggy tubular levantando arena en una duna" loading="lazy" decoding="async" />
+                <div class="relative px-6 pt-28 pb-8 sm:px-10 sm:pb-10 lg:px-12 lg:pb-12">
+                    <div class="photo-scrim absolute inset-0" aria-hidden="true"></div>
+                    <div class="relative max-w-[560px]">
+                        <p class="mb-4 w-fit rounded-full bg-tertiary px-4 py-1 text-xs uppercase tracking-meta text-on-action">Adrenalina pura · Paracas e Ica</p>
+                        <h2 class="font-display text-display text-on-surface mb-4 text-balance">Del mar al cielo y las dunas en un solo viaje</h2>
+                        <p class="text-base text-on-surface mb-6 max-w-[52ch]">Vuela en parapente, recorre Huacachina en buggy, bucea en Paracas y viaja con traslados privados.</p>
+                        <a href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%2C+quiero+contactar+con+su+agencia+para+un+Tour" id="banner-whatsapp-btn" target="_blank" rel="noopener noreferrer" class="flex w-full sm:w-fit items-center justify-center gap-2 rounded-card bg-tertiary px-8 py-3 text-on-action transition-colors hover:bg-tertiary/85 active:scale-[0.98]">Armar mi ruta por WhatsApp<span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Nosotros -->
-        <section class="pt-20 md:pt-28 px-4 sm:px-8" id="nosotros">
-            <div class="max-w-[1280px] mx-auto reveal bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-                <div class="lg:col-span-7">
-                    <h2 class="font-display text-display text-on-surface mb-8 text-balance">SolyMar, tu agencia de turismo en Paracas</h2>
-                    <p class="text-base md:text-lg text-on-surface leading-relaxed mb-6 max-w-[62ch]">En <strong>SolyMar Paracas</strong>, no solo organizamos excursiones; diseñamos aventuras memorables que respetan y celebran el ecosistema único de nuestra bahía. Somos una agencia local con años de trayectoria guiando a viajeros de todo el mundo.</p>
-                    <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-[62ch]">Nuestro compromiso es ofrecerte un servicio de alta calidad con tarifas transparentes y sin comisiones sorpresa. Trabajamos de la mano con guías autorizados por el SERNANP y DIRCETUR, garantizando paseos educativos, seguros y respetuosos con las especies marinas protegidas de las Islas Ballestas y la Reserva Nacional de Paracas.</p>
+        <section class="pt-20 md:pt-24 px-4 sm:px-8" id="nosotros">
+            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="lg:col-span-5">
+                    <p class="text-xs uppercase tracking-meta text-primary mb-4">SolyMar Paracas · Desde El Chaco</p>
+                    <h2 class="font-display text-display text-on-surface mb-6 text-balance">SolyMar, tu agencia de turismo en Paracas</h2>
+                    <p class="text-base text-on-surface leading-relaxed mb-4 max-w-[62ch]">En <strong>SolyMar Paracas</strong>, no solo organizamos excursiones; diseñamos aventuras memorables que respetan y celebran el ecosistema único de nuestra bahía. Somos una agencia local con años de trayectoria guiando a viajeros de todo el mundo.</p>
+                    <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed mb-8 max-w-[62ch]">Nuestro compromiso es ofrecerte un servicio de alta calidad con tarifas transparentes y sin comisiones sorpresa. Trabajamos de la mano con guías autorizados por el SERNANP y DIRCETUR, garantizando paseos educativos, seguros y respetuosos con las especies marinas protegidas de las Islas Ballestas y la Reserva Nacional de Paracas.</p>
+                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text=Hola%2C+quiero+contactar+con+su+agencia+para+un+Tour" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-2 rounded-full border border-on-surface px-6 py-2.5 text-sm text-on-surface transition-colors hover:bg-on-surface hover:text-surface">Hablar con un guía local<span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span></a>
                 </div>
-                <ul class="lg:col-span-5 flex flex-col gap-8 lg:pt-3">
-                    <li class="flex gap-5">
-                        <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">verified_user</span>
-                        <div>
-                            <h3 class="font-display text-subheading text-on-surface mb-1">Seguridad garantizada</h3>
-                            <p class="text-on-surface-variant leading-relaxed">Equipos modernos, chalecos salvavidas certificados y pólizas de seguro de pasajeros vigentes.</p>
-                        </div>
+                <ul class="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+                    <li class="reveal rounded-card bg-surface-container p-6 sm:p-8">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-4" aria-hidden="true">verified_user</span>
+                        <h3 class="font-display text-heading-sm text-on-surface mb-2">Seguridad garantizada</h3>
+                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed">Equipos modernos, chalecos salvavidas certificados y pólizas de seguro de pasajeros vigentes.</p>
                     </li>
-                    <li class="flex gap-5">
-                        <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">workspace_premium</span>
-                        <div>
-                            <h3 class="font-display text-subheading text-on-surface mb-1">Agencia formal y certificada</h3>
-                            <p class="text-on-surface-variant leading-relaxed">Operador turístico formal con todos los permisos y licencias oficiales del Ministerio de Turismo.</p>
-                        </div>
+                    <li class="reveal rounded-card bg-surface-container p-6 sm:p-8">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-4" aria-hidden="true">workspace_premium</span>
+                        <h3 class="font-display text-heading-sm text-on-surface mb-2">Agencia formal y certificada</h3>
+                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed">Operador turístico formal con todos los permisos y licencias oficiales del Ministerio de Turismo.</p>
                     </li>
-                    <li class="flex gap-5">
-                        <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">local_activity</span>
-                        <div>
-                            <h3 class="font-display text-subheading text-on-surface mb-1">Tours personalizados</h3>
-                            <p class="text-on-surface-variant leading-relaxed">Adaptamos cada ruta y horario a tus necesidades de viaje para una aventura exclusiva.</p>
-                        </div>
+                    <li class="reveal rounded-card bg-surface-container p-6 sm:p-8">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-4" aria-hidden="true">local_activity</span>
+                        <h3 class="font-display text-heading-sm text-on-surface mb-2">Tours personalizados</h3>
+                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed">Adaptamos cada ruta y horario a tus necesidades de viaje para una aventura exclusiva.</p>
+                    </li>
+                    <li class="reveal rounded-card bg-surface-container p-6 sm:p-8">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-4" aria-hidden="true">event_available</span>
+                        <h3 class="font-display text-heading-sm text-on-surface mb-2">Cancelación sin penalización</h3>
+                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed">Reprograma o cancela tu reserva avisando con un mínimo de 24 horas antes del tour.</p>
                     </li>
                 </ul>
             </div>
         </section>
 
         <!-- Testimonios -->
-        <section class="pt-20 md:pt-28 px-4 sm:px-8">
+        <section class="pt-20 md:pt-24 px-4 sm:px-8">
             <div class="max-w-[1280px] mx-auto">
                 <h2 class="font-display text-display text-on-surface mb-12 md:mb-16">Lo que dicen nuestros aventureros</h2>
                 <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -433,8 +560,48 @@
             </div>
         </section>
 
+        <!-- Blog -->
+        <section class="pt-20 md:pt-24 px-4 sm:px-8" id="blog">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="mb-8 md:mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p class="text-xs uppercase tracking-meta text-primary mb-3">Perspectivas y consejos</p>
+                        <h2 class="font-display text-display text-on-surface text-balance">Consejos para viajar a Paracas</h2>
+                    </div>
+                    <a href="#faq" class="inline-flex w-fit items-center gap-2 rounded-full border border-on-surface px-6 py-2.5 text-sm text-on-surface transition-colors hover:bg-on-surface hover:text-surface shrink-0">Ver preguntas frecuentes<span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                    <a href="blog/guia-islas-ballestas" id="blog-post-ballestas-guide" class="reveal group relative block aspect-4/3 sm:aspect-4/5 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/islas-ballestas-1264.webp" srcset="img/w/islas-ballestas-480.webp 480w, img/w/islas-ballestas-680.webp 680w, img/w/islas-ballestas-960.webp 960w, img/w/islas-ballestas-1264.webp 1264w" sizes="(min-width: 1344px) 730px, (min-width: 1024px) 60vw, (min-width: 640px) 90vw, 100vw" width="1264" height="848" alt="Lancha frente a las Islas Ballestas" loading="lazy" decoding="async" />
+                        <div class="absolute inset-x-3 bottom-3 flex flex-col gap-1.5 rounded-chip bg-surface-container-low p-4 lg:inset-x-4 lg:bottom-4 lg:p-5">
+                            <span class="text-xs uppercase tracking-meta text-primary">Guías</span>
+                            <h3 class="font-display text-subheading lg:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Qué ver en las Islas Ballestas</h3>
+                        </div>
+                    </a>
+                    <a href="blog/lima-a-paracas" id="blog-post-lima-to-paracas" class="reveal group relative block aspect-4/3 sm:aspect-4/5 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/reserva-nacional-paracas-1264.webp" srcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" sizes="(min-width: 1344px) 730px, (min-width: 1024px) 60vw, (min-width: 640px) 90vw, 100vw" width="1264" height="848" alt="Cómo llegar de Lima a Paracas" loading="lazy" decoding="async" />
+                        <div class="absolute inset-x-3 bottom-3 flex flex-col gap-1.5 rounded-chip bg-surface-container-low p-4 lg:inset-x-4 lg:bottom-4 lg:p-5">
+                            <span class="text-xs uppercase tracking-meta text-primary">Transporte</span>
+                            <h3 class="font-display text-subheading lg:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Cómo llegar a Paracas desde Lima: 3 formas seguras</h3>
+                        </div>
+                    </a>
+                    <a href="blog/circuito-reserva-nacional-paracas" id="blog-post-circuito-reserva" class="reveal group relative block aspect-4/3 sm:max-lg:col-span-2 sm:max-lg:aspect-2/1 lg:aspect-4/5 overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/scooter-reserva-paracas-980.webp" srcset="img/w/scooter-reserva-paracas-480.webp 480w, img/w/scooter-reserva-paracas-680.webp 680w, img/w/scooter-reserva-paracas-960.webp 960w, img/w/scooter-reserva-paracas-980.webp 980w" sizes="(min-width: 1344px) 730px, (min-width: 1024px) 60vw, (min-width: 640px) 100vw, 100vw" width="980" height="653" alt="Recorriendo en scooter la Reserva Nacional de Paracas" loading="lazy" decoding="async" />
+                        <div class="absolute inset-x-3 bottom-3 flex flex-col gap-1.5 rounded-chip bg-surface-container-low p-4 lg:inset-x-4 lg:bottom-4 lg:p-5">
+                            <span class="text-xs uppercase tracking-meta text-primary">Guía y mapa</span>
+                            <h3 class="font-display text-subheading lg:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">Circuito de la Reserva Nacional de Paracas: mapa y ruta por tu cuenta</h3>
+                        </div>
+                    </a>
+                </div>
+                <a href="blog/" id="view-all-blog-btn" class="group inline-flex items-center gap-2 mt-10 py-2.5 px-5 rounded-full border border-on-surface text-sm text-on-surface transition-colors hover:bg-on-surface hover:text-surface">
+                <span>Ver todo el blog</span>
+                    <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
+                </a>
+            </div>
+        </section>
+
         <!-- Guía de viaje -->
-        <section class="pt-20 md:pt-28 px-4 sm:px-8" id="guia-viaje">
+        <section class="pt-20 md:pt-24 px-4 sm:px-8" id="guia-viaje">
             <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 lg:items-start">
                 <div class="lg:col-span-5 h-56 sm:h-72 md:h-[420px] lg:h-[640px] overflow-hidden rounded-card lg:rounded-hero bg-surface-container">
                     <img class="w-full h-full object-cover" src="img/w/caminata-paracas-1600.webp" srcset="img/w/caminata-paracas-480.webp 480w, img/w/caminata-paracas-680.webp 680w, img/w/caminata-paracas-960.webp 960w, img/w/caminata-paracas-1264.webp 1264w, img/w/caminata-paracas-1600.webp 1600w" sizes="(min-width: 1024px) 40vw, calc(100vw - 2rem)" alt="Viajeros caminando por la playa de la Reserva Nacional de Paracas" width="1600" height="1071" loading="lazy" decoding="async" />
@@ -470,52 +637,50 @@
         </section>
 
         <!-- Preguntas frecuentes -->
-        <section class="pt-20 md:pt-28 px-4 sm:px-8" id="faq">
+        <section class="pt-20 md:pt-24 px-4 sm:px-8" id="faq">
             <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
                 <div class="lg:col-span-4">
                     <div class="lg:sticky lg:top-28">
-                        <h2 class="font-display text-display text-on-surface mb-5 text-balance">Preguntas frecuentes</h2>
-                        <p class="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-[40ch]">Resolvemos todas tus dudas sobre reservas, logística, actividades y seguridad en Paracas.</p>
+                        <p class="text-xs uppercase tracking-meta text-primary mb-3">Preguntas frecuentes</p>
+                        <h2 class="font-display text-display text-on-surface mb-4 text-balance">Resolvemos tus dudas antes de embarcar</h2>
+                        <p class="text-base text-on-surface-variant leading-relaxed max-w-[40ch]">Pagos con Yape, Plin, tarjetas o transferencia. Cancelación gratuita hasta 24 horas antes.</p>
                     </div>
                 </div>
-                <div class="lg:col-span-8 flex flex-col gap-14">
+                <div class="lg:col-span-8 flex flex-col gap-10">
                     <div>
-                        <h3 class="font-display text-heading-sm text-on-surface flex items-center gap-3 mb-5">
-                            <span class="material-symbols-outlined text-primary" aria-hidden="true">payments</span>
-                            Información General y Reservas
-                        </h3>
+                        <h3 class="text-xs uppercase tracking-meta text-primary mb-4">Información General y Reservas</h3>
                         <div class="flex flex-col gap-3">
-                            <details class="group bg-surface-container rounded-card px-5 sm:px-6">
+                            <details open class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Cómo reservo un tour y cuáles son los métodos de pago?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Cómo reservo un tour y cuáles son los métodos de pago?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Las reservas se coordinan directamente por WhatsApp de manera rápida y segura. Aceptamos pagos mediante Yape, Plin, transferencias bancarias a cuentas locales (BCP, Interbank) y tarjetas de crédito o débito mediante enlace de pago seguro. No cobramos cargos sorpresa.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Con cuánta anticipación debo realizar mi reserva?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Con cuánta anticipación debo realizar mi reserva?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Recomendamos reservar con al menos 48 horas de anticipación, especialmente en temporada alta (enero a abril) o para actividades con cupos diarios limitados como el buceo, vuelo en parapente y el trekking Sombras Doradas.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Qué ocurre en caso de mal clima o cierre de muelle?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Qué ocurre en caso de mal clima o cierre de muelle?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">La seguridad es lo primero. Si la Capitanía de Puerto cierra el muelle El Chaco por oleaje anómalo o vientos fuertes (afectando la salida a Islas Ballestas), coordinaremos de inmediato para reprogramar tu tour en el siguiente turno disponible o realizaremos la devolución del 100% de tu dinero sin cargos administrativos.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Cuáles son las políticas de cancelación y reembolso?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Cuáles son las políticas de cancelación y reembolso?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Puedes reprogramar o cancelar tu reserva sin ninguna penalización avisando con un mínimo de 24 horas antes del horario del tour. Las cancelaciones de último minuto o inasistencias (no-show) están sujetas a la pérdida del depósito de garantía.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Ofrecen servicio gratuito de custodia de equipaje?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Ofrecen servicio gratuito de custodia de equipaje?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">¡Sí! Contamos con una oficina céntrica en Paracas. Si llegas temprano en bus y tu habitación de hotel aún no está disponible, o si haces tu tour antes de partir hacia Ica/Lima, guardamos tus maletas de manera totalmente gratuita y segura.</p>
@@ -523,28 +688,25 @@
                         </div>
                     </div>
                     <div>
-                        <h3 class="font-display text-heading-sm text-on-surface flex items-center gap-3 mb-5">
-                            <span class="material-symbols-outlined text-primary" aria-hidden="true">explore</span>
-                            Islas Ballestas y Reserva Nacional
-                        </h3>
+                        <h3 class="text-xs uppercase tracking-meta text-primary mb-4">Islas Ballestas y Reserva Nacional</h3>
                         <div class="flex flex-col gap-3">
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Qué impuestos o entradas se deben pagar y cómo funcionan?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Qué impuestos o entradas se deben pagar y cómo funcionan?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Para realizar el tour a las Islas Ballestas se pagan S/ 16 por persona (tasa de embarque e ingreso SERNANP). Para la Reserva Nacional de Paracas, el ingreso cuesta S/ 11. Si vas a realizar ambas actividades, te recomendamos comprar el <strong>Boleto Combinado por S/ 22</strong> (válido por 2 días), lo que te ahorrará dinero. Los niños de 5 a 16 años pagan S/ 8 en Ballestas, S/ 3 en la Reserva y S/ 11 el boleto combinado; desde los 17 pagan como adultos.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Se puede desembarcar en las Islas Ballestas o nadar con los lobos marinos?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Se puede desembarcar en las Islas Ballestas o nadar con los lobos marinos?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">No. Las Islas Ballestas forman parte de la Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras, una zona estrictamente protegida. El recorrido se realiza en lanchas modernas rodeando las islas sin desembarcar, a una distancia segura para conservar la fauna. Para nadar en el mar y ver fauna de cerca, te recomendamos nuestro tour de Buceo.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Qué debo llevar para los tours de Islas Ballestas y la Reserva?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Qué debo llevar para los tours de Islas Ballestas y la Reserva?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Para las Islas Ballestas, es imprescindible una casaca cortavientos o abrigo, ya que en mar abierto corre viento frío. Para la Reserva Nacional de Paracas (tour terrestre), te recomendamos ropa cómoda, calzado cerrado, lentes de sol, gorra o sombrero con ajuste y bloqueador solar.</p>
@@ -552,35 +714,32 @@
                         </div>
                     </div>
                     <div>
-                        <h3 class="font-display text-heading-sm text-on-surface flex items-center gap-3 mb-5">
-                            <span class="material-symbols-outlined text-primary" aria-hidden="true">hiking</span>
-                            Deportes de Aventura y Actividades
-                        </h3>
+                        <h3 class="text-xs uppercase tracking-meta text-primary mb-4">Deportes de Aventura y Actividades</h3>
                         <div class="flex flex-col gap-3">
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Necesito experiencia previa o saber nadar para el buceo?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Necesito experiencia previa o saber nadar para el buceo?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Para el Buceo (Scuba Diving), ofrecemos el programa "Bautismo PADI" o Discover Scuba Diving, ideal para principiantes absolutos. No requieres experiencia previa, ya que irás acompañado uno a uno por un instructor certificado bajo el agua.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Es seguro volar en Parapente en el desierto de Paracas?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Es seguro volar en Parapente en el desierto de Paracas?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Es 100% seguro. Volarás en parapente tándem junto a un instructor certificado con amplia experiencia y equipamiento homologado. El vuelo depende estrictamente de las corrientes de viento adecuadas. Si las condiciones no son seguras, la actividad se pospone o se cancela con reembolso completo.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Los vehículos de aventura (buggies) son seguros?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Los vehículos de aventura (buggies) son seguros?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Absolutamente. En SolyMar operamos únicamente con vehículos areneros (tubulares) formales que cuentan con revisiones técnicas periódicas, jaulas antivuelco reforzadas, arneses de seguridad de 4 puntos y choferes profesionales autorizados con años de experiencia en las dunas de Ica y Paracas.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Cuál es el nivel de dificultad para el Trekking de Golden Shadows?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Cuál es el nivel de dificultad para el Trekking de Golden Shadows?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">El trekking tiene un nivel de dificultad moderado-bajo. Consiste en una caminata guiada de aproximadamente 2 horas por senderos del desierto y bordes de acantilados en la Reserva Nacional. Recomendado para toda la familia y niños a partir de 8 años. Es indispensable llevar calzado deportivo con buen agarre.</p>
@@ -588,21 +747,18 @@
                         </div>
                     </div>
                     <div>
-                        <h3 class="font-display text-heading-sm text-on-surface flex items-center gap-3 mb-5">
-                            <span class="material-symbols-outlined text-primary" aria-hidden="true">directions_car</span>
-                            Logística y Transporte
-                        </h3>
+                        <h3 class="text-xs uppercase tracking-meta text-primary mb-4">Logística y Transporte</h3>
                         <div class="flex flex-col gap-3">
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Cómo puedo llegar a Paracas desde Lima o Ica?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Cómo puedo llegar a Paracas desde Lima o Ica?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Desde Lima, la opción más popular y cómoda es tomar buses interprovinciales (como Cruz del Sur) hacia la estación de Paracas (aproximadamente 3.5 a 4 horas de viaje). Desde Ica, el trayecto toma alrededor de 1 hora y 20 minutos. Ofrecemos también traslados privados puerta a puerta y vehículos climatizados para mayor comodidad.</p>
                             </details>
                             <details class="group bg-surface-container rounded-card px-5 sm:px-6">
                                 <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none">
-                                    <h4 class="text-base md:text-subheading text-on-surface group-open:text-primary">¿Los tours son compartidos o en servicio privado?</h4>
+                                    <h4 class="font-display text-subheading md:text-heading-sm text-on-surface group-open:text-primary">¿Los tours son compartidos o en servicio privado?</h4>
                                     <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
                                 </summary>
                                 <p class="pb-6 sm:pr-8 text-on-surface-variant leading-relaxed max-w-[68ch]">Ofrecemos ambas alternativas. Las salidas en lancha a Islas Ballestas y los buggies en Huacachina se realizan en servicio compartido en embarcaciones y vehículos amplios. Los paseos terrestres a la Reserva de Paracas, el buceo, el trekking y el transporte personalizado pueden reservarse de forma privada para una experiencia exclusiva a tu propio ritmo.</p>
@@ -610,49 +766,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Blog -->
-        <section class="pt-20 md:pt-28 px-4 sm:px-8" id="blog">
-            <div class="max-w-[1280px] mx-auto">
-                <h2 class="font-display text-display text-on-surface mb-10 text-balance">Consejos para viajar a Paracas</h2>
-                <div class="max-w-[1100px] flex flex-col gap-8 sm:gap-10">
-                    <a href="blog/guia-islas-ballestas" id="blog-post-ballestas-guide" class="reveal group grid grid-cols-[104px_1fr] gap-4 items-start sm:grid-cols-[220px_1fr] sm:gap-8 sm:items-center">
-                        <div class="h-24 sm:h-36 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                            <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/islas-ballestas-1264.webp" srcset="img/w/islas-ballestas-480.webp 480w, img/w/islas-ballestas-680.webp 680w, img/w/islas-ballestas-960.webp 960w, img/w/islas-ballestas-1264.webp 1264w" sizes="(min-width: 640px) 220px, 104px" width="1264" height="848" alt="Lancha frente a las Islas Ballestas" loading="lazy" decoding="async" />
-                        </div>
-                        <div class="flex flex-col gap-2">
-                            <span class="text-xs uppercase tracking-meta text-on-surface-variant">Guías</span>
-                            <h3 class="font-display text-subheading sm:text-heading-sm md:text-heading text-on-surface group-hover:underline decoration-1 underline-offset-4">Qué ver en las Islas Ballestas</h3>
-                            <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-[62ch]">Lobos marinos, pingüinos y aves: qué verás, qué llevar y cómo evitar el mareo en la lancha.</p>
-                        </div>
-                    </a>
-                    <a href="blog/lima-a-paracas" id="blog-post-lima-to-paracas" class="reveal group grid grid-cols-[104px_1fr] gap-4 items-start sm:grid-cols-[220px_1fr] sm:gap-8 sm:items-center">
-                        <div class="h-24 sm:h-36 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                            <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/reserva-nacional-paracas-1264.webp" srcset="img/w/reserva-nacional-paracas-480.webp 480w, img/w/reserva-nacional-paracas-680.webp 680w, img/w/reserva-nacional-paracas-960.webp 960w, img/w/reserva-nacional-paracas-1264.webp 1264w" sizes="(min-width: 640px) 220px, 104px" width="1264" height="848" alt="Cómo llegar de Lima a Paracas" loading="lazy" decoding="async" />
-                        </div>
-                        <div class="flex flex-col gap-2">
-                            <span class="text-xs uppercase tracking-meta text-on-surface-variant">Transporte</span>
-                            <h3 class="font-display text-subheading sm:text-heading-sm md:text-heading text-on-surface group-hover:underline decoration-1 underline-offset-4">Cómo llegar a Paracas desde Lima: 3 formas seguras</h3>
-                            <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-[62ch]">Bus, transporte privado o auto propio: compara ventajas y consejos para viajar seguro.</p>
-                        </div>
-                    </a>
-                    <a href="blog/circuito-reserva-nacional-paracas" id="blog-post-circuito-reserva" class="reveal group grid grid-cols-[104px_1fr] gap-4 items-start sm:grid-cols-[220px_1fr] sm:gap-8 sm:items-center">
-                        <div class="h-24 sm:h-36 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                            <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" src="img/w/scooter-reserva-paracas-980.webp" srcset="img/w/scooter-reserva-paracas-480.webp 480w, img/w/scooter-reserva-paracas-680.webp 680w, img/w/scooter-reserva-paracas-960.webp 960w, img/w/scooter-reserva-paracas-980.webp 980w" sizes="(min-width: 640px) 220px, 104px" width="980" height="653" alt="Recorriendo en scooter la Reserva Nacional de Paracas" loading="lazy" decoding="async" />
-                        </div>
-                        <div class="flex flex-col gap-2">
-                            <span class="text-xs uppercase tracking-meta text-on-surface-variant">Guía y mapa</span>
-                            <h3 class="font-display text-subheading sm:text-heading-sm md:text-heading text-on-surface group-hover:underline decoration-1 underline-offset-4">Circuito de la Reserva Nacional de Paracas: mapa y ruta por tu cuenta</h3>
-                            <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-[62ch]">Mapa interactivo y paradas punto por punto para ir en moto, bicicleta o caminando.</p>
-                        </div>
-                    </a>
-                </div>
-                <a href="blog/" id="view-all-blog-btn" class="group inline-flex items-center gap-2 mt-10 py-2.5 px-5 rounded-full border border-on-surface text-sm text-on-surface transition-colors hover:bg-on-surface hover:text-surface">
-                <span>Ver todo el blog</span>
-                    <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
-                </a>
             </div>
         </section>
 
@@ -669,9 +782,10 @@
     </main>
 
     <footer class="footer"></footer>
-    <script src="js/header.js?v=2026122304" defer></script>
-    <script src="js/footer.js?v=2026122304" defer></script>
-    <script src="js/hero-slider.js?v=2026122304" defer></script>
+    <script src="js/header.js?v=2026122307" defer></script>
+    <script src="js/footer.js?v=2026122307" defer></script>
+    <script src="js/hero-slider.js?v=2026122307" defer></script>
+    <script src="js/home.js?v=2026122307" defer></script>
 </body>
 
 </html>

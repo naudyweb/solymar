@@ -207,6 +207,115 @@
   }
 }
 
+/* Texto sobre una foto (hero y banner de la portada): igual en ambos temas. Redefine los
+   tokens a tinta clara y botón nieve; va siempre con `photo-scrim` detrás del texto. */
+@utility on-photo {
+  --color-primary: #ffffff;
+  --color-action: #ffffff;
+  --color-on-action: #23212c;
+  --color-surface: #23212c;
+  --color-secondary-container: #a6dfff;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #ffffff;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+/* Degradado carbón: se funde en las 7rem de arriba (el bloque deja `pt-28` o más antes del
+   texto) y, en escritorio, también hacia la derecha. Con 0.62 el blanco cumple AA aunque la
+   foto sea blanca pura. */
+@utility photo-scrim {
+  background-image: linear-gradient(to top, rgb(35 33 44 / 0.85), rgb(35 33 44 / 0.62) calc(100% - 7rem), transparent);
+  @media (width >= 64rem) {
+    mask-image: linear-gradient(to right, black 58%, transparent);
+  }
+}
+
+/* Grillas de dos columnas sin huecos: si queda una tarjeta visible sola, ocupa la fila entera.
+   `fill-card` además la convierte en panel nieve con la foto a la izquierda (tarjetas de tour). */
+@utility fill-row {
+  & > :nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+  }
+}
+@utility fill-card {
+  & > :nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    @apply wide-panel;
+  }
+}
+@utility wide-panel {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-container);
+}
+
+/* Catálogo de la portada: 2+1 tarjetas, luego 3, el combo a lo ancho y 4 más. Al filtrar
+   (`data-filtered` lo pone js/home.js) se reparten sin huecos. */
+@utility catalog {
+  grid-template-columns: minmax(0, 1fr);
+  @media (40rem <= width < 64rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    &:not([data-filtered]) > :first-child,
+    & > [data-combo],
+    &[data-filtered]:not([data-filtered="mar"]) > :nth-last-child(1 of :not([hidden])) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (width >= 40rem) {
+    &[data-filtered]:not([data-filtered="desierto"]) > :not([data-combo]) > :first-child {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    & > * {
+      grid-column: span 4;
+    }
+    &:not([data-filtered]) > :first-child {
+      grid-column: span 8;
+    }
+    &:not([data-filtered]) > :nth-child(n + 7) {
+      grid-column: span 3;
+    }
+    &[data-filtered]:not([data-filtered="desierto"]) > * {
+      grid-column: span 6;
+    }
+    & > [data-combo][data-combo] {
+      grid-column: 1 / -1;
+    }
+    &[data-filtered] > [data-combo] {
+      order: 1;
+    }
+  }
+}
+
+/* Cinta de precios: dos copias seguidas, así el salto de -50% no se nota. */
+@utility ticker {
+  & .ticker-track {
+    animation: ticker 60s linear infinite;
+  }
+  &:hover .ticker-track,
+  &:has([data-ticker-pause][aria-pressed="true"]) .ticker-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .ticker-track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Carruseles horizontales en móvil: se deslizan con el dedo, sin barra visible. */
 @utility scrollbar-none {
   scrollbar-width: none;

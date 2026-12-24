@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { minPax, buildMessage, whatsappUrl } = require('../js/booking.js');
+const { minPax, buildMessage, whatsappUrl, prefill } = require('../js/booking.js');
 
 // Lee los datos reales de las páginas generadas: así también se prueba el data-booking.
 function tour(slug, lang = 'es') {
@@ -153,4 +153,36 @@ test('Ruta del Pisco cobra mínimo 3 pasajeros y el buceo usa sus dólares publi
   assert.ok(message('ruta-del-pisco-bodegas-ica', state).includes('S/ 300 (≈ US$ 81)'));
   assert.ok(message('ruta-del-pisco-bodegas-ica', { ...state, pax: 4 }).includes('S/ 400 (≈ US$ 108)'));
   assert.ok(message('buceo', { ...state, option: 1 }).includes('S/ 1700 (≈ US$ 510)'));
+});
+
+test('la portada precarga fecha y pasajeros solo si son válidos', () => {
+  const at = (search) => prefill(search, '2027-01-15');
+  assert.deepEqual(at('?fecha=2027-01-15&pax=4'), { date: '2027-01-15', pax: '4' });
+  assert.deepEqual(at('?fecha=2027-01-14&pax=99'), { date: null, pax: '99' });
+  for (const search of ['', '?fecha=15/01/2027&pax=0', '?fecha=2027-1-20&pax=100', '?fecha=&pax=2.5', '?pax=-3']) {
+    assert.deepEqual(at(search), { date: null, pax: null }, search);
+  }
+});
+
+test('la barra de la portada ofrece los mismos tours que el menú', () => {
+  const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const menu = read('js/header.js').match(/const tourGroups = \[([\s\S]*?)\n    \];/)[1].match(/[a-z]+(-[a-z]+)*/g);
+  for (const page of ['index.html', 'en/index.html']) {
+    const select = read(page).match(/<select id="buscar-experiencia"[\s\S]*?<\/select>/)[0];
+    assert.deepEqual([...select.matchAll(/value="([^"]+)"/g)].map((m) => m[1]), menu, page);
+  }
+});
+
+test('los precios de la portada (tarjetas y cinta) son los de cada tour', () => {
+  for (const [page, lang] of [['index.html', 'es'], ['en/index.html', 'en']]) {
+    const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+    const cards = html.match(/<article [\s\S]*?<\/article>/g).map((card) => {
+      const slug = card.match(/<h3[^>]*><a href="([^"]+)"/)[1];
+      const price = card.match(/S\/ (\d+)/)[1];
+      assert.equal(Number(price), tour(slug, lang).price, `${page}: ${slug}`);
+      return price;
+    });
+    const ticker = html.match(/data-ticker [\s\S]*?<\/ul>/)[0];
+    assert.deepEqual([...ticker.matchAll(/S\/ (\d+)/g)].map((m) => m[1]), cards, page);
+  }
 });

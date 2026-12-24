@@ -39,7 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
             support: "Soporte",
             faq: "Preguntas frecuentes",
             about: "Nosotros",
-            blog: "Blog",
+            blog: "Guía de viaje",
+            license: "Guías autorizados por SERNANP y DIRCETUR",
             rights: "© 2026 SolyMar Paracas. Todos los derechos reservados.",
             waText: "Hola%2C+quiero+más+información+sobre+sus+tours",
             waFloatText: "Hola%2C+vengo+de+la+web+y+quiero+información+sobre+los+tours",
@@ -61,7 +62,8 @@ document.addEventListener("DOMContentLoaded", () => {
             support: "Support",
             faq: "FAQ",
             about: "About us",
-            blog: "Blog",
+            blog: "Travel guide",
+            license: "Guides authorized by SERNANP and DIRCETUR",
             rights: "© 2026 SolyMar Paracas. All rights reserved.",
             waText: "Hello%2C+I+would+like+more+information+about+your+tours",
             waFloatText: "Hello%2C+I'm+visiting+the+website+and+want+information+about+tours",
@@ -98,12 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
             ["transporte-personalizado", t.tours.traslados]
         ].map(([href, label]) => `<li><a class="${link}" href="${baseNavPath}${href}">${label}</a></li>`).join("");
 
-        footerContainer.className = "bg-surface text-on-surface px-4 sm:px-8 pt-6 md:pt-0";
+        footerContainer.className = "bg-surface text-on-surface px-4 sm:px-8 mt-16 md:mt-0";
         footerContainer.innerHTML = `
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-10 pb-12 md:pb-16 md:grid-cols-12">
-                <div class="md:col-span-5 flex flex-col gap-6 max-w-[420px]">
+            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-10 border-t border-on-surface/15 py-12 md:grid-cols-12">
+                <div class="md:col-span-5 flex flex-col gap-5 max-w-[460px]">
                     <a href="${homePath}" class="self-start">
-                        <img alt="SolyMar Paracas" class="h-10 w-auto dark:box-content dark:bg-on-surface dark:rounded-full dark:px-3 dark:py-1" width="310" height="100" loading="lazy" decoding="async" src="${pathPrefix}img/SolyMar-web.webp" />
+                        <img alt="SolyMar Paracas" class="w-[186px] aspect-[310/66] object-cover dark:box-content dark:rounded-full dark:bg-on-surface dark:py-1.5 dark:px-3" width="310" height="100" loading="lazy" decoding="async" src="${pathPrefix}img/SolyMar-web.webp" />
                     </a>
                     <p class="text-sm text-on-surface-variant leading-relaxed">${t.description}</p>
                     <div class="flex flex-col gap-3 text-sm">
@@ -124,14 +126,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
                 <nav class="md:col-span-4" aria-label="${t.experiences}">
-                    <h2 class="font-display text-heading-sm text-on-surface mb-4 md:mb-6">${t.experiences}</h2>
+                    <h2 class="text-xs uppercase tracking-meta text-primary mb-4">${t.experiences}</h2>
                     <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:gap-x-8 sm:gap-y-4">
                         ${tourItems}
                         <li><a class="text-sm text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary" href="${baseNavPath}tours">${t.tours.all}</a></li>
                     </ul>
                 </nav>
                 <nav class="md:col-span-3" aria-label="${t.support}">
-                    <h2 class="font-display text-heading-sm text-on-surface mb-4 md:mb-6">${t.support}</h2>
+                    <h2 class="text-xs uppercase tracking-meta text-primary mb-4">${t.support}</h2>
                     <ul class="grid grid-cols-2 gap-x-6 gap-y-3 md:flex md:flex-col md:gap-4">
                         <li><a class="${link}" href="${homePath}#faq">${t.faq}</a></li>
                         <li><a class="${link}" href="${homePath}#nosotros">${t.about}</a></li>
@@ -140,8 +142,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     </ul>
                 </nav>
             </div>
-            <div class="max-w-[1280px] mx-auto pt-8 pb-24 md:pb-8 text-xs text-on-surface-variant">
+            <div class="max-w-[1280px] mx-auto flex flex-col gap-2 border-t border-on-surface/15 pt-8 pb-24 text-xs text-on-surface-variant sm:flex-row sm:justify-between md:pb-8 md:pr-16 min-[1440px]:pr-0">
                 <span>${t.rights}</span>
+                <span>${t.license}</span>
             </div>
         `;
     }

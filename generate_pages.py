@@ -1286,8 +1286,8 @@ def img_attrs(root_prefix, image, sizes):
     return f'src="{root_prefix}img/w/{name}-{widths[-1]}.webp" srcset="{srcset}" sizes="{sizes}"'
 
 
-# Hero photo card: ~58% of the width on desktop (lg:col-span-7), full width minus 2rem padding below.
-HERO_SIZES = "(min-width: 1024px) 58vw, calc(100vw - 2rem)"
+# Hero photo card: the whole 1280px container (same sizes as the homepage hero).
+HERO_SIZES = "(min-width: 1344px) 1280px, calc(100vw - 2rem)"
 
 
 def hero_slideshow(root_prefix, slides, label):
@@ -1335,7 +1335,7 @@ HERO_GALLERIES = {
 }
 
 # Bump when css/style.css or js/*.js change: the server caches them for a month.
-ASSET_VERSION = "2026122304"
+ASSET_VERSION = "2026122307"
 
 # Shared SVG snippet (WhatsApp mark from Simple Icons)
 WA_ICON = '<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
@@ -1436,41 +1436,46 @@ template = """<!DOCTYPE html>
 
     <main>
         <!-- Hero -->
-        <section class="px-4 sm:px-8 pt-8 md:pt-14">
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-end">
-                <div class="lg:col-span-5 lg:pb-2">
-                    <nav aria-label="Breadcrumb" class="rise-in text-sm text-on-surface-variant mb-6">
-                        <a href="{home_link}" class="hover:text-primary hover:underline">{home_label}</a>
-                        <span class="mx-2" aria-hidden="true">/</span>
-                        <a href="{tours_link}" class="hover:text-primary hover:underline">{tours_index_label}</a>
-                        <span class="mx-2" aria-hidden="true">/</span>
-                        <span aria-current="page">{breadcrumb_title}</span>
-                    </nav>
-                    <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-6 text-balance">{h1}</h1>
-                    <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch] mb-8">{subtitle}</p>
-                    <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="rise-in [--i:3] inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
+        <section class="px-4 sm:px-8 pt-3">
+            <div class="max-w-[1280px] mx-auto">
+                <nav aria-label="Breadcrumb" class="rise-in text-sm text-on-surface-variant px-2 pt-1 pb-4">
+                    <a href="{home_link}" class="hover:text-primary hover:underline">{home_label}</a>
+                    <span class="mx-2" aria-hidden="true">/</span>
+                    <a href="{tours_link}" class="hover:text-primary hover:underline">{tours_index_label}</a>
+                    <span class="mx-2" aria-hidden="true">/</span>
+                    <span aria-current="page">{breadcrumb_title}</span>
+                </nav>
+                <div class="on-photo relative flex flex-col justify-end min-h-[500px] sm:min-h-[560px] lg:min-h-[max(480px,min(70dvh,660px))] overflow-hidden rounded-hero">
+                    {hero_bg_html}
+                    <div class="relative px-6 pt-28 pb-14 sm:px-10 lg:px-12 lg:pb-26">
+                        <div class="photo-scrim absolute inset-0" aria-hidden="true"></div>
+                        <div class="relative max-w-[720px]">
+                            <ul class="rise-in flex flex-wrap gap-2 mb-4 lg:mb-5 text-xs uppercase tracking-meta">
+                                <li class="rounded-full bg-tertiary px-4 py-1 text-on-action">{qf_sched}</li>
+                                <li class="rounded-full bg-action px-4 py-1 text-on-action">{qf_guide}</li>
+                            </ul>
+                            <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-4 lg:mb-5 text-balance">{h1}</h1>
+                            <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch] mb-6 lg:mb-7">{subtitle}</p>
+                            <a data-book-link href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="rise-in [--i:3] flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
+                                {wa_icon}
+                                <span>{sidebar_whatsapp_btn}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reserva: solapa el borde inferior de la foto, como la barra de la portada -->
+                <div class="marigold relative z-10 -mt-6 lg:-mt-16 sm:mx-6 lg:mx-8 rounded-hero px-6 py-7 sm:p-8 lg:px-10">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 mb-6">
+                        <h2 id="reservar-titulo" class="font-display text-heading-lg text-on-surface">{book_card_title}</h2>
+                        <p class="text-sm text-on-surface-variant">{instant_reply_subtext}</p>
+                    </div>
+{booking_form}
+                    <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-4 px-8 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
                         {wa_icon}
                         <span>{sidebar_whatsapp_btn}</span>
                     </a>
                 </div>
-                <div class="relative lg:col-span-7 h-[340px] sm:h-[520px] lg:h-[min(80dvh,760px)] overflow-hidden rounded-card lg:rounded-hero bg-surface-container">
-                    {hero_bg_html}
-                </div>
-            </div>
-        </section>
-
-        <!-- Reserva -->
-        <section class="px-4 sm:px-8 pt-8 md:pt-10">
-            <div class="marigold max-w-[1280px] mx-auto rounded-card md:rounded-hero px-5 py-8 sm:px-10 sm:py-10 lg:px-12">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 mb-6">
-                    <h2 id="reservar-titulo" class="font-display text-heading-lg text-on-surface">{book_card_title}</h2>
-                    <p class="text-sm text-on-surface-variant">{instant_reply_subtext}</p>
-                </div>
-{booking_form}
-                <a id="reservar-sin-js" href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="flex w-full sm:w-fit items-center justify-center gap-2.5 bg-action text-on-action py-4 px-8 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
-                    {wa_icon}
-                    <span>{sidebar_whatsapp_btn}</span>
-                </a>
             </div>
         </section>
 
@@ -1516,8 +1521,8 @@ template = """<!DOCTYPE html>
         </section>
 
         <!-- Detalles -->
-        <section class="py-12 md:py-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 md:gap-16 xl:gap-24">
+        <section class="pt-20 md:pt-24 px-4 sm:px-8">
+            <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 md:gap-16">
 
                 <div class="flex flex-col gap-12 md:gap-20 min-w-0">
 
@@ -1539,7 +1544,7 @@ template = """<!DOCTYPE html>
                     <!-- Lo más destacado -->
                     <div>
                         <h2 class="font-display text-heading-lg text-on-surface mb-8">{why_title}</h2>
-                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+                        <ul class="fill-row grid grid-cols-1 gap-4 sm:grid-cols-2">
 {why_items_html}
                         </ul>
                     </div>
@@ -1566,7 +1571,7 @@ template = """<!DOCTYPE html>
                     <!-- Qué llevar -->
                     <div>
                         <h2 class="font-display text-heading-lg text-on-surface mb-8">{what_to_bring_title}</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+                        <div class="fill-row grid grid-cols-1 gap-4 sm:grid-cols-2">
 {what_to_bring_html}
                         </div>
                     </div>
@@ -1583,9 +1588,6 @@ template = """<!DOCTYPE html>
                             </figcaption>
                         </figure>
                     </div>
-
-                    <!-- Preguntas frecuentes -->
-{faq_section_html}
 
                 </div>
 
@@ -1644,33 +1646,34 @@ template = """<!DOCTYPE html>
             </div>
         </section>
 
+{faq_section_html}
         <!-- Tours relacionados -->
-        <section class="px-4 sm:px-8 pb-12 md:pb-24">
+        <section class="pt-20 md:pt-24 px-4 sm:px-8">
             <div class="max-w-[1280px] mx-auto">
-                <h2 class="font-display text-heading-lg text-on-surface mb-8">{related_title}</h2>
-                <div class="grid gap-6 sm:grid-cols-3 sm:gap-8">
+                <h2 class="font-display text-display text-on-surface mb-8 md:mb-10 text-balance">{related_title}</h2>
+                <div class="sm:max-lg:fill-card grid grid-cols-1 gap-x-6 gap-y-10 lg:gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
 {related_html}                </div>
             </div>
         </section>
 
         <!-- Por qué elegirnos -->
-        <section class="px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto reveal bg-secondary-container rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-                <h2 class="lg:col-span-4 font-display text-heading-lg text-on-surface text-balance">{why_choose_us_label}</h2>
-                <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-                    <li class="flex gap-4">
+        <section class="pt-20 md:pt-24 px-4 sm:px-8">
+            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+                <h2 class="lg:col-span-5 font-display text-display text-on-surface text-balance">{why_choose_us_label}</h2>
+                <ul class="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">shield</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_1_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_1_desc}</p></div>
                     </li>
-                    <li class="flex gap-4">
+                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">record_voice_over</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_2_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_2_desc}</p></div>
                     </li>
-                    <li class="flex gap-4">
+                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">workspace_premium</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_3_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_3_desc}</p></div>
                     </li>
-                    <li class="flex gap-4">
+                    <li class="flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
                         <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">verified_user</span>
                         <div><h3 class="font-display text-subheading text-on-surface mb-1">{val_prop_4_title}</h3><p class="text-on-surface-variant leading-relaxed">{val_prop_4_desc}</p></div>
                     </li>
@@ -1679,7 +1682,7 @@ template = """<!DOCTYPE html>
         </section>
 
         <!-- Reserva final -->
-        <section class="py-14 md:py-28 px-4 sm:px-8">
+        <section class="py-20 md:py-24 px-4 sm:px-8">
             <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
                     <p class="text-xs uppercase tracking-meta mb-4">{cta_kicker}</p>
@@ -1887,48 +1890,59 @@ RELATED = {
     "transporte-personalizado": ["paracas-huacachina-full-day", "ruta-del-pisco-bodegas-ica", "tambo-colorado"],
 }
 
-cat_labels = {
-    "es": {
-        "mar": "Aventura Marina",
-        "desierto": "Desierto",
-        "aire": "Actividad Aérea",
-        "cultura": "Cultura e Historia",
-        "traslados": "Traslados Privados"
-    },
-    "en": {
-        "mar": "Marine Adventure",
-        "desierto": "Desert",
-        "aire": "Aerial Activity",
-        "cultura": "Culture & History",
-        "traslados": "Private Transfers"
-    }
+# Category names of the cards and filter pills (js/home.js): the keys are the tours' "category".
+filter_labels = {
+    "es": {"": "Todos", "mar": "Mar", "desierto": "Desierto", "aire": "Aire", "cultura": "Cultura", "traslados": "Traslados"},
+    "en": {"": "All", "mar": "Sea", "desierto": "Desert", "aire": "Air", "cultura": "Culture", "traslados": "Transfers"},
 }
 
+cat_order = {"mar": 0, "desierto": 1, "aire": 2, "cultura": 3, "traslados": 4}
+# Order of the tours index; it also gives each card its "Experiencia NN".
+sorted_tours = sorted(tours_formatted, key=lambda key: cat_order.get(tours_formatted[key]["category"], 99))
 
-def tour_card(tour_key, lang, root_prefix, heading, sizes, with_desc=False):
-    """Card linking to a tour, used by the tours index and the related-tours block."""
+# Los más reservados según el dueño; llevan la etiqueta marigold en tours.html.
+MOST_BOOKED = {"islas-ballestas", "reserva-nacional-paracas"}
+
+
+def tour_whatsapp_text(h1, lang):
+    if lang == "en":
+        return urllib.parse.quote(f"Hi! I'd like to book the {h1}. Date: ___ · People: ___")
+    return urllib.parse.quote(f"Hola! Quiero reservar el tour {h1}. Fecha: ___ · Personas: ___")
+
+
+def tour_card(tour_key, lang, root_prefix, heading, with_desc=False, layout=""):
+    """Tour card of the tours index and the related-tours block. The title link covers the whole card, so
+    the WhatsApp link can sit beside it. layout: "wide" (two columns) or "panel" (full row) on desktop, unfiltered."""
     tour_info = tours_formatted[tour_key]
-    tour_content = tour_info[lang]
+    h1 = tour_info[lang]["h1"]
     cat = tour_info["category"]
-    cat_label = cat_labels[lang].get(cat, cat.capitalize())
     if tour_info.get("quote_only"):
         price_badge = "Cotizar" if lang == "es" else "Get a Quote"
     else:
-        p_usd = PRICE_USD_MAP.get(tour_key, "")
-        usd_note = f" ({p_usd})" if p_usd else ""
-        price_badge = f"{tours_index_texts[lang]['from_label']} {tour_info['price']}{usd_note}"
+        price_badge = f"{tours_index_texts[lang]['from_label']} {tour_info['price']} ({PRICE_USD_MAP[tour_key]})"
+    number = f"{'Experience' if lang == 'en' else 'Experiencia'} {sorted_tours.index(tour_key) + 1:02d}"
     desc_html = f"""
-                        <p class="text-sm sm:text-[0.9375rem] text-on-surface-variant leading-relaxed line-clamp-2 sm:line-clamp-3">{tour_content['desc']}</p>""" if with_desc else ""
-    return f"""                <a href="{tour_info['filename'].removesuffix('.html')}" class="reveal group grid grid-cols-[112px_1fr] gap-4 sm:flex sm:flex-col">
-                    <div class="h-28 sm:h-60 md:h-64 overflow-hidden rounded-chip sm:rounded-card bg-surface-container">
-                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" {img_attrs(root_prefix, tour_info['image'], sizes)} width="1264" height="848" alt="{tour_content['h1']}" loading="lazy" decoding="async" />
+                        <p class="text-[0.9375rem] text-on-surface-variant leading-relaxed line-clamp-3 max-w-[60ch]">{tour_info[lang]['desc']}</p>""" if with_desc else ""
+    top_badge = f"""
+                            <p class="marigold rounded-full px-3.5 py-1.5 text-xs uppercase tracking-meta">{'Most booked' if lang == 'en' else 'Más reservado'}</p>""" if with_desc and tour_key in MOST_BOOKED else ""
+    card_class = {"wide": " lg:not-in-data-filtered:col-span-2", "panel": " lg:not-in-data-filtered:wide-panel"}.get(layout, "")
+    photo_class = " lg:not-in-data-filtered:h-[440px]" if layout == "wide" else ""
+    # sizes="auto": al filtrar, una tarjeta puede pasar a ocupar la fila entera y necesita una foto más grande.
+    sizes = f"auto, (min-width: 1024px) {'66vw' if layout else '33vw'}, (min-width: 640px) 50vw, calc(100vw - 2rem)"
+    book = common[lang]["sidebar_whatsapp_btn"]
+    return f"""                <article data-category="{cat}" class="reveal group relative flex flex-col gap-4{card_class}">
+                    <div class="relative aspect-4/3 sm:aspect-auto sm:h-64 lg:h-72{photo_class} overflow-hidden rounded-card bg-surface-container">
+                        <img class="w-full h-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" {img_attrs(root_prefix, tour_info['image'], sizes)} width="1264" height="848" alt="{h1}" loading="lazy" decoding="async" />
+                        <div class="absolute inset-x-4 top-4 flex flex-wrap items-center gap-2">{top_badge}
+                            <p class="rounded-full bg-surface-container-low px-3.5 py-1 text-sm text-on-surface tabular-nums">{price_badge}</p>
+                        </div>
                     </div>
-                    <div class="flex flex-col gap-1 sm:gap-2 flex-1 min-w-0">
-                        <span class="text-xs uppercase tracking-meta text-on-surface-variant">{cat_label}</span>
-                        <{heading} class="font-display text-subheading sm:text-heading-sm text-on-surface group-hover:underline decoration-1 underline-offset-4">{tour_content['h1']}</{heading}>{desc_html}
-                        <p class="text-sm sm:text-base font-medium text-on-surface tabular-nums mt-auto pt-1">{price_badge}</p>
+                    <div class="flex flex-1 flex-col items-start gap-2">
+                        <p class="text-xs uppercase tracking-meta text-primary">{number} · {filter_labels[lang][cat]}</p>
+                        <{heading} class="font-display text-heading-sm{' lg:text-heading' if layout else ''} text-on-surface"><a href="{tour_info['filename'].removesuffix('.html')}" class="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-4">{h1}</a></{heading}>{desc_html}
+                        <a href="https://api.whatsapp.com/send?phone=+51961542547&text={tour_whatsapp_text(h1, lang)}" target="_blank" rel="noopener" aria-label="{book}: {h1}" class="relative z-10 mt-auto inline-flex min-h-11 items-center gap-1.5 text-sm text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary">{book}<span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                </a>
+                </article>
 """
 
 
@@ -1959,7 +1973,8 @@ tours_index_texts = {
     }
 }
 
-FIELD_CLASS = "block w-full min-w-0 min-h-12 rounded-chip border border-on-surface/50 bg-surface-container-low px-4 text-base text-on-surface"
+FIELD_CLASS = "block w-full min-w-0 min-h-11 border-b border-on-surface/70 bg-transparent text-base text-on-surface"
+FIELD_LABEL_CLASS = "block text-xs uppercase tracking-meta text-on-surface"
 STEP_CLASS = "size-12 shrink-0 rounded-full border border-on-surface text-xl leading-none text-on-surface transition-colors hover:bg-on-surface hover:text-surface aria-disabled:opacity-40"
 
 
@@ -1968,7 +1983,7 @@ def stepper(name, label, value, comm, note=""):
     note_html = f'\n                        <p id="book-{name}-note" class="text-sm text-on-surface-variant sm:max-w-[24ch]">{note}</p>' if note else ""
     return f"""<div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
                         <div>
-                            <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{label}</label>
+                            <label for="book-{name}" class="{FIELD_LABEL_CLASS} mb-1.5">{label}</label>
                             <div class="flex items-center gap-2">
                                 <button type="button" data-step="{name}" value="-1" aria-label="{label}: {comm['form_less']}" class="{STEP_CLASS}">−</button>
                                 <input id="book-{name}" name="{name}" type="number" inputmode="numeric" required value="{value}"{note_id} class="{FIELD_CLASS} sm:w-20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none text-center tabular-nums" />
@@ -2014,8 +2029,8 @@ def booking_form(tour_key, lang):
 
     def field(name, control):
         # En dos columnas, un último campo impar ocupa la fila entera.
-        return f"""<div class="sm:max-lg:last:odd:col-span-2">
-                        <label for="book-{name}" class="mb-1.5 block text-sm text-on-surface">{comm[f'form_{name}']}</label>
+        return f"""<div class="sm:max-lg:last:odd:col-span-2 lg:not-first:border-l lg:not-first:border-on-surface/25 lg:not-first:pl-5">
+                        <label for="book-{name}" class="{FIELD_LABEL_CLASS}">{comm[f'form_{name}']}</label>
                         {control}
                     </div>"""
 
@@ -2026,7 +2041,7 @@ def booking_form(tour_key, lang):
     ]
     if options:
         items = "".join(f'<option value="{i}">{html.escape(o["label"])}</option>' for i, o in enumerate(options))
-        fields.append(field("option", f'<select id="book-option" name="option" class="{FIELD_CLASS}">{items}</select>'))
+        fields.append(field("option", f'<div class="relative"><select id="book-option" name="option" class="{FIELD_CLASS} appearance-none truncate pr-6">{items}</select><span class="material-symbols-outlined pointer-events-none absolute right-0 top-2.5" aria-hidden="true">expand_more</span></div>'))
     people = [
         stepper("pax", comm["form_pax"], 1, comm),
         checkbox("hasKids", comm["form_has_kids"]),
@@ -2036,7 +2051,7 @@ def booking_form(tour_key, lang):
         people.append(checkbox("back", comm["form_return"].format(price=return_price)))
     row = "\n                    ".join
     return f"""                <form id="reservar" hidden aria-labelledby="reservar-titulo" data-booking="{data_attr}" class="flex scroll-mt-32 flex-col gap-4 sm:gap-6">
-                    <div class="grid gap-4 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+                    <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:gap-x-5 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
                     {row(fields)}
                     </div>
                     <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:gap-x-8">
@@ -2065,7 +2080,7 @@ for tour_key, tour_info in tours_formatted.items():
         # Build Why Items HTML
         why_items_html = ""
         for item in content["why_items"]:
-            why_items_html += f"""                            <li class="flex gap-4">
+            why_items_html += f"""                            <li class="reveal flex gap-4 rounded-card bg-surface-container p-5 sm:flex-col sm:p-6">
                                 <span class="material-symbols-outlined text-3xl text-primary shrink-0" aria-hidden="true">{item['icon']}</span>
                                 <div>
                                     <h3 class="font-display text-subheading text-on-surface mb-1">{item['title']}</h3>
@@ -2096,7 +2111,7 @@ for tour_key, tour_info in tours_formatted.items():
         bring_items = WHAT_TO_BRING.get(cat, WHAT_TO_BRING["desierto"])[lang]
         what_to_bring_html = ""
         for b_icon, b_title, b_desc in bring_items:
-            what_to_bring_html += f"""                            <div class="flex items-start gap-4">
+            what_to_bring_html += f"""                            <div class="flex items-start gap-4 rounded-card bg-surface-container p-5 sm:p-6">
                                 <span class="material-symbols-outlined text-2xl text-primary shrink-0" aria-hidden="true">{b_icon}</span>
                                 <div>
                                     <h3 class="font-medium text-on-surface mb-0.5">{b_title}</h3>
@@ -2109,9 +2124,11 @@ for tour_key, tour_info in tours_formatted.items():
         faq_section_html = ""
         faq_schema = ""
         if "faqs" in content:
-            faq_section_html = f"""                    <div>
-                        <h2 class="font-display text-heading-lg text-on-surface mb-6">{content['faq_title']}</h2>
-                        <div class="flex flex-col gap-3">"""
+            faq_section_html = f"""        <!-- Preguntas frecuentes -->
+        <section class="pt-20 md:pt-24 px-4 sm:px-8">
+            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
+                <h2 class="lg:col-span-4 lg:sticky lg:top-28 lg:self-start font-display text-display text-on-surface text-balance">{content['faq_title']}</h2>
+                <div class="lg:col-span-8 flex flex-col gap-3">"""
             
             faq_schema_items = []
             for faq in content["faqs"]:
@@ -2135,8 +2152,10 @@ for tour_key, tour_info in tours_formatted.items():
       }}""")
             
             faq_section_html += """
-                        </div>
-                    </div>"""
+                </div>
+            </div>
+        </section>
+"""
             
             if faq_schema_items:
                 faq_schema = """,
@@ -2149,11 +2168,7 @@ for tour_key, tour_info in tours_formatted.items():
       }"""
         
         # WhatsApp prefilled text
-        if lang == "en":
-            wa_text = f"Hi! I'd like to book the {content['h1']}. Date: ___ · People: ___"
-        else:
-            wa_text = f"Hola! Quiero reservar el tour {content['h1']}. Fecha: ___ · Personas: ___"
-        whatsapp_text_encoded = urllib.parse.quote(wa_text)
+        whatsapp_text_encoded = tour_whatsapp_text(content["h1"], lang)
         
         # Mail prefilled
         mail_subj = f"Booking Inquiry: {content['h1']}"
@@ -2256,7 +2271,7 @@ for tour_key, tour_info in tours_formatted.items():
             qf_price_badge=qf_price_badge,
             related_title=comm["related_title"],
             related_html="".join(
-                tour_card(key, lang, root_prefix, "h3", "(min-width: 640px) 33vw, 112px")
+                tour_card(key, lang, root_prefix, "h3")
                 for key in RELATED[tour_key]
             ),
             details_label=comm["details_label"],
@@ -2420,37 +2435,50 @@ index_template = """<!DOCTYPE html>
 
     <main>
         <!-- Hero -->
-        <section class="px-4 sm:px-8 pt-8 md:pt-14">
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-end">
-                <div class="lg:col-span-5 lg:pb-2">
-                    <nav aria-label="Breadcrumb" class="rise-in text-sm text-on-surface-variant mb-6">
-                        <a href="{home_link}" class="hover:text-primary hover:underline">{home_label}</a>
-                        <span class="mx-2" aria-hidden="true">/</span>
-                        <span aria-current="page">{tours_index_label}</span>
-                    </nav>
-                    <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-6 text-balance">{h1}</h1>
-                    <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch]">{subtitle}</p>
-                </div>
-                <div class="relative lg:col-span-7 h-[340px] sm:h-[520px] lg:h-[min(80dvh,760px)] overflow-hidden rounded-card lg:rounded-hero bg-surface-container">
+        <section class="px-4 sm:px-8 pt-3">
+            <div class="max-w-[1280px] mx-auto">
+                <nav aria-label="Breadcrumb" class="rise-in text-sm text-on-surface-variant px-2 pt-1 pb-4">
+                    <a href="{home_link}" class="hover:text-primary hover:underline">{home_label}</a>
+                    <span class="mx-2" aria-hidden="true">/</span>
+                    <span aria-current="page">{tours_index_label}</span>
+                </nav>
+                <div class="on-photo relative flex flex-col justify-end min-h-[560px] sm:min-h-[600px] lg:min-h-[max(480px,min(76dvh,720px))] overflow-hidden rounded-hero">
                     {hero_bg_html}
+                    <div class="relative px-6 pt-28 pb-10 sm:px-10 lg:px-12 lg:pb-12">
+                        <div class="photo-scrim absolute inset-0" aria-hidden="true"></div>
+                        <div class="relative max-w-[720px]">
+                            <ul class="rise-in flex flex-wrap gap-2 mb-4 lg:mb-5 text-xs uppercase tracking-meta">
+                                <li class="rounded-full bg-tertiary px-4 py-1 text-on-action">{hero_badge_1}</li>
+                                <li class="rounded-full bg-action px-4 py-1 text-on-action">{hero_badge_2}</li>
+                            </ul>
+                            <h1 class="rise-in [--i:1] font-display text-display-lg text-primary mb-4 lg:mb-5 text-balance">{h1}</h1>
+                            <p class="rise-in [--i:2] text-subheading font-light text-on-surface-variant max-w-[46ch]">{subtitle}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Tours -->
-        <section class="py-10 md:py-24 px-4 sm:px-8">
-            <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 sm:gap-y-14">
+        <section class="pt-10 md:pt-14 px-4 sm:px-8">
+            <div class="max-w-[1280px] mx-auto">
+                <div role="group" aria-label="{filter_group_label}" class="noscript:hidden flex flex-wrap gap-2 mb-8 md:mb-10">
+{filter_html}
+                    <p role="status" data-filter-status data-one="tour" data-many="tours" class="sr-only"></p>
+                </div>
+                <div data-filter-grid class="sm:max-lg:fill-card lg:data-filtered:fill-card grid grid-cols-1 gap-x-6 gap-y-10 lg:gap-x-8 sm:grid-cols-2 lg:not-data-filtered:grid-cols-3">
 {grid_html}
+                </div>
             </div>
         </section>
 
         <!-- Ayuda -->
-        <section class="pb-14 md:pb-28 px-4 sm:px-8">
+        <section class="py-20 md:py-24 px-4 sm:px-8">
             <div class="max-w-[1280px] mx-auto reveal marigold rounded-card lg:rounded-hero px-5 py-10 sm:px-12 md:py-20">
                 <div class="max-w-[680px]">
                     <h2 class="font-display text-display mb-5 md:mb-6 text-balance">{cta_title}</h2>
                     <p class="text-subheading font-light mb-10 max-w-[52ch]">{cta_desc}</p>
-                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card whitespace-nowrap transition-colors hover:bg-action/85 active:scale-[0.98]">
+                    <a href="https://api.whatsapp.com/send?phone=+51961542547&text={whatsapp_text}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-action text-on-action py-3.5 px-7 rounded-card transition-colors hover:bg-action/85 active:scale-[0.98]">
                         {wa_icon}
                         <span>{cta_button_label}</span>
                     </a>
@@ -2464,6 +2492,7 @@ index_template = """<!DOCTYPE html>
     <script src="{root_prefix}js/header.js?v={asset_version}" defer></script>
     <script src="{root_prefix}js/footer.js?v={asset_version}" defer></script>
     <script src="{root_prefix}js/hero-slider.js?v={asset_version}" defer></script>
+    <script src="{root_prefix}js/home.js?v={asset_version}" defer></script>
 </body>
 
 </html>
@@ -2476,19 +2505,20 @@ for lang in ["es", "en"]:
     texts = tours_index_texts[lang]
     
     
-    cat_order = {"mar": 0, "desierto": 1, "aire": 2, "cultura": 3, "traslados": 4}
-    sorted_tours = sorted(tours_formatted.items(), key=lambda x: cat_order.get(x[1]["category"], 99))
+    # Tres columnas sin huecos: la primera tarjeta ocupa dos y la última la fila entera, según cuántas haya.
+    total = len(sorted_tours)
+    layouts = {0: "wide" if total % 3 != 1 else "", total - 1: "panel" if total % 3 != 2 else ""}
     
     grid_html = ""
     item_list_elements = []
     position = 1
     
-    for tour_key, tour_info in sorted_tours:
+    for tour_key in sorted_tours:
+        tour_info = tours_formatted[tour_key]
         tour_content = tour_info[lang]
         card_html = tour_card(
             tour_key, lang, root_prefix, "h2",
-            "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, (min-width: 640px) 100vw, 112px",
-            with_desc=True,
+            with_desc=True, layout=layouts.get(position - 1, ""),
         )
         grid_html += card_html
         
@@ -2502,6 +2532,11 @@ for lang in ["es", "en"]:
           }}""")
         position += 1
     
+    filter_html = "\n".join(
+        f'                    <button type="button" data-filter="{cat}" aria-pressed="{"false" if cat else "true"}" class="min-h-11 cursor-pointer rounded-full border border-on-surface px-5 text-sm text-on-surface transition-colors hover:bg-on-surface/10 aria-pressed:bg-on-surface aria-pressed:text-surface">{label if cat else f"{label} ({total})"}</button>'
+        for cat, label in filter_labels[lang].items()
+    )
+
     canonical_es = "https://solymarparacas.com/tours"
     canonical_en = "https://solymarparacas.com/en/tours"
     canonical = canonical_en if lang == "en" else canonical_es
@@ -2525,6 +2560,10 @@ for lang in ["es", "en"]:
         home_link=comm["home_link"],
         num_items=len(tours_formatted),
         item_list_elements=",\n".join(item_list_elements),
+        hero_badge_1=f"{total} tours · {texts['from_label']} S/ {min(int(t['price_val']) for t in tours_formatted.values() if not t.get('quote_only'))}",
+        hero_badge_2="Mar, desierto, aire y cultura" if lang == "es" else "Sea, desert, air and culture",
+        filter_group_label="Filtrar experiencias por categoría" if lang == "es" else "Filter experiences by category",
+        filter_html=filter_html,
         grid_html=grid_html,
         cta_title=texts["cta_title"],
         cta_desc=texts["cta_desc"],
