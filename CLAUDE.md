@@ -30,7 +30,7 @@ python3 generate_pages.py
 
 **Regenerate responsive images / icon font subset (after adding photos or icons):**
 ```bash
-python3 optimize_images.py      # img/<photo> -> img/w/<photo>-<width>.webp
+python3 optimize_images.py      # img/<photo> -> img/w/<photo>-<width>.webp + img/og/<photo>.jpg (link preview, og:image)
 python3 generate_pages.py && python3 update_icon_font.py
 ```
 

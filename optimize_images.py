@@ -1,18 +1,22 @@
 """Generate responsive WebP variants for the site's photos.
 
 For every source image listed in SOURCES, writes img/w/<name>-<width>.webp at
-each width in WIDTHS (never upscaling; the original width is always included).
+each width in WIDTHS (never upscaling; the original width is always included),
+plus img/og/<name>.jpg, the preview shown when a link is shared (og:image).
 Pages reference them through `srcset` (see generate_pages.py `img_attrs` and the
 hand-written pages). Re-run after adding or replacing a photo:
 
     python3 optimize_images.py
 """
 import os
-from PIL import Image
+from PIL import Image, ImageOps
 
 WIDTHS = (480, 680, 960, 1264, 1600)
 QUALITY = 68
 OUT_DIR = "img/w"
+OG_DIR = "img/og"
+OG_SIZE = (1200, 630)
+OG_MAX_BYTES = 300_000  # WhatsApp drops the preview when the image is too heavy
 SOURCES = [
     "img/atv-gokart.jpg", "img/ballestas-y-reserva-full-day.jpg",
     "img/bicicleta-reserva-paracas.jpg", "img/buceo.jpg", "img/caminata-paracas.jpg",
@@ -36,14 +40,27 @@ def variant_widths(original_width):
     return widths
 
 
+def save_og(im, out):
+    og = ImageOps.fit(im, OG_SIZE, Image.LANCZOS)
+    for quality in (82, 72, 62, 52):
+        og.save(out, "JPEG", quality=quality, optimize=True, progressive=True)
+        if os.path.getsize(out) <= OG_MAX_BYTES:
+            break
+    print(f"{out}  {os.path.getsize(out) // 1024} KB")
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(OG_DIR, exist_ok=True)
     script_mtime = os.path.getmtime(__file__)
     for src in SOURCES:
         name = os.path.splitext(os.path.basename(src))[0]
         src_mtime = max(os.path.getmtime(src), script_mtime)
         with Image.open(src) as im:
             im = im.convert("RGB")
+            og = os.path.join(OG_DIR, f"{name}.jpg")
+            if not os.path.exists(og) or os.path.getmtime(og) < src_mtime:
+                save_og(im, og)
             for w in variant_widths(im.width):
                 out = os.path.join(OUT_DIR, f"{name}-{w}.webp")
                 if os.path.exists(out) and os.path.getmtime(out) >= src_mtime:

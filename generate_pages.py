@@ -1837,7 +1837,7 @@ template = """<!DOCTYPE html>
     <meta property="og:url" content="{canonical}">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{desc}">
-    <meta property="og:image" content="https://solymarparacas.com/{image}">
+    <meta property="og:image" content="https://solymarparacas.com/{og_image}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="{locale}">
@@ -1847,7 +1847,7 @@ template = """<!DOCTYPE html>
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{desc}">
-    <meta name="twitter:image" content="https://solymarparacas.com/{image}">
+    <meta name="twitter:image" content="https://solymarparacas.com/{og_image}">
     <!-- ===== FIN SEO ===== -->
     <link rel="stylesheet" href="{root_prefix}css/style.css?v={asset_version}" />
     {hero_preload}
@@ -2752,6 +2752,7 @@ for tour_key, tour_info in tours_formatted.items():
             json_desc=json.dumps(content["desc"]),
             breadcrumb_title=content["h1"],
             image=tour_info["image"],
+            og_image=f"img/og/{os.path.splitext(os.path.basename(tour_info['image']))[0]}.jpg",
             subtitle=content["subtitle"],
             home_label=comm["home_label"],
             home_url=comm["home_url"],
