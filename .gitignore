@@ -15,3 +15,6 @@ reservas/data/*
 
 # Build de la herramienta de auditoría SEO
 tools/seo-check/target/
+
+# Propuestas y presupuestos para clientes (solo en esta máquina)
+presupuestos/
