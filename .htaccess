@@ -41,6 +41,10 @@ RewriteRule ^en/snorkel(\.html)?$ /en/buceo [R=301,L,NC]
 RewriteRule ^adrenarena(\.html)?$ /desierto-california-sandboard [R=301,L,NC]
 RewriteRule ^en/adrenarena(\.html)?$ /en/desierto-california-sandboard [R=301,L,NC]
 
+# Acceso corto del equipo al panel de Izipay (302: el destino puede cambiar; NE: conserva el "#")
+RewriteCond %{HTTP_HOST} ^solymarparacas\.com$ [NC]
+RewriteRule ^izi/?$ https://secure.micuentaweb.pe/vads-merchant/loginAction.do#eyJ0b2tlbiI6IkJPQ19UUkFOU0FDVElPTiIsImV4dHJhQ29uZmlnIjp7Im1vZGVQYWllbWVudCI6IlBST0RVQ1RJT04ifX0= [R=302,NE,L,NC]
+
 # 4. EVITAR LISTADO DE DIRECTORIOS
 Options -Indexes
 
