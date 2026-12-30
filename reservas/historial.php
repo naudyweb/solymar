@@ -7,17 +7,31 @@ require_once __DIR__ . '/layout.php';
 
 $pdo = reservas_db();
 
-$q = trim((string) ($_GET['q'] ?? ''));
-$tourFilter = trim((string) ($_GET['tour'] ?? ''));
-$from = trim((string) ($_GET['from'] ?? ''));
-$to = trim((string) ($_GET['to'] ?? ''));
+$param = fn(string $key): string => is_string($_GET[$key] ?? null) ? trim($_GET[$key]) : '';
+$q = $param('q');
+$tourFilter = $param('tour');
+$from = $param('from');
+$to = $param('to');
+if ($from !== '' && $to !== '' && $from > $to) {
+    [$from, $to] = [$to, $from];
+}
+
+// value => [etiqueta, ORDER BY]. "Proximas" pone primero lo que viene y despues lo ya pasado.
+$orders = [
+    'proximas' => ['Próximas reservas', 'tour_date < :hoy, CASE WHEN tour_date >= :hoy THEN tour_date END, tour_date DESC, created_at DESC'],
+    'creadas' => ['Reservadas recientemente', 'created_at DESC'],
+    'creadas_asc' => ['Reservadas hace más tiempo', 'created_at'],
+    'fecha_desc' => ['Fecha del tour: última primero', 'tour_date DESC, created_at DESC'],
+    'fecha_asc' => ['Fecha del tour: primera primero', 'tour_date, created_at'],
+    'cliente' => ['Cliente, de la A a la Z', 'tour_date DESC'],
+];
+$order = isset($orders[$param('orden')]) ? $param('orden') : 'proximas';
 
 $where = [];
 $params = [];
 
-if ($q !== '') {
-    $where[] = '(client_name LIKE :q OR code LIKE :q OR client_phone LIKE :q)';
-    $params['q'] = '%' . $q . '%';
+if ($order === 'proximas') {
+    $params['hoy'] = (new DateTime('now', new DateTimeZone('America/Lima')))->format('Y-m-d');
 }
 if ($tourFilter !== '') {
     $where[] = 'tour_slug = :tour';
@@ -32,15 +46,26 @@ if ($to !== '') {
     $params['to'] = $to;
 }
 
-$sql = 'SELECT * FROM reservations';
-if ($where) {
-    $sql .= ' WHERE ' . implode(' AND ', $where);
-}
-$sql .= ' ORDER BY tour_date DESC, created_at DESC LIMIT 300';
-
-$stmt = $pdo->prepare($sql);
+$stmt = $pdo->prepare('SELECT * FROM reservations' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY ' . $orders[$order][1]);
 $stmt->execute($params);
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// shortcut: busca y ordena nombres en PHP porque SQLite no ignora tildes; con decenas de miles de reservas, guardar el nombre ya sin tildes.
+if ($q !== '') {
+    $rows = array_values(array_filter($rows, fn($r) => reservas_matches($r, $q)));
+}
+if ($order === 'cliente') {
+    usort($rows, fn($x, $y) => reservas_plain($x['client_name']) <=> reservas_plain($y['client_name']));
+}
+$total = count($rows);
+$rows = array_slice($rows, 0, 300);
+
+// Tours que ya no se venden pero tienen reservas guardadas.
+$retired = array_filter(
+    $pdo->query('SELECT tour_slug, MAX(tour_title_es) FROM reservations GROUP BY tour_slug')->fetchAll(PDO::FETCH_KEY_PAIR),
+    fn($slug) => $slug !== RESERVAS_TRASLADO_VIP_SLUG && !reservas_tour_by_slug($slug),
+    ARRAY_FILTER_USE_KEY
+);
 
 reservas_page_start('Historial de reservas');
 reservas_render_flash();
@@ -67,6 +92,11 @@ reservas_render_flash();
                         <?= htmlspecialchars($tour['title_es'], ENT_QUOTES) ?>
                     </option>
                 <?php endforeach; ?>
+                <?php foreach ($retired as $slug => $title): ?>
+                    <option value="<?= htmlspecialchars($slug, ENT_QUOTES) ?>" <?= $tourFilter === $slug ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($title, ENT_QUOTES) ?> (ya no se vende)
+                    </option>
+                <?php endforeach; ?>
             </select>
         </div>
         <div>
@@ -79,7 +109,15 @@ reservas_render_flash();
             <input id="f-to" type="date" name="to" value="<?= htmlspecialchars($to, ENT_QUOTES) ?>"
                    class="control">
         </div>
-        <div class="sm:col-span-full flex items-center gap-4">
+        <div class="sm:col-span-2">
+            <label for="f-orden" class="block text-sm font-medium mb-1.5">Ordenar por</label>
+            <select id="f-orden" name="orden" class="control">
+                <?php foreach ($orders as $value => [$label]): ?>
+                    <option value="<?= $value ?>" <?= $order === $value ? 'selected' : '' ?>><?= $label ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-4">
             <button type="submit" class="btn btn-sm">Filtrar</button>
             <a href="historial.php" class="link text-sm">Limpiar filtros</a>
         </div>
@@ -93,7 +131,7 @@ reservas_render_flash();
         <table class="w-full text-[0.9375rem] max-lg:block">
             <thead class="text-left text-sm text-on-surface-variant max-lg:hidden">
                 <tr>
-                    <?php foreach (['Código', 'Cliente', 'Tour', 'Fecha', 'Personas', 'Precio', 'Pago', ''] as $heading): ?>
+                    <?php foreach (['Código', 'Cliente', 'Tour', 'Fecha del tour', 'Personas', 'Precio', 'Pago', ''] as $heading): ?>
                     <th class="px-3 py-3 font-medium"><?= $heading ?></th>
                     <?php endforeach; ?>
                 </tr>
@@ -102,7 +140,9 @@ reservas_render_flash();
                 <?php foreach ($rows as $r): ?>
                 <?php [$date, $weekday] = format_date_short($r['tour_date'], 'es'); ?>
                 <tr class="lg:border-t lg:border-on-surface/15 max-lg:panel max-lg:flex max-lg:flex-col max-lg:gap-2 max-lg:p-5 lg:[&>td]:px-3 lg:[&>td]:py-3">
-                    <td class="whitespace-nowrap tabular-nums max-lg:text-sm max-lg:text-on-surface-variant"><?= htmlspecialchars($r['code'], ENT_QUOTES) ?></td>
+                    <td class="whitespace-nowrap tabular-nums max-lg:text-sm max-lg:text-on-surface-variant"><?= htmlspecialchars($r['code'], ENT_QUOTES) ?>
+                        <div class="text-sm text-on-surface-variant">Reservó: <?= htmlspecialchars(format_date_short($r['created_at'], 'es')[0], ENT_QUOTES) ?></div>
+                    </td>
                     <td class="[overflow-wrap:anywhere]">
                         <strong class="max-lg:text-subheading"><?= htmlspecialchars($r['client_name'], ENT_QUOTES) ?></strong>
                         <?php if ($r['client_phone']): ?><div class="text-sm text-on-surface-variant"><?= htmlspecialchars($r['client_phone'], ENT_QUOTES) ?></div><?php endif; ?>
@@ -123,8 +163,14 @@ reservas_render_flash();
             </tbody>
         </table>
     </div>
-    <p class="text-sm text-on-surface-variant mt-3"><?= count($rows) ?> reserva(s) mostrada(s) (máximo 300).</p>
+    <p class="text-sm text-on-surface-variant mt-3"><?= $total ?> reserva(s)<?= $total > 300 ? '. Se muestran las primeras 300: usa los filtros para ver el resto' : '' ?>.</p>
     <?php endif; ?>
 </div>
+<script>
+// Tour y orden se aplican al elegirlos; el texto y las fechas, con Enter o "Filtrar".
+for (const id of ['f-tour', 'f-orden']) {
+    document.getElementById(id).addEventListener('change', (e) => e.target.form.requestSubmit());
+}
+</script>
 <?php
 reservas_page_end();

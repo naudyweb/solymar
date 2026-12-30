@@ -81,6 +81,36 @@ function reservas_format_price(string $priceTotal, string $currency): string
     return $priceTotal;
 }
 
+// Minusculas y sin tildes, para buscar y ordenar nombres (sin depender de mbstring ni intl).
+function reservas_plain(string $text): string
+{
+    return strtolower(strtr($text, [
+        'á' => 'a', 'à' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'Á' => 'a', 'À' => 'a', 'Â' => 'a', 'Ã' => 'a', 'Ä' => 'a',
+        'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'É' => 'e', 'È' => 'e', 'Ê' => 'e', 'Ë' => 'e',
+        'í' => 'i', 'ì' => 'i', 'î' => 'i', 'ï' => 'i', 'Í' => 'i', 'Ì' => 'i', 'Î' => 'i', 'Ï' => 'i',
+        'ó' => 'o', 'ò' => 'o', 'ô' => 'o', 'õ' => 'o', 'ö' => 'o', 'Ó' => 'o', 'Ò' => 'o', 'Ô' => 'o', 'Õ' => 'o', 'Ö' => 'o',
+        'ú' => 'u', 'ù' => 'u', 'û' => 'u', 'ü' => 'u', 'Ú' => 'u', 'Ù' => 'u', 'Û' => 'u', 'Ü' => 'u',
+        'ñ' => 'n', 'Ñ' => 'n', 'ç' => 'c', 'Ç' => 'c',
+    ]));
+}
+
+// Busca en nombre, codigo y telefono: todas las palabras, en cualquier orden.
+// Un numero se compara con el telefono sin espacios, guiones ni "+".
+function reservas_matches(array $r, string $q): bool
+{
+    if (preg_match('/^[\d\s()+.-]+$/', $q) && ($digits = preg_replace('/\D/', '', $q)) !== ''
+        && str_contains(preg_replace('/\D/', '', $r['client_phone']), $digits)) {
+        return true;
+    }
+    $text = reservas_plain("{$r['client_name']} {$r['code']} {$r['client_phone']}");
+    foreach (preg_split('/\s+/', reservas_plain(trim($q))) as $word) {
+        if (!str_contains($text, $word)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 const RESERVAS_MONTHS = [
     'es' => ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
     'en' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
