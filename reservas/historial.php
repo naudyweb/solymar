@@ -10,6 +10,7 @@ $pdo = reservas_db();
 $param = fn(string $key): string => is_string($_GET[$key] ?? null) ? trim($_GET[$key]) : '';
 $q = $param('q');
 $tourFilter = $param('tour');
+$payment = $param('pago');
 $from = $param('from');
 $to = $param('to');
 if ($from !== '' && $to !== '' && $from > $to) {
@@ -36,6 +37,10 @@ if ($order === 'proximas') {
 if ($tourFilter !== '') {
     $where[] = 'tour_slug = :tour';
     $params['tour'] = $tourFilter;
+}
+if ($payment !== '') {
+    $where[] = 'payment_status = :pago';
+    $params['pago'] = $payment;
 }
 if ($from !== '') {
     $where[] = 'tour_date >= :from';
@@ -117,7 +122,16 @@ reservas_render_flash();
                 <?php endforeach; ?>
             </select>
         </div>
-        <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-4">
+        <div>
+            <label for="f-pago" class="block text-sm font-medium mb-1.5">Estado de pago</label>
+            <select id="f-pago" name="pago" class="control">
+                <option value="">Todos</option>
+                <?php foreach (['pendiente', 'parcial', 'pagado'] as $status): ?>
+                    <option value="<?= $status ?>" <?= $payment === $status ? 'selected' : '' ?>><?= payment_status_label($status, 'es') ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="lg:col-span-2 flex items-center gap-4">
             <button type="submit" class="btn btn-sm">Filtrar</button>
             <a href="historial.php" class="link text-sm">Limpiar filtros</a>
         </div>
@@ -167,8 +181,8 @@ reservas_render_flash();
     <?php endif; ?>
 </div>
 <script>
-// Tour y orden se aplican al elegirlos; el texto y las fechas, con Enter o "Filtrar".
-for (const id of ['f-tour', 'f-orden']) {
+// Tour, pago y orden se aplican al elegirlos; el texto y las fechas, con Enter o "Filtrar".
+for (const id of ['f-tour', 'f-pago', 'f-orden']) {
     document.getElementById(id).addEventListener('change', (e) => e.target.form.requestSubmit());
 }
 </script>
