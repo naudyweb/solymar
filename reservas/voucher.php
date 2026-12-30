@@ -87,7 +87,7 @@ reservas_render_flash();
         </div>
 
         <div class="v-cols">
-            <div class="v-panel">
+            <div class="v-panel v-client">
                 <h2><?= t('client_details', $lang) ?></h2>
                 <?php foreach (['client' => 'client_name', 'phone' => 'client_phone', 'hotel' => 'hotel'] as $label => $field): ?>
                 <?php if ($r[$field] !== ''): ?>
@@ -137,10 +137,52 @@ reservas_render_flash();
 
 <script src="js/html2pdf.bundle.min.js"></script>
 <script>
+// El PDF es una imagen: se le superpone el mismo texto, invisible, para poder seleccionarlo y copiarlo.
+// Devuelve cada linea del voucher con su posicion en px, medida en la copia que html2pdf va a fotografiar.
+function voucherLines(container) {
+    const box = container.getBoundingClientRect();
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const lines = [];
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        let line = null;
+        for (const word of node.data.matchAll(/\S+/g)) {
+            range.setStart(node, word.index);
+            range.setEnd(node, word.index + word[0].length);
+            const r = range.getBoundingClientRect();
+            if (!line || Math.abs(r.top - box.top - line.top) > 2) {
+                line = { text: '', left: r.left - box.left, top: r.top - box.top, height: r.height };
+                lines.push(line);
+            }
+            line.text += (line.text && ' ') + word[0];
+            line.right = r.right - box.left;
+        }
+    }
+    return { width: box.width, lines };
+}
+
+function addTextLayer(pdf, { width, lines }) {
+    const mm = pdf.internal.pageSize.getWidth() / width;
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    pdf.setFont('helvetica', 'normal');
+    for (const l of lines) {
+        // shortcut: la fuente estandar del PDF solo cubre Latin-1 (se copia "Dvorak" por "Dvořák"); incrustar una TTF si hace falta mas.
+        const text = l.text.replace(/[→—–]/g, '-').replace(/[^\x20-\xff]/gu, (c) => c.normalize('NFD').replace(/[^\x20-\xff]/gu, '') || '?');
+        const top = l.top * mm;
+        const page = Math.floor(top / pageHeight);
+        pdf.setPage(page + 1);
+        pdf.setFontSize(10);
+        pdf.setFontSize(10 * (l.right - l.left) * mm / pdf.getTextWidth(text));
+        pdf.text(text, l.left * mm, top - page * pageHeight + l.height * mm * 0.78, { renderingMode: 'invisible' });
+    }
+}
+
 document.getElementById('download-pdf-btn').addEventListener('click', function () {
     const el = document.getElementById('voucher');
     // El fondo crema llena hojas A4 completas aunque las notas pasen a una segunda.
     el.style.minHeight = Math.ceil(el.offsetHeight / 1122) * 1122 + 'px';
+    let layer;
     html2pdf().set({
         filename: 'Voucher-<?= htmlspecialchars($r['code'], ENT_QUOTES) ?>-<?= $lang ?>.pdf',
         margin: 0,
@@ -148,7 +190,10 @@ document.getElementById('download-pdf-btn').addEventListener('click', function (
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    }).from(el).save();
+    }).from(el)
+        .toContainer().get('container').then((container) => { layer = voucherLines(container); })
+        .toPdf().get('pdf').then((pdf) => addTextLayer(pdf, layer))
+        .save();
 });
 </script>
 <?php
