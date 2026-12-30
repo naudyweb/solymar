@@ -24,7 +24,6 @@ const RESERVAS_STRINGS = [
         'en' => 'Show this voucher, printed or on your phone, on the day of your activity.',
     ],
     'footer_contact'   => ['es' => 'Consultas por WhatsApp: +51 961 542 547', 'en' => 'Questions on WhatsApp: +51 961 542 547'],
-    'download_pdf'     => ['es' => 'Descargar PDF', 'en' => 'Download PDF'],
     'payment_pagado'   => ['es' => 'Pagado', 'en' => 'Paid'],
     'payment_pendiente'=> ['es' => 'Pendiente', 'en' => 'Pending'],
     'payment_parcial'  => ['es' => 'Pago parcial', 'en' => 'Partial payment'],

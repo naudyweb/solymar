@@ -12,7 +12,7 @@ if (isset($_GET['id'])) {
     $stmt->execute([(int) $_GET['id']]);
     $editing = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     if (!$editing) {
-        reservas_set_flash('error', 'No se encontro esa reserva.');
+        reservas_set_flash('error', 'No se encontró esa reserva.');
         header('Location: index.php');
         exit;
     }
@@ -44,22 +44,24 @@ $destinoState = reservas_traslado_field_state($destinos, $editing['traslado_dest
 reservas_page_start($editing ? 'Editar reserva' : 'Nueva reserva');
 reservas_render_flash();
 ?>
-<div class="max-w-3xl mx-auto px-4 py-8">
-    <h1 class="text-2xl font-bold text-primary mb-1"><?= $editing ? 'Editar reserva' : 'Nueva reserva' ?></h1>
-    <p class="text-on-surface-variant text-sm mb-6">
-        <?= $editing ? 'Codigo: ' . htmlspecialchars($editing['code'], ENT_QUOTES) : 'Completa los datos del cliente para generar el voucher.' ?>
+<div class="mx-auto max-w-[880px] gutter py-8">
+    <h1 class="font-display text-display mb-2"><?= $editing ? 'Editar reserva' : 'Nueva reserva' ?></h1>
+    <p class="text-on-surface-variant mb-6">
+        <?= $editing ? 'Código: ' . htmlspecialchars($editing['code'], ENT_QUOTES) : 'Completa los datos del cliente para generar el voucher.' ?>
     </p>
 
-    <form method="post" action="guardar.php" id="reserva-form" class="space-y-6 bg-white border border-surface-container rounded-2xl p-6 shadow-sm">
+    <form method="post" action="guardar.php" id="reserva-form" class="space-y-4">
         <?= csrf_field() ?>
         <?php if ($editing): ?>
             <input type="hidden" name="id" value="<?= (int) $editing['id'] ?>">
         <?php endif; ?>
 
+        <section class="panel p-5 sm:p-7 grid gap-5">
+            <h2 class="font-display text-heading-sm">Actividad</h2>
         <div>
-            <label for="tour_slug" class="block text-sm font-medium mb-1">Tour / Actividad *</label>
+            <label for="tour_slug" class="block text-sm font-medium mb-1.5">Tour / Actividad *</label>
             <select id="tour_slug" name="tour_slug" required
-                    class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                    class="control">
                 <option value="">Selecciona un tour...</option>
                 <option value="<?= htmlspecialchars(RESERVAS_TRASLADO_VIP_SLUG, ENT_QUOTES) ?>"
                     <?= $isTrasladoVip ? 'selected' : '' ?>>
@@ -85,17 +87,17 @@ reservas_render_flash();
         </div>
 
         <div id="price-option-field" class="hidden">
-            <label for="price_option" class="block text-sm font-medium mb-1">Opción / precio por persona</label>
+            <label for="price_option" class="block text-sm font-medium mb-1.5">Opción / precio por persona</label>
             <select id="price_option"
-                    class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                    class="control">
             </select>
         </div>
 
         <div id="traslado-vip-fields" class="grid sm:grid-cols-2 gap-4<?= $isTrasladoVip ? '' : ' hidden' ?>">
             <div>
-                <label for="traslado_origen" class="block text-sm font-medium mb-1">Origen *</label>
+                <label for="traslado_origen" class="block text-sm font-medium mb-1.5">Origen *</label>
                 <select id="traslado_origen" name="traslado_origen"
-                        class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                        class="control">
                     <option value="">Selecciona origen...</option>
                     <?php foreach ($destinos as $d): ?>
                         <option value="<?= htmlspecialchars($d['value'], ENT_QUOTES) ?>"
@@ -106,12 +108,12 @@ reservas_render_flash();
                 </select>
                 <input type="text" id="traslado_origen_otro" name="traslado_origen_otro" placeholder="Especifica el origen"
                        value="<?= htmlspecialchars($origenState['otro'], ENT_QUOTES) ?>"
-                       class="mt-2 w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary <?= $origenState['value'] === 'otro' ? '' : 'hidden' ?>">
+                       class="mt-2 control <?= $origenState['value'] === 'otro' ? '' : 'hidden' ?>">
             </div>
             <div>
-                <label for="traslado_destino" class="block text-sm font-medium mb-1">Destino *</label>
+                <label for="traslado_destino" class="block text-sm font-medium mb-1.5">Destino *</label>
                 <select id="traslado_destino" name="traslado_destino"
-                        class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                        class="control">
                     <option value="">Selecciona destino...</option>
                     <?php foreach ($destinos as $d): ?>
                         <option value="<?= htmlspecialchars($d['value'], ENT_QUOTES) ?>"
@@ -122,118 +124,120 @@ reservas_render_flash();
                 </select>
                 <input type="text" id="traslado_destino_otro" name="traslado_destino_otro" placeholder="Especifica el destino"
                        value="<?= htmlspecialchars($destinoState['otro'], ENT_QUOTES) ?>"
-                       class="mt-2 w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary <?= $destinoState['value'] === 'otro' ? '' : 'hidden' ?>">
+                       class="mt-2 control <?= $destinoState['value'] === 'otro' ? '' : 'hidden' ?>">
             </div>
         </div>
+        </section>
 
-        <div class="grid sm:grid-cols-2 gap-4">
+        <section class="marigold rounded-card p-5 sm:p-7 grid grid-cols-2 lg:grid-cols-4 gap-5" aria-label="Fecha, horarios y personas">
             <div>
-                <label for="tour_date" class="block text-sm font-medium mb-1">Fecha del tour *</label>
+                <label for="tour_date" class="block text-sm font-medium mb-1.5">Fecha del tour *</label>
                 <input type="date" id="tour_date" name="tour_date" required
                        value="<?= htmlspecialchars($editing['tour_date'] ?? '', ENT_QUOTES) ?>"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="control">
             </div>
             <div>
-                <label for="tour_time" class="block text-sm font-medium mb-1">Hora</label>
+                <label for="tour_time" class="block text-sm font-medium mb-1.5">Hora</label>
                 <input type="text" id="tour_time" name="tour_time" placeholder="ej. 8:00 AM"
                        value="<?= htmlspecialchars($editing['tour_time'] ?? '', ENT_QUOTES) ?>"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
-            </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-                <label for="meeting_point_es" class="block text-sm font-medium mb-1">Punto de encuentro (Espanol)</label>
-                <textarea id="meeting_point_es" name="meeting_point_es" rows="3"
-                          class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"><?= htmlspecialchars($editing['meeting_point_es'] ?? '', ENT_QUOTES) ?></textarea>
+                       class="control">
             </div>
             <div>
-                <label for="meeting_point_en" class="block text-sm font-medium mb-1">Meeting point (English)</label>
-                <textarea id="meeting_point_en" name="meeting_point_en" rows="3"
-                          class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"><?= htmlspecialchars($editing['meeting_point_en'] ?? '', ENT_QUOTES) ?></textarea>
-            </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-                <label for="client_name" class="block text-sm font-medium mb-1">Nombre del cliente *</label>
-                <input type="text" id="client_name" name="client_name" required
-                       value="<?= htmlspecialchars($editing['client_name'] ?? '', ENT_QUOTES) ?>"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
-            </div>
-            <div>
-                <label for="client_phone" class="block text-sm font-medium mb-1">Telefono / WhatsApp</label>
-                <input type="text" id="client_phone" name="client_phone"
-                       value="<?= htmlspecialchars($editing['client_phone'] ?? '', ENT_QUOTES) ?>"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
-            </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-                <label for="hotel" class="block text-sm font-medium mb-1">Hotel</label>
-                <input type="text" id="hotel" name="hotel"
-                       value="<?= htmlspecialchars($editing['hotel'] ?? '', ENT_QUOTES) ?>"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
-            </div>
-            <div>
-                <label for="pickup_time" class="block text-sm font-medium mb-1">Hora de recojo</label>
+                <label for="pickup_time" class="block text-sm font-medium mb-1.5">Hora de recojo</label>
                 <input type="text" id="pickup_time" name="pickup_time" placeholder="ej. 7:15 AM"
                        value="<?= htmlspecialchars($editing['pickup_time'] ?? '', ENT_QUOTES) ?>"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="control">
             </div>
-        </div>
-
-        <div class="grid sm:grid-cols-3 gap-4">
             <div>
-                <label for="num_people" class="block text-sm font-medium mb-1">N° de personas *</label>
+                <label for="num_people" class="block text-sm font-medium mb-1.5">Personas *</label>
                 <input type="number" id="num_people" name="num_people" min="1" step="1" required
                        value="<?= htmlspecialchars((string) ($editing['num_people'] ?? 1), ENT_QUOTES) ?>"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="control">
+            </div>
+        </section>
+
+        <section class="panel p-5 sm:p-7 grid gap-5">
+            <h2 class="font-display text-heading-sm">Cliente</h2>
+            <div>
+                <label for="client_name" class="block text-sm font-medium mb-1.5">Nombre del cliente *</label>
+                <input type="text" id="client_name" name="client_name" required
+                       value="<?= htmlspecialchars($editing['client_name'] ?? '', ENT_QUOTES) ?>"
+                       class="control">
+            </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+                <label for="client_phone" class="block text-sm font-medium mb-1.5">Teléfono / WhatsApp</label>
+                <input type="text" id="client_phone" name="client_phone"
+                       value="<?= htmlspecialchars($editing['client_phone'] ?? '', ENT_QUOTES) ?>"
+                       class="control">
             </div>
             <div>
-                <label for="price_total" class="block text-sm font-medium mb-1">Precio total</label>
+                <label for="hotel" class="block text-sm font-medium mb-1.5">Hotel</label>
+                <input type="text" id="hotel" name="hotel"
+                       value="<?= htmlspecialchars($editing['hotel'] ?? '', ENT_QUOTES) ?>"
+                       class="control">
+            </div>
+        </div>
+        </section>
+
+        <section class="panel p-5 sm:p-7 grid gap-5">
+            <h2 class="font-display text-heading-sm">Pago</h2>
+        <div class="grid sm:grid-cols-3 gap-5">
+            <div>
+                <label for="price_total" class="block text-sm font-medium mb-1.5">Precio total</label>
                 <input type="text" id="price_total" name="price_total"
                        value="<?= htmlspecialchars($editing['price_total'] ?? '', ENT_QUOTES) ?>"
                        aria-describedby="price-note"
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="control">
                 <p id="price-note" aria-live="polite" class="text-sm text-on-surface-variant mt-1"></p>
             </div>
             <div>
-                <label for="currency" class="block text-sm font-medium mb-1">Moneda</label>
+                <label for="currency" class="block text-sm font-medium mb-1.5">Moneda</label>
                 <select id="currency" name="currency"
-                        class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                        class="control">
                     <?php $cur = $editing['currency'] ?? 'PEN'; ?>
                     <option value="PEN" <?= $cur === 'PEN' ? 'selected' : '' ?>>S/ (PEN)</option>
                     <option value="USD" <?= $cur === 'USD' ? 'selected' : '' ?>>$ (USD)</option>
                 </select>
             </div>
+            <div>
+                <label for="payment_status" class="block text-sm font-medium mb-1.5">Estado de pago</label>
+                <?php $status = $editing['payment_status'] ?? 'pendiente'; ?>
+                <select id="payment_status" name="payment_status"
+                        class="control">
+                    <option value="pendiente" <?= $status === 'pendiente' ? 'selected' : '' ?>>Pendiente</option>
+                    <option value="parcial" <?= $status === 'parcial' ? 'selected' : '' ?>>Pago parcial</option>
+                    <option value="pagado" <?= $status === 'pagado' ? 'selected' : '' ?>>Pagado</option>
+                </select>
+            </div>
         </div>
+        </section>
 
-        <div>
-            <label for="payment_status" class="block text-sm font-medium mb-1">Estado de pago</label>
-            <?php $status = $editing['payment_status'] ?? 'pendiente'; ?>
-            <select id="payment_status" name="payment_status"
-                    class="w-full sm:w-64 border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
-                <option value="pendiente" <?= $status === 'pendiente' ? 'selected' : '' ?>>Pendiente</option>
-                <option value="parcial" <?= $status === 'parcial' ? 'selected' : '' ?>>Pago parcial</option>
-                <option value="pagado" <?= $status === 'pagado' ? 'selected' : '' ?>>Pagado</option>
-            </select>
+        <section class="panel p-5 sm:p-7 grid gap-5">
+            <h2 class="font-display text-heading-sm">Punto de encuentro y notas</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+                <label for="meeting_point_es" class="block text-sm font-medium mb-1.5">Punto de encuentro (español)</label>
+                <textarea id="meeting_point_es" name="meeting_point_es" rows="3"
+                          class="control"><?= htmlspecialchars($editing['meeting_point_es'] ?? '', ENT_QUOTES) ?></textarea>
+            </div>
+            <div>
+                <label for="meeting_point_en" class="block text-sm font-medium mb-1.5">Punto de encuentro (inglés)</label>
+                <textarea id="meeting_point_en" name="meeting_point_en" rows="3"
+                          class="control"><?= htmlspecialchars($editing['meeting_point_en'] ?? '', ENT_QUOTES) ?></textarea>
+            </div>
         </div>
-
         <div>
-            <label for="notes" class="block text-sm font-medium mb-1">Notas internas</label>
+            <label for="notes" class="block text-sm font-medium mb-1.5">Notas (salen en el voucher del cliente)</label>
             <textarea id="notes" name="notes" rows="3"
-                      class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"><?= htmlspecialchars($editing['notes'] ?? '', ENT_QUOTES) ?></textarea>
+                      class="control"><?= htmlspecialchars($editing['notes'] ?? '', ENT_QUOTES) ?></textarea>
         </div>
+        </section>
 
-        <div class="flex items-center gap-3 pt-2">
-            <button type="submit"
-                    class="bg-primary text-white font-semibold rounded-lg px-6 py-2 hover:bg-primary-container transition">
-                <?= $editing ? 'Guardar cambios' : 'Generar voucher' ?>
-            </button>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="btn"><?= $editing ? 'Guardar cambios' : 'Generar voucher' ?></button>
             <?php if ($editing): ?>
-                <a href="voucher.php?id=<?= (int) $editing['id'] ?>" class="text-sm text-on-surface-variant hover:underline">Cancelar</a>
+                <a href="voucher.php?id=<?= (int) $editing['id'] ?>" class="btn btn-outline">Cancelar</a>
             <?php endif; ?>
         </div>
     </form>

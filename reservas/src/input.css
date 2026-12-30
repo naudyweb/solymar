@@ -1,15 +1,17 @@
-@import "tailwindcss";
-@theme {
-  --color-primary: #002d5a;
-  --color-primary-container: #004a8f;
-  --color-secondary: #0060a7;
-  --color-tertiary: #8b3c00;
-  --color-on-tertiary: #ffffff;
-  --color-surface: #faf9f6;
-  --color-surface-container: #f1ede8;
-  --color-surface-container-low: #f7f3ef;
-  --color-on-surface: #1a1c1e;
-  --color-on-surface-variant: #44474e;
-  --font-manrope: "Manrope", sans-serif;
-}
+/* Panel de reservas: mismo diseño que la web pública (tokens, btn, panel, marigold...). */
+@import "../../src/input.css";
 @source "../**/*.php";
+
+/* Campo de formulario del panel. */
+@utility control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid color-mix(in oklab, var(--color-on-surface) 45%, transparent);
+  border-radius: var(--radius-chip);
+  background-color: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  font-size: 1rem;
+}

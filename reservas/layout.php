@@ -5,32 +5,28 @@ function reservas_page_start(string $title, bool $showNav = true): void
 {
     ?>
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title><?= htmlspecialchars($title, ENT_QUOTES) ?> · Reservas SolyMar Paracas</title>
     <link rel="icon" href="img/SolyMar-web.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>">
     <link rel="stylesheet" href="css/reservas.css">
 </head>
-<body class="bg-surface font-manrope text-on-surface min-h-screen flex flex-col">
+<body class="bg-surface font-sans text-on-surface leading-relaxed antialiased min-h-screen flex flex-col">
     <?php if ($showNav): ?>
-    <header class="bg-primary text-white no-print">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4 flex-wrap">
-            <a href="index.php" class="flex items-center gap-2 font-bold text-lg">
-                <img src="img/SolyMar-web.png" alt="SolyMar Paracas" class="h-8 w-auto bg-white rounded p-0.5">
-                Reservas
-            </a>
-            <nav class="flex items-center gap-4 text-sm font-medium">
-                <a href="index.php" class="hover:underline">Nueva reserva</a>
-                <a href="historial.php" class="hover:underline">Historial</a>
-                <a href="reclamos.php" class="hover:underline">Reclamos</a>
-                <a href="logout.php" class="hover:underline text-white/80">Salir</a>
+    <header class="no-print">
+        <div class="wrap gutter py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <a href="index.php"><img src="img/SolyMar-web.png" alt="SolyMar Paracas, reservas" width="310" height="100" class="h-11 w-auto"></a>
+            <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.9375rem] font-medium">
+                <?php foreach (['index.php' => 'Nueva reserva', 'historial.php' => 'Historial', 'reclamos.php' => 'Reclamos'] as $file => $label): ?>
+                <?php $current = basename($_SERVER['SCRIPT_NAME']) === $file && !isset($_GET['id']); ?>
+                <a href="<?= $file ?>" <?= $current ? 'aria-current="page"' : '' ?>
+                   class="py-2 underline-offset-8 decoration-2 hover:text-primary <?= $current ? 'underline decoration-tertiary' : '' ?>"><?= $label ?></a>
+                <?php endforeach; ?>
+                <a href="logout.php" class="py-2 text-on-surface-variant hover:text-on-surface">Salir</a>
             </nav>
         </div>
     </header>
@@ -64,7 +60,7 @@ function reservas_render_flash(): void
     }
     $flash = $_SESSION['flash'];
     unset($_SESSION['flash']);
-    $color = $flash['type'] === 'error' ? 'bg-red-50 text-red-700 border-red-200' : 'bg-green-50 text-green-700 border-green-200';
-    echo '<div class="max-w-5xl mx-auto px-4 pt-4"><div class="border rounded-lg px-4 py-3 text-sm ' . $color . '">'
+    $color = $flash['type'] === 'error' ? 'border-2 border-on-surface' : 'bg-secondary-container';
+    echo '<div class="wrap gutter pt-2 no-print"><div role="status" class="rounded-chip px-4 py-3 ' . $color . '">'
         . htmlspecialchars($flash['message'], ENT_QUOTES) . '</div></div>';
 }

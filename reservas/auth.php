@@ -23,6 +23,6 @@ function csrf_check(): void
     $token = $_POST['csrf_token'] ?? '';
     if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
         http_response_code(400);
-        die('Token invalido. Vuelve a la pagina anterior e intentalo de nuevo.');
+        die('La página caducó. Vuelve a la anterior e inténtalo de nuevo.');
     }
 }

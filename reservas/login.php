@@ -21,30 +21,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'Clave incorrecta. Intenta de nuevo.';
 }
 
-reservas_page_start('Iniciar sesion', false);
+reservas_page_start('Iniciar sesión', false);
 ?>
-<div class="max-w-sm mx-auto px-4 py-16">
-    <div class="bg-white border border-surface-container rounded-2xl shadow-sm p-8">
-        <img src="img/SolyMar-web.png" alt="SolyMar Paracas" class="h-10 w-auto mx-auto mb-6">
-        <h1 class="text-lg font-bold text-center mb-1">Reservas · Personal interno</h1>
-        <p class="text-sm text-on-surface-variant text-center mb-6">Ingresa la clave de acceso del equipo.</p>
+<div class="mx-auto max-w-[1040px] gutter py-8 sm:py-16 grid gap-5 md:grid-cols-2">
+    <div class="photo h-48 md:h-auto"><img src="img/tours/reserva-nacional-paracas.jpg" alt="Acantilados de la Reserva Nacional de Paracas al atardecer" width="1200" height="630"></div>
+    <div class="panel p-6 sm:p-10">
+        <img src="img/SolyMar-web.png" alt="SolyMar Paracas" width="310" height="100" class="h-12 w-auto mb-8">
+        <h1 class="font-display text-heading-lg mb-2">Reservas</h1>
+        <p class="text-on-surface-variant mb-6">Uso interno. Ingresa la clave de acceso del equipo.</p>
 
         <?php if ($error !== ''): ?>
-            <div class="bg-red-50 text-red-700 border border-red-200 rounded-lg px-4 py-2 text-sm mb-4">
-                <?= htmlspecialchars($error, ENT_QUOTES) ?>
-            </div>
+            <p role="alert" class="rounded-chip border-2 border-on-surface px-4 py-3 mb-5"><?= htmlspecialchars($error, ENT_QUOTES) ?></p>
         <?php endif; ?>
 
-        <form method="post" class="space-y-4">
+        <form method="post" class="space-y-5">
             <div>
-                <label for="password" class="block text-sm font-medium mb-1">Clave</label>
-                <input type="password" id="password" name="password" required autofocus
-                       class="w-full border border-surface-container rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                <label for="password" class="block text-sm font-medium mb-1.5">Clave</label>
+                <input type="password" id="password" name="password" required autofocus autocomplete="current-password" class="control">
             </div>
-            <button type="submit"
-                    class="w-full bg-primary text-white font-semibold rounded-lg py-2 hover:bg-primary-container transition">
-                Entrar
-            </button>
+            <button type="submit" class="btn w-full">Entrar</button>
         </form>
     </div>
 </div>

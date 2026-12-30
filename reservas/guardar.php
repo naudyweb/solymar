@@ -89,7 +89,7 @@ if ($id) {
     $check->execute([$id]);
     $existing = $check->fetch(PDO::FETCH_ASSOC);
     if (!$existing) {
-        reservas_set_flash('error', 'No se encontro esa reserva.');
+        reservas_set_flash('error', 'No se encontró esa reserva.');
         header('Location: index.php');
         exit;
     }

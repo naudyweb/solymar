@@ -45,21 +45,21 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 reservas_page_start('Historial de reservas');
 reservas_render_flash();
 ?>
-<div class="max-w-6xl mx-auto px-4 py-8">
+<div class="wrap gutter py-8">
     <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
-        <h1 class="text-2xl font-bold text-primary">Historial de reservas</h1>
-        <a href="index.php" class="bg-primary text-white font-semibold rounded-lg px-4 py-2 text-sm hover:bg-primary-container transition">+ Nueva reserva</a>
+        <h1 class="font-display text-display">Historial de reservas</h1>
+        <a href="index.php" class="btn btn-sm">Nueva reserva</a>
     </div>
 
-    <form method="get" class="bg-white border border-surface-container rounded-2xl p-4 mb-6 grid sm:grid-cols-5 gap-3 items-end">
+    <form method="get" class="panel p-5 mb-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
         <div class="sm:col-span-2">
-            <label class="block text-xs font-medium mb-1 text-on-surface-variant">Buscar (nombre, codigo, telefono)</label>
-            <input type="text" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES) ?>"
-                   class="w-full border border-surface-container rounded-lg px-3 py-2 text-sm">
+            <label for="f-q" class="block text-sm font-medium mb-1.5">Buscar por nombre, código o teléfono</label>
+            <input type="search" id="f-q" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES) ?>"
+                   class="control">
         </div>
         <div>
-            <label class="block text-xs font-medium mb-1 text-on-surface-variant">Tour</label>
-            <select name="tour" class="w-full border border-surface-container rounded-lg px-3 py-2 text-sm">
+            <label for="f-tour" class="block text-sm font-medium mb-1.5">Tour</label>
+            <select id="f-tour" name="tour" class="control">
                 <option value="">Todos</option>
                 <option value="<?= htmlspecialchars(RESERVAS_TRASLADO_VIP_SLUG, ENT_QUOTES) ?>" <?= $tourFilter === RESERVAS_TRASLADO_VIP_SLUG ? 'selected' : '' ?>>Traslado VIP</option>
                 <?php foreach (reservas_tours() as $tour): ?>
@@ -70,67 +70,60 @@ reservas_render_flash();
             </select>
         </div>
         <div>
-            <label class="block text-xs font-medium mb-1 text-on-surface-variant">Desde</label>
-            <input type="date" name="from" value="<?= htmlspecialchars($from, ENT_QUOTES) ?>"
-                   class="w-full border border-surface-container rounded-lg px-3 py-2 text-sm">
+            <label for="f-from" class="block text-sm font-medium mb-1.5">Desde</label>
+            <input id="f-from" type="date" name="from" value="<?= htmlspecialchars($from, ENT_QUOTES) ?>"
+                   class="control">
         </div>
         <div>
-            <label class="block text-xs font-medium mb-1 text-on-surface-variant">Hasta</label>
-            <input type="date" name="to" value="<?= htmlspecialchars($to, ENT_QUOTES) ?>"
-                   class="w-full border border-surface-container rounded-lg px-3 py-2 text-sm">
+            <label for="f-to" class="block text-sm font-medium mb-1.5">Hasta</label>
+            <input id="f-to" type="date" name="to" value="<?= htmlspecialchars($to, ENT_QUOTES) ?>"
+                   class="control">
         </div>
-        <div class="sm:col-span-5 flex gap-2">
-            <button type="submit" class="bg-secondary text-white text-sm font-semibold rounded-lg px-4 py-2">Filtrar</button>
-            <a href="historial.php" class="text-sm text-on-surface-variant self-center hover:underline">Limpiar filtros</a>
+        <div class="sm:col-span-full flex items-center gap-4">
+            <button type="submit" class="btn btn-sm">Filtrar</button>
+            <a href="historial.php" class="link text-sm">Limpiar filtros</a>
         </div>
     </form>
 
     <?php if (!$rows): ?>
-        <p class="text-on-surface-variant text-sm">No hay reservas que coincidan con la busqueda.</p>
+        <p class="panel p-5">No hay reservas que coincidan con la búsqueda.</p>
     <?php else: ?>
-    <div class="bg-white border border-surface-container rounded-2xl overflow-x-auto">
-        <table class="w-full text-sm min-w-[820px]">
-            <thead class="bg-surface-container-low text-left text-on-surface-variant">
+    <?php $statusColors = ['pagado' => 'bg-[#006434] text-white', 'parcial' => 'bg-secondary-container', 'pendiente' => 'bg-tertiary']; ?>
+    <div class="lg:panel lg:p-3">
+        <table class="w-full text-[0.9375rem] max-lg:block">
+            <thead class="text-left text-sm text-on-surface-variant max-lg:hidden">
                 <tr>
-                    <th class="px-4 py-3">Codigo</th>
-                    <th class="px-4 py-3">Cliente</th>
-                    <th class="px-4 py-3">Tour</th>
-                    <th class="px-4 py-3">Fecha</th>
-                    <th class="px-4 py-3">Personas</th>
-                    <th class="px-4 py-3">Precio</th>
-                    <th class="px-4 py-3">Pago</th>
-                    <th class="px-4 py-3"></th>
+                    <?php foreach (['Código', 'Cliente', 'Tour', 'Fecha', 'Personas', 'Precio', 'Pago', ''] as $heading): ?>
+                    <th class="px-3 py-3 font-medium"><?= $heading ?></th>
+                    <?php endforeach; ?>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="max-lg:grid max-lg:gap-3 sm:max-lg:grid-cols-2">
                 <?php foreach ($rows as $r): ?>
-                <tr class="border-t border-surface-container">
-                    <td class="px-4 py-3 font-mono"><?= htmlspecialchars($r['code'], ENT_QUOTES) ?></td>
-                    <td class="px-4 py-3">
-                        <?= htmlspecialchars($r['client_name'], ENT_QUOTES) ?>
-                        <?php if ($r['client_phone']): ?><div class="text-xs text-on-surface-variant"><?= htmlspecialchars($r['client_phone'], ENT_QUOTES) ?></div><?php endif; ?>
+                <?php [$date, $weekday] = format_date_short($r['tour_date'], 'es'); ?>
+                <tr class="lg:border-t lg:border-on-surface/15 max-lg:panel max-lg:flex max-lg:flex-col max-lg:gap-2 max-lg:p-5 lg:[&>td]:px-3 lg:[&>td]:py-3">
+                    <td class="whitespace-nowrap tabular-nums max-lg:text-sm max-lg:text-on-surface-variant"><?= htmlspecialchars($r['code'], ENT_QUOTES) ?></td>
+                    <td class="[overflow-wrap:anywhere]">
+                        <strong class="max-lg:text-subheading"><?= htmlspecialchars($r['client_name'], ENT_QUOTES) ?></strong>
+                        <?php if ($r['client_phone']): ?><div class="text-sm text-on-surface-variant"><?= htmlspecialchars($r['client_phone'], ENT_QUOTES) ?></div><?php endif; ?>
                     </td>
-                    <td class="px-4 py-3"><?= htmlspecialchars($r['tour_title_es'], ENT_QUOTES) ?></td>
-                    <td class="px-4 py-3"><?= htmlspecialchars($r['tour_date'], ENT_QUOTES) ?></td>
-                    <td class="px-4 py-3"><?= (int) $r['num_people'] ?></td>
-                    <td class="px-4 py-3"><?= htmlspecialchars(reservas_format_price($r['price_total'], $r['currency']), ENT_QUOTES) ?></td>
-                    <td class="px-4 py-3">
-                        <span class="px-2 py-0.5 rounded-full text-xs font-medium
-                            <?= $r['payment_status'] === 'pagado' ? 'bg-green-50 text-green-700' : ($r['payment_status'] === 'parcial' ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-red-700') ?>">
-                            <?= htmlspecialchars(payment_status_label($r['payment_status'], 'es'), ENT_QUOTES) ?>
-                        </span>
+                    <td><?= htmlspecialchars($r['tour_title_es'], ENT_QUOTES) ?></td>
+                    <td class="lg:whitespace-nowrap"><strong><?= htmlspecialchars($date, ENT_QUOTES) ?></strong> <span class="text-sm text-on-surface-variant lg:block"><?= htmlspecialchars($weekday, ENT_QUOTES) ?></span></td>
+                    <td><?= (int) $r['num_people'] ?><span class="lg:hidden"> persona(s)</span></td>
+                    <td class="price lg:whitespace-nowrap"><?= htmlspecialchars(reservas_format_price($r['price_total'], $r['currency']), ENT_QUOTES) ?></td>
+                    <td>
+                        <span class="inline-block whitespace-nowrap rounded-full px-3 py-1 text-sm font-medium <?= $statusColors[$r['payment_status']] ?? '' ?>"><?= htmlspecialchars(payment_status_label($r['payment_status'], 'es'), ENT_QUOTES) ?></span>
                     </td>
-                    <td class="px-4 py-3 whitespace-nowrap text-right">
-                        <a href="voucher.php?id=<?= (int) $r['id'] ?>" class="text-primary font-medium hover:underline">Ver</a>
-                        <span class="text-on-surface-variant">·</span>
-                        <a href="index.php?id=<?= (int) $r['id'] ?>" class="text-primary font-medium hover:underline">Editar</a>
+                    <td class="whitespace-nowrap max-lg:mt-auto max-lg:pt-2 lg:text-right">
+                        <a href="voucher.php?id=<?= (int) $r['id'] ?>" class="btn btn-sm">Voucher</a>
+                        <a href="index.php?id=<?= (int) $r['id'] ?>" class="btn btn-outline btn-sm">Editar</a>
                     </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     </div>
-    <p class="text-xs text-on-surface-variant mt-3"><?= count($rows) ?> reserva(s) mostrada(s) (maximo 300).</p>
+    <p class="text-sm text-on-surface-variant mt-3"><?= count($rows) ?> reserva(s) mostrada(s) (máximo 300).</p>
     <?php endif; ?>
 </div>
 <?php

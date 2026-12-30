@@ -22,7 +22,6 @@ img { display: inline !important; }
 .v-hero { display: flex; flex-shrink: 0; height: 350px; border-radius: 36px; overflow: hidden; background-position: center; background-size: cover; }
 .v-scrim { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; padding: 0 36px 88px; color: #fff; background: linear-gradient(to bottom, rgba(20, 18, 26, 0) 10%, rgba(20, 18, 26, 0.8) 100%); }
 .v-scrim .v-meta { margin-bottom: 6px; color: #fff; font-size: 14px; }
-.v-scrim p { margin-top: 6px; font-size: 18px; font-weight: 500; }
 
 .v-bar { position: relative; display: flex; margin: -58px 20px 0; padding: 22px 14px 22px 28px; border-radius: 28px; background: #fcbd1c; }
 .v-bar > div { flex: 1 1 0; min-width: 0; padding-right: 14px; }
@@ -36,7 +35,14 @@ img { display: inline !important; }
 .v-panel { flex: 1 1 0; min-width: 0; padding: 22px 26px; border-radius: 20px; background: #fff; overflow-wrap: anywhere; }
 .v-cols .v-panel + .v-panel { margin-left: 16px; }
 .v-wide { padding-top: 16px; }
-.v-wide p + h2 { margin-top: 18px; }
+/* En una sola hoja, punto de encuentro y notas forman un panel; en dos, van separados. */
+#voucher:not(.v-two) .v-wide:has(~ .v-wide) .v-panel { padding-bottom: 0; border-radius: 20px 20px 0 0; }
+#voucher:not(.v-two) .v-wide ~ .v-wide { padding-top: 0; }
+#voucher:not(.v-two) .v-wide ~ .v-wide .v-panel { padding-top: 18px; border-radius: 0 0 20px 20px; }
+#voucher:not(.v-two) .v-again { display: none; }
+.v-again { margin: 0; padding-top: 36px; }
+/* Solo con .v-two: html2pdf corta la hoja aunque el elemento este oculto. */
+.v-two .v-again { break-before: page; }
 .v-wide p { white-space: pre-line; }
 .v-row { margin-top: 10px; }
 .v-row div:last-child { font-size: 16px; font-weight: 500; }

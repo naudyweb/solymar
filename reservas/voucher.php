@@ -14,7 +14,7 @@ $stmt->execute([$id]);
 $r = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$r) {
-    reservas_set_flash('error', 'No se encontro esa reserva.');
+    reservas_set_flash('error', 'No se encontró esa reserva.');
     header('Location: index.php');
     exit;
 }
@@ -44,13 +44,13 @@ reservas_render_flash();
     <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex gap-2 text-sm">
             <a href="voucher.php?id=<?= $id ?>&lang=es"
-               class="px-3 py-1.5 rounded-full border <?= $lang === 'es' ? 'bg-primary text-white border-primary' : 'border-surface-container text-on-surface-variant' ?>">Espanol</a>
+               class="btn btn-sm <?= $lang === 'es' ? '' : 'btn-outline' ?>" <?= $lang === 'es' ? 'aria-current="true"' : '' ?>>Español</a>
             <a href="voucher.php?id=<?= $id ?>&lang=en"
-               class="px-3 py-1.5 rounded-full border <?= $lang === 'en' ? 'bg-primary text-white border-primary' : 'border-surface-container text-on-surface-variant' ?>">English</a>
+               class="btn btn-sm <?= $lang === 'en' ? '' : 'btn-outline' ?>" <?= $lang === 'en' ? 'aria-current="true"' : '' ?>>English</a>
         </div>
         <div class="flex gap-3 text-sm">
-            <a href="index.php?id=<?= $id ?>" class="text-on-surface-variant hover:underline">Editar</a>
-            <a href="historial.php" class="text-on-surface-variant hover:underline">Historial</a>
+            <a href="index.php?id=<?= $id ?>" class="btn btn-outline btn-sm">Editar</a>
+            <button id="download-pdf-btn" type="button" class="btn btn-sm">Descargar PDF</button>
         </div>
     </div>
 
@@ -68,9 +68,6 @@ reservas_render_flash();
             <div class="v-scrim">
                 <div class="v-meta"><?= t('voucher_title', $lang) ?></div>
                 <h1><?= $e($tourTitle) ?></h1>
-                <?php if ($r['tour_slug'] === RESERVAS_TRASLADO_VIP_SLUG): ?>
-                <p><?= $e($r['traslado_origen']) ?> &rarr; <?= $e($r['traslado_destino']) ?></p>
-                <?php endif; ?>
             </div>
         </div>
 
@@ -106,16 +103,25 @@ reservas_render_flash();
             </div>
         </div>
 
-        <?php if ($details = array_filter(['meeting_point' => $meetingPoint, 'notes' => $r['notes']], 'strlen')): ?>
-        <div class="v-wide">
-            <div class="v-panel">
-                <?php foreach ($details as $label => $text): ?>
-                <h2><?= t($label, $lang) ?></h2>
-                <p><?= $e($text) ?></p>
-                <?php endforeach; ?>
+        <?php foreach (['meeting_point' => $meetingPoint, 'notes' => $r['notes']] as $label => $text): ?>
+        <?php if ($label === 'notes'): // encabezado de la segunda hoja, solo visible con .v-two ?>
+        <div class="v-top v-again">
+            <img src="img/SolyMar-web.png" alt="">
+            <div class="v-code">
+                <div class="v-meta"><?= t('code', $lang) ?></div>
+                <b><?= $e($r['code']) ?></b>
             </div>
         </div>
         <?php endif; ?>
+        <?php if ($text !== ''): ?>
+        <div class="v-wide">
+            <div class="v-panel">
+                <h2><?= t($label, $lang) ?></h2>
+                <p><?= $e($text) ?></p>
+            </div>
+        </div>
+        <?php endif; ?>
+        <?php endforeach; ?>
 
         <div class="v-foot">
             <div>
@@ -127,12 +133,6 @@ reservas_render_flash();
     </div>
     </div>
 
-    <div class="no-print mt-6 text-center">
-        <button id="download-pdf-btn" type="button"
-                class="bg-tertiary text-on-tertiary font-semibold rounded-lg px-6 py-2.5 hover:opacity-90 transition inline-flex items-center gap-2">
-            <?= t('download_pdf', $lang) ?>
-        </button>
-    </div>
 </div>
 
 <script src="js/html2pdf.bundle.min.js"></script>
@@ -151,6 +151,7 @@ function voucherLines(container) {
             range.setStart(node, word.index);
             range.setEnd(node, word.index + word[0].length);
             const r = range.getBoundingClientRect();
+            if (!r.width) continue; // oculto
             if (!line || Math.abs(r.top - box.top - line.top) > 2) {
                 line = { text: '', left: r.left - box.left, top: r.top - box.top, height: r.height };
                 lines.push(line);
@@ -178,10 +179,23 @@ function addTextLayer(pdf, { width, lines }) {
     }
 }
 
+// Si no entra en una hoja A4, las notas pasan a una segunda con el logo y el codigo.
+const A4 = 1122;
+function fitPages() {
+    const el = document.getElementById('voucher');
+    el.style.minHeight = '';
+    el.classList.remove('v-two');
+    if (el.offsetHeight <= A4) return;
+    el.classList.add('v-two');
+    const first = el.querySelector('.v-again').offsetTop - el.offsetTop;
+    const pages = Math.ceil(first / A4) + Math.ceil((el.offsetHeight - first) / A4);
+    el.style.minHeight = pages * A4 + 'px'; // el fondo crema llena la ultima hoja
+}
+document.fonts.ready.then(fitPages);
+
 document.getElementById('download-pdf-btn').addEventListener('click', function () {
     const el = document.getElementById('voucher');
-    // El fondo crema llena hojas A4 completas aunque las notas pasen a una segunda.
-    el.style.minHeight = Math.ceil(el.offsetHeight / 1122) * 1122 + 'px';
+    fitPages();
     let layer;
     html2pdf().set({
         filename: 'Voucher-<?= htmlspecialchars($r['code'], ENT_QUOTES) ?>-<?= $lang ?>.pdf',
