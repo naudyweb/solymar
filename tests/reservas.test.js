@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const { reservasPrecio } = require('../reservas/js/precio.js');
 const tours = require('../reservas/tours.json');
 
@@ -21,4 +22,9 @@ test('reservas: mínimos, precio por grupo y tours de siempre', () => {
 
 test('reservas: el catálogo no tiene Adrenarena', () => {
   assert.ok(!tours.some((t) => /adrenarena/i.test(JSON.stringify(t))));
+});
+
+test('reservas: cada tour tiene la foto de su voucher', () => {
+  for (const t of tours) assert.ok(fs.existsSync(`${__dirname}/../reservas/img/tours/${t.photo}`), t.slug);
+  assert.ok(tours.some((t) => t.photo === 'reserva-nacional-paracas.jpg')); // foto general en tours.php
 });

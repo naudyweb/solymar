@@ -15,6 +15,8 @@ resto del archivo.
 """
 import ast
 import json
+import os
+import shutil
 
 with open("generate_pages.py", encoding="utf-8") as f:
     _tree = ast.parse(f.read(), filename="generate_pages.py")
@@ -35,12 +37,19 @@ CAT_LABELS = {
 }
 CAT_ORDER = {"mar": 0, "desierto": 1, "aire": 2, "cultura": 3, "traslados": 4}
 
+# Foto de cada tour para el voucher: copia del JPG liviano de img/og (optimize_images.py).
+PHOTOS_DIR = "reservas/img/tours"
+os.makedirs(PHOTOS_DIR, exist_ok=True)
+
 out = []
 for slug in sorted_tours:
     t = tours[slug]
     clean_filename = t["filename"].removesuffix(".html")
+    photo = os.path.splitext(os.path.basename(t["image"]))[0] + ".jpg"
+    shutil.copy2(f"img/og/{photo}", PHOTOS_DIR)
     out.append({
         "slug": slug,
+        "photo": photo,
         "category": t["category"],
         "category_order": CAT_ORDER.get(t["category"], 99),
         "category_label_es": CAT_LABELS.get(t["category"], {}).get("es", t["category"]),

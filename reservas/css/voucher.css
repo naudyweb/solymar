@@ -1,0 +1,50 @@
+/* Voucher en PDF (voucher.php): hoja A4 con el diseño de la web pública (design.md).
+   Colores fijos: siempre va en claro. html2canvas no entiende object-fit ni color-mix. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-latin.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 800; }
+
+/* html2canvas mide la linea base con un <img>; el display:block de Tailwind baja todo el texto del PDF. */
+img { display: inline !important; }
+.v-page { max-width: 826px; margin: 0 auto; padding: 32px 16px; }
+.v-scroll { overflow-x: auto; }
+#voucher { display: flex; flex-direction: column; width: 794px; min-height: 1122px; padding: 36px 40px 32px; background: #f7f0e1; color: #23212c; font: 400 15px/1.45 Figtree, Manrope, sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+#voucher h1, #voucher h2, #voucher b, .v-total { font-family: "Bricolage Grotesque", Manrope, sans-serif; overflow-wrap: anywhere; }
+#voucher h1 { max-width: 620px; font-size: 38px; font-weight: 750; line-height: 1.1; }
+#voucher h2 { margin-bottom: 12px; font-size: 19px; font-weight: 650; line-height: 1.2; }
+#voucher b { display: block; font-weight: 700; line-height: 1.2; }
+.v-meta { color: #55525e; font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+
+.v-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.v-top img { height: 50px; width: auto; }
+.v-code { text-align: right; }
+.v-code b { font-size: 24px; }
+
+.v-hero { display: flex; flex-shrink: 0; height: 350px; border-radius: 36px; overflow: hidden; background-position: center; background-size: cover; }
+.v-scrim { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; padding: 0 36px 88px; color: #fff; background: linear-gradient(to bottom, rgba(20, 18, 26, 0) 10%, rgba(20, 18, 26, 0.8) 100%); }
+.v-scrim .v-meta { margin-bottom: 6px; color: #fff; font-size: 14px; }
+.v-scrim p { margin-top: 6px; font-size: 18px; font-weight: 500; }
+
+.v-bar { position: relative; display: flex; margin: -58px 20px 0; padding: 22px 14px 22px 28px; border-radius: 28px; background: #fcbd1c; }
+.v-bar > div { flex: 1 1 0; min-width: 0; padding-right: 14px; }
+.v-bar > div:first-child { flex-grow: 1.35; }
+.v-bar > div:last-child { flex-grow: 0.7; }
+.v-bar .v-meta { color: #23212c; }
+.v-bar b { margin-top: 3px; font-size: 27px; }
+.v-bar span { font-size: 14px; }
+
+.v-cols { display: flex; margin-top: 20px; }
+.v-panel { flex: 1 1 0; min-width: 0; padding: 22px 26px; border-radius: 20px; background: #fff; overflow-wrap: anywhere; }
+.v-cols .v-panel + .v-panel { margin-left: 16px; }
+.v-wide { padding-top: 16px; }
+.v-wide p + h2 { margin-top: 18px; }
+.v-wide p { white-space: pre-line; }
+.v-row { margin-top: 10px; }
+.v-row div:last-child { font-size: 16px; font-weight: 500; }
+.v-total { margin: 2px 0 14px; font-size: 36px; font-weight: 700; line-height: 1.1; }
+.v-status { display: inline-block; padding: 7px 16px; border-radius: 99px; font-weight: 600; line-height: 1.3; }
+.v-pagado { background: #006434; color: #fff; }
+.v-pendiente { background: #fcbd1c; }
+.v-parcial { background: #a6dfff; }
+
+.v-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 18px; color: #55525e; font-size: 13px; }
+.v-foot strong { display: block; color: #23212c; font-size: 15px; font-weight: 600; }

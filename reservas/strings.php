@@ -3,25 +3,27 @@
 
 const RESERVAS_STRINGS = [
     'voucher_title'    => ['es' => 'Voucher de Reserva', 'en' => 'Booking Voucher'],
-    'code'             => ['es' => 'Codigo de reserva', 'en' => 'Booking code'],
-    'client'           => ['es' => 'Cliente', 'en' => 'Client'],
-    'phone'            => ['es' => 'Telefono / WhatsApp', 'en' => 'Phone / WhatsApp'],
-    'tour'             => ['es' => 'Actividad', 'en' => 'Activity'],
+    'code'             => ['es' => 'Código de reserva', 'en' => 'Booking code'],
+    'client_details'   => ['es' => 'Datos del cliente', 'en' => 'Client details'],
+    'client'           => ['es' => 'Nombre', 'en' => 'Name'],
+    'phone'            => ['es' => 'Teléfono / WhatsApp', 'en' => 'Phone / WhatsApp'],
     'date'             => ['es' => 'Fecha', 'en' => 'Date'],
     'time'             => ['es' => 'Hora', 'en' => 'Time'],
+    'time_hint'        => ['es' => 'Inicio del tour', 'en' => 'Activity start'],
     'meeting_point'    => ['es' => 'Punto de encuentro / Horario', 'en' => 'Meeting point / Schedule'],
     'hotel'            => ['es' => 'Hotel', 'en' => 'Hotel'],
-    'pickup_time'      => ['es' => 'Hora de recojo', 'en' => 'Pick-up time'],
-    'num_people'       => ['es' => 'N° de personas', 'en' => 'Number of people'],
-    'route'            => ['es' => 'Ruta', 'en' => 'Route'],
+    'pickup_time'      => ['es' => 'Recojo', 'en' => 'Pick-up'],
+    'pickup_hint'      => ['es' => 'En tu hotel', 'en' => 'At your hotel'],
+    'num_people'       => ['es' => 'Personas', 'en' => 'People'],
+    'payment'          => ['es' => 'Pago', 'en' => 'Payment'],
     'price_total'      => ['es' => 'Precio total', 'en' => 'Total price'],
-    'payment_status'   => ['es' => 'Estado de pago', 'en' => 'Payment status'],
     'notes'            => ['es' => 'Notas', 'en' => 'Notes'],
     'issued_on'        => ['es' => 'Emitido el', 'en' => 'Issued on'],
     'footer_note'      => [
-        'es' => 'Presenta este voucher (impreso o digital) el dia de tu actividad. Consultas: WhatsApp +51 961 542 547.',
-        'en' => 'Show this voucher (printed or digital) on the day of your activity. Questions: WhatsApp +51 961 542 547.',
+        'es' => 'Presenta este voucher, impreso o en tu celular, el día de tu actividad.',
+        'en' => 'Show this voucher, printed or on your phone, on the day of your activity.',
     ],
+    'footer_contact'   => ['es' => 'Consultas por WhatsApp: +51 961 542 547', 'en' => 'Questions on WhatsApp: +51 961 542 547'],
     'download_pdf'     => ['es' => 'Descargar PDF', 'en' => 'Download PDF'],
     'payment_pagado'   => ['es' => 'Pagado', 'en' => 'Paid'],
     'payment_pendiente'=> ['es' => 'Pendiente', 'en' => 'Pending'],
@@ -84,6 +86,24 @@ const RESERVAS_MONTHS = [
     'es' => ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
     'en' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 ];
+
+const RESERVAS_WEEKDAYS = [
+    'es' => ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+    'en' => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+];
+
+// Fecha corta y dia de la semana para la franja del voucher: ['10 ene 2027', 'Domingo'].
+function format_date_short(string $dateStr, string $lang): array
+{
+    $ts = strtotime($dateStr);
+    if ($ts === false) {
+        return [$dateStr, ''];
+    }
+    $month = substr(RESERVAS_MONTHS[$lang][(int) date('n', $ts) - 1], 0, 3);
+    $date = $lang === 'en' ? $month . date(' j, Y', $ts) : date('j ', $ts) . $month . date(' Y', $ts);
+
+    return [$date, RESERVAS_WEEKDAYS[$lang][(int) date('w', $ts)]];
+}
 
 // Formatea una fecha Y-m-d (o una fecha/hora ISO) sin depender de la extension intl.
 function format_date(string $dateStr, string $lang): string

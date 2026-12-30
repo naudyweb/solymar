@@ -48,6 +48,13 @@ function reservas_tour_by_slug(string $slug): ?array
     return null;
 }
 
+// Foto del voucher. El traslado VIP y los tours retirados no estan en el catalogo:
+// usan la foto general de Paracas.
+function reservas_tour_photo(string $slug): string
+{
+    return 'img/tours/' . (reservas_tour_by_slug($slug)['photo'] ?? 'reserva-nacional-paracas.jpg');
+}
+
 // Agrupa los tours por categoria, en el mismo orden que la pagina publica /tours.
 function reservas_tours_by_category(): array
 {

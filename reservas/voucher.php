@@ -26,12 +26,21 @@ if ($lang === null) {
 }
 
 $tourTitle = $lang === 'en' ? $r['tour_title_en'] : $r['tour_title_es'];
-$meetingPoint = $lang === 'en' ? $r['meeting_point_en'] : $r['meeting_point_es'];
+// Los horarios del catalogo empiezan con "* ", que en el voucher sobra.
+$meetingPoint = ltrim($lang === 'en' ? $r['meeting_point_en'] : $r['meeting_point_es'], '* ');
+$highlights = [
+    [t('date', $lang), ...format_date_short($r['tour_date'], $lang)],
+    [t('time', $lang), $r['tour_time'], t('time_hint', $lang)],
+    [t('pickup_time', $lang), $r['pickup_time'], $r['hotel'] !== '' ? t('pickup_hint', $lang) : ''],
+    [t('num_people', $lang), (string) $r['num_people'], ''],
+];
+$e = fn(string $text): string => htmlspecialchars($text, ENT_QUOTES);
 
 reservas_page_start('Voucher ' . $r['code']);
 reservas_render_flash();
 ?>
-<div class="max-w-2xl mx-auto px-4 py-8">
+<link rel="stylesheet" href="css/voucher.css?v=<?= filemtime(__DIR__ . '/css/voucher.css') ?>">
+<div class="v-page">
     <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex gap-2 text-sm">
             <a href="voucher.php?id=<?= $id ?>&lang=es"
@@ -45,81 +54,77 @@ reservas_render_flash();
         </div>
     </div>
 
-    <div id="voucher" class="bg-white border border-surface-container rounded-2xl shadow-sm p-8">
-        <div class="flex items-center justify-between gap-4 border-b border-surface-container pb-6 mb-6">
-            <img src="img/SolyMar-web.png" alt="SolyMar Paracas" class="h-12 w-auto">
-            <div class="text-right">
-                <div class="text-lg font-bold text-primary"><?= t('voucher_title', $lang) ?></div>
-                <div class="text-sm text-on-surface-variant"><?= t('code', $lang) ?>: <span class="font-mono font-semibold"><?= htmlspecialchars($r['code'], ENT_QUOTES) ?></span></div>
+    <div class="v-scroll">
+    <div id="voucher">
+        <div class="v-top">
+            <img src="img/SolyMar-web.png" alt="SolyMar Paracas">
+            <div class="v-code">
+                <div class="v-meta"><?= t('code', $lang) ?></div>
+                <b><?= $e($r['code']) ?></b>
             </div>
         </div>
 
-        <h2 class="text-xl font-bold mb-4"><?= htmlspecialchars($tourTitle, ENT_QUOTES) ?></h2>
-
-        <?php if ($r['tour_slug'] === RESERVAS_TRASLADO_VIP_SLUG): ?>
-        <div class="mb-4 text-sm">
-            <span class="text-on-surface-variant"><?= t('route', $lang) ?>:</span>
-            <span class="font-medium"><?= htmlspecialchars($r['traslado_origen'], ENT_QUOTES) ?> &rarr; <?= htmlspecialchars($r['traslado_destino'], ENT_QUOTES) ?></span>
+        <div class="v-hero" style="background-image:url('<?= $e(reservas_tour_photo($r['tour_slug'])) ?>')">
+            <div class="v-scrim">
+                <div class="v-meta"><?= t('voucher_title', $lang) ?></div>
+                <h1><?= $e($tourTitle) ?></h1>
+                <?php if ($r['tour_slug'] === RESERVAS_TRASLADO_VIP_SLUG): ?>
+                <p><?= $e($r['traslado_origen']) ?> &rarr; <?= $e($r['traslado_destino']) ?></p>
+                <?php endif; ?>
+            </div>
         </div>
-        <?php endif; ?>
 
-        <dl class="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+        <div class="v-bar">
+            <?php foreach ($highlights as [$label, $value, $hint]): ?>
+            <?php if ($value !== ''): ?>
             <div>
-                <dt class="text-on-surface-variant"><?= t('client', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars($r['client_name'], ENT_QUOTES) ?></dd>
+                <div class="v-meta"><?= $e($label) ?></div>
+                <b><?= $e($value) ?></b>
+                <span><?= $e($hint) ?></span>
             </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('phone', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars($r['client_phone'] ?: '—', ENT_QUOTES) ?></dd>
-            </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('date', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars(format_date($r['tour_date'], $lang), ENT_QUOTES) ?></dd>
-            </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('time', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars($r['tour_time'] ?: '—', ENT_QUOTES) ?></dd>
-            </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('hotel', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars($r['hotel'] ?: '—', ENT_QUOTES) ?></dd>
-            </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('pickup_time', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars($r['pickup_time'] ?: '—', ENT_QUOTES) ?></dd>
-            </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('num_people', $lang) ?></dt>
-                <dd class="font-medium"><?= (int) $r['num_people'] ?></dd>
-            </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('price_total', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars(reservas_format_price($r['price_total'], $r['currency']), ENT_QUOTES) ?></dd>
-            </div>
-            <div>
-                <dt class="text-on-surface-variant"><?= t('payment_status', $lang) ?></dt>
-                <dd class="font-medium"><?= htmlspecialchars(payment_status_label($r['payment_status'], $lang), ENT_QUOTES) ?></dd>
-            </div>
-        </dl>
-
-        <?php if ($meetingPoint !== ''): ?>
-        <div class="mt-6 pt-6 border-t border-surface-container">
-            <div class="text-on-surface-variant text-sm mb-1"><?= t('meeting_point', $lang) ?></div>
-            <p class="text-sm whitespace-pre-line"><?= htmlspecialchars($meetingPoint, ENT_QUOTES) ?></p>
+            <?php endif; ?>
+            <?php endforeach; ?>
         </div>
-        <?php endif; ?>
 
-        <?php if ($r['notes'] !== ''): ?>
-        <div class="mt-4">
-            <div class="text-on-surface-variant text-sm mb-1"><?= t('notes', $lang) ?></div>
-            <p class="text-sm whitespace-pre-line"><?= htmlspecialchars($r['notes'], ENT_QUOTES) ?></p>
+        <div class="v-cols">
+            <div class="v-panel">
+                <h2><?= t('client_details', $lang) ?></h2>
+                <?php foreach (['client' => 'client_name', 'phone' => 'client_phone', 'hotel' => 'hotel'] as $label => $field): ?>
+                <?php if ($r[$field] !== ''): ?>
+                <div class="v-row">
+                    <div class="v-meta"><?= t($label, $lang) ?></div>
+                    <div><?= $e($r[$field]) ?></div>
+                </div>
+                <?php endif; ?>
+                <?php endforeach; ?>
+            </div>
+            <div class="v-panel">
+                <h2><?= t('payment', $lang) ?></h2>
+                <div class="v-meta"><?= t('price_total', $lang) ?></div>
+                <div class="v-total"><?= $e(reservas_format_price($r['price_total'], $r['currency'])) ?></div>
+                <div class="v-status v-<?= $e($r['payment_status']) ?>"><?= $e(payment_status_label($r['payment_status'], $lang)) ?></div>
+            </div>
+        </div>
+
+        <?php if ($details = array_filter(['meeting_point' => $meetingPoint, 'notes' => $r['notes']], 'strlen')): ?>
+        <div class="v-wide">
+            <div class="v-panel">
+                <?php foreach ($details as $label => $text): ?>
+                <h2><?= t($label, $lang) ?></h2>
+                <p><?= $e($text) ?></p>
+                <?php endforeach; ?>
+            </div>
         </div>
         <?php endif; ?>
 
-        <div class="mt-8 pt-4 border-t border-surface-container text-xs text-on-surface-variant flex justify-between">
-            <span><?= t('issued_on', $lang) ?>: <?= htmlspecialchars(format_date($r['created_at'], $lang), ENT_QUOTES) ?></span>
+        <div class="v-foot">
+            <div>
+                <strong><?= t('footer_note', $lang) ?></strong>
+                <?= t('footer_contact', $lang) ?>
+            </div>
+            <div><?= t('issued_on', $lang) ?> <?= $e(format_date($r['created_at'], $lang)) ?></div>
         </div>
-        <p class="mt-4 text-xs text-on-surface-variant"><?= t('footer_note', $lang) ?></p>
+    </div>
     </div>
 
     <div class="no-print mt-6 text-center">
@@ -134,9 +139,12 @@ reservas_render_flash();
 <script>
 document.getElementById('download-pdf-btn').addEventListener('click', function () {
     const el = document.getElementById('voucher');
+    // El fondo crema llena hojas A4 completas aunque las notas pasen a una segunda.
+    el.style.minHeight = Math.ceil(el.offsetHeight / 1122) * 1122 + 'px';
     html2pdf().set({
         filename: 'Voucher-<?= htmlspecialchars($r['code'], ENT_QUOTES) ?>-<?= $lang ?>.pdf',
-        margin: 10,
+        margin: 0,
+        pagebreak: { mode: ['css', 'legacy'], avoid: ['.v-cols', '.v-wide', '.v-foot'] },
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
