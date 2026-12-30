@@ -42,7 +42,8 @@ function reservas_db(): PDO
             notes TEXT NOT NULL DEFAULT '',
             last_lang TEXT NOT NULL DEFAULT 'es',
             traslado_origen TEXT NOT NULL DEFAULT '',
-            traslado_destino TEXT NOT NULL DEFAULT ''
+            traslado_destino TEXT NOT NULL DEFAULT '',
+            deleted_at TEXT NOT NULL DEFAULT ''
         )
     SQL);
 
@@ -88,6 +89,8 @@ function reservas_migrate(PDO $pdo): void
     $newColumns = [
         'traslado_origen' => "ALTER TABLE reservations ADD COLUMN traslado_origen TEXT NOT NULL DEFAULT ''",
         'traslado_destino' => "ALTER TABLE reservations ADD COLUMN traslado_destino TEXT NOT NULL DEFAULT ''",
+        // Papelera: vacio = activa. Las reservas nunca se borran de la base.
+        'deleted_at' => "ALTER TABLE reservations ADD COLUMN deleted_at TEXT NOT NULL DEFAULT ''",
     ];
 
     foreach ($newColumns as $column => $sql) {

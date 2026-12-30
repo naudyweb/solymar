@@ -39,6 +39,9 @@ $e = fn(string $text): string => htmlspecialchars($text, ENT_QUOTES);
 reservas_page_start('Voucher ' . $r['code']);
 reservas_render_flash();
 ?>
+<?php if ($r['deleted_at'] !== ''): ?>
+<p class="no-print wrap gutter pt-2"><strong>Esta reserva está en la papelera.</strong> Restáurala desde <a href="historial.php?papelera=1" class="link">Papelera</a> si sigue vigente.</p>
+<?php endif; ?>
 <link rel="stylesheet" href="css/voucher.css?v=<?= filemtime(__DIR__ . '/css/voucher.css') ?>">
 <div class="v-page">
     <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
