@@ -92,6 +92,10 @@ $button = 'cursor-pointer rounded-card bg-action px-8 py-4 text-on-action hover:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $t('Libro de Reclamaciones', 'Complaints book') ?> | SolyMar Paracas</title>
+    <?php $url = 'https://reservas.solymarparacas.com/reclamaciones.php'; // ?lang=es repite la version sin parametro ?>
+    <link rel="canonical" href="<?= $url . ($lang === 'en' ? '?lang=en' : '') ?>">
+    <link rel="alternate" hreflang="es" href="<?= $url ?>">
+    <link rel="alternate" hreflang="en" href="<?= $url ?>?lang=en">
     <link rel="icon" href="img/SolyMar-web.png" type="image/png">
     <link rel="stylesheet" href="css/reclamos.css?v=1">
 </head>
