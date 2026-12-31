@@ -2048,20 +2048,7 @@ template = """<!DOCTYPE html>
                         </div>
                     </div>
 
-                    <!-- Opiniones -->
-                    <div>
-                        <h2 class="font-display text-heading-lg text-on-surface mb-8">{reviews_title}</h2>
-                        <figure class="max-w-[60ch]">
-                            <blockquote class="font-display text-heading-sm md:text-heading text-on-surface">&ldquo;{featured_review_text}&rdquo;</blockquote>
-                            <figcaption class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                                <span class="text-on-surface text-base">{featured_review_author}</span>
-                                <span class="inline-flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-base" aria-hidden="true">verified</span>{verified_booking_label}</span>
-                                <span class="text-on-surface-variant">{featured_review_date}</span>
-                            </figcaption>
-                        </figure>
-                    </div>
-
-                </div>
+{review_html}                </div>
 
                 <!-- Precio e incluidos -->
                 <aside class="lg:flex lg:flex-col">
@@ -2249,10 +2236,7 @@ common = {
         "what_to_bring_title": "Qué llevar",
         "related_title": "También te puede interesar",
         "reviews_title": "La experiencia de nuestros clientes",
-        "verified_booking_label": "Reserva verificada",
-        "featured_review_text": "Excelente servicio de inicio a fin. Todo muy puntual, el guía fue súper atento y las vistas son increíbles. 100% recomendados en Paracas.",
-        "featured_review_author": "Carlos Rodríguez",
-        "featured_review_date": "Reseña reciente",
+        "review_source": "Recibido por WhatsApp, {date}. Traducido del inglés.",
         "why_choose_us_label": "Por qué elegir SolyMar Paracas",
         "val_prop_1_title": "Seguridad garantizada",
         "val_prop_1_desc": "Equipos modernos y chalecos homologados para tu total tranquilidad.",
@@ -2313,11 +2297,8 @@ common = {
         "bus_connection_text": "All our day and afternoon tours are timed so you return with plenty of time for dinner or to catch your evening night bus (Cruz del Sur, Peru Hop) to Lima, Huacachina, or Arequipa. Free luggage storage is available at our office!",
         "what_to_bring_title": "What to bring",
         "related_title": "You may also like",
-        "reviews_title": "Loved by travelers worldwide",
-        "verified_booking_label": "Verified booking",
-        "featured_review_text": "Incredible experience with SolyMar! Booking was super easy, guides spoke great English, and the scenery was breathtaking. The best operator in Paracas!",
-        "featured_review_author": "Sarah Johnson, USA",
-        "featured_review_date": "Recent review",
+        "reviews_title": "What our customers say",
+        "review_source": "Received on WhatsApp, {date}",
         "why_choose_us_label": "Why book with SolyMar Paracas",
         "val_prop_1_title": "Safety first",
         "val_prop_1_desc": "Modern equipment and certified guides for total peace of mind.",
@@ -2400,6 +2381,30 @@ sorted_tours = [
     "transporte-personalizado",
 ]
 assert sorted(sorted_tours) == sorted(tours_formatted), "sorted_tours no coincide con tours"
+
+# Comentarios reales de pasajeros, publicados con su permiso (solo nombre de pila). No agregar ninguno inventado.
+REVIEWS = {
+    "trekking": {
+        "es": "¡Gracias otra vez por el maravilloso tour y por tomarnos tantas fotos geniales!",
+        "en": "Thank you again for the wonderful tour and for taking so many great photos for us!",
+        "author_es": "Erina", "author_en": "Erina", "date_es": "septiembre de 2026", "date_en": "September 2026",
+    },
+    "buceo": {
+        "es": "¡Hola! La experiencia fue muy divertida, nos encantó",
+        "en": "Hello! The experience was really fun, we loved it",
+        "author_es": "Fiorella", "author_en": "Fiorella", "date_es": "octubre de 2026", "date_en": "October 2026",
+    },
+    "buggies-sandboard-huacachina": {
+        "es": "¡¡¡Fue increíble!!!",
+        "en": "It was amazing!!!",
+        "author_es": "Shoshana", "author_en": "Shoshana", "date_es": "octubre de 2026", "date_en": "October 2026",
+    },
+    "transporte-personalizado": {
+        "es": "Muy bien, gracias. Luis fue fantástico",
+        "en": "Very good, thank you. Luis was fantastic",
+        "author_es": "Cliente de traslado privado", "author_en": "Private transfer customer", "date_es": "noviembre de 2026", "date_en": "November 2026",
+    },
+}
 
 # Los más reservados según el dueño; llevan la etiqueta marigold en tours.html.
 MOST_BOOKED = {"islas-ballestas", "reserva-nacional-paracas"}
@@ -2721,13 +2726,21 @@ for tour_key, tour_info in tours_formatted.items():
         }},
         '''
         
-        # Review personalization (Sarah for trekking, Carlos for others)
-        if tour_key == "trekking":
-            rev_text = "The Golden Shadows Trek was the absolute highlight of my trip to Peru! Watching the sun set over the wild desert cliffs of Paracas with the ocean crashing below was breathtaking. Our guide spoke fluent English, knew the best photo angles, and made sure our small group was comfortable the entire way." if lang == "en" else "El Golden Shadows Trek fue lo más inolvidable de mi viaje a Paracas. Caminar por los acantilados viendo caer el sol sobre el mar dorado es una experiencia mágica. El guía nos tomó fotos increíbles y el ritmo fue perfecto."
-            rev_author = "Sarah Johnson, Chicago, USA" if lang == "en" else "Sarah Johnson (EE. UU.)"
-        else:
-            rev_text = comm["featured_review_text"]
-            rev_author = comm["featured_review_author"]
+        # Sin comentario real, la página no lleva la sección.
+        review = REVIEWS.get(tour_key)
+        review_html = f"""                    <!-- Opiniones -->
+                    <div>
+                        <h2 class="font-display text-heading-lg text-on-surface mb-8">{comm['reviews_title']}</h2>
+                        <figure class="max-w-[60ch]">
+                            <blockquote class="font-display text-heading-sm md:text-heading text-on-surface">&ldquo;{review[lang]}&rdquo;</blockquote>
+                            <figcaption class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                                <span class="text-on-surface text-base">{review['author_' + lang]}</span>
+                                <span class="text-on-surface-variant">{comm['review_source'].format(date=review['date_' + lang])}</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+""" if review else ""
         
         # Hero slideshow: the tour's hero_gallery, else HERO_GALLERIES, else just its main photo
         gallery = tour_info.get("hero_gallery") or [{"image": image} for image in HERO_GALLERIES.get(tour_key, [tour_info["image"]])]
@@ -2794,11 +2807,7 @@ for tour_key, tour_info in tours_formatted.items():
             bus_connection_text=content.get("bus_connection_text", comm["bus_connection_text"]),
             what_to_bring_title=comm["what_to_bring_title"],
             what_to_bring_html=what_to_bring_html,
-            reviews_title=comm["reviews_title"],
-            verified_booking_label=comm["verified_booking_label"],
-            featured_review_text=rev_text,
-            featured_review_author=rev_author,
-            featured_review_date=comm["featured_review_date"],
+            review_html=review_html,
             faq_section_html=faq_section_html,
             book_card_title=comm["book_card_title"],
             sidebar_guarantee_badge=comm["sidebar_guarantee_badge"],

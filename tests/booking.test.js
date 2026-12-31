@@ -267,3 +267,14 @@ test('llms.txt lista todos los tours con el precio y las tarifas de su página',
     }
   }
 });
+
+test('no vuelven los testimonios inventados y solo opinan los tours con comentario real', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+  const files = ['', 'en'].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith('.html')).map((f) => path.join(d, f)));
+  const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  assert.deepStrictEqual(files.filter((f) => /Carlos Rodr|Sarah Johnson|Miguel Ángel|Reserva verificada|Verified booking/i.test(read(f))), []);
+  const real = ['buceo', 'buggies-sandboard-huacachina', 'transporte-personalizado', 'trekking'];
+  assert.deepStrictEqual(files.filter((f) => read(f).includes('<!-- Opiniones -->')).sort(), real.flatMap((t) => [`${t}.html`, `en/${t}.html`]).sort());
+});
